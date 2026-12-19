@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How MCP works</title>
+<meta name="description" content="An explainer of the Model Context Protocol: protocol vs API vs server vs client, a tested 8-line server, the JSON messages, and an interactive walk-through of the OAuth login of a self-hosted profile MCP server.">
+<style>
+
+:root{color-scheme:dark;--bg:#0e1011;--panel:#171a1c;--line:#2a2f33;--ink:#eceae6;--mute:#b3b8bc;--acc:#ff6f59;--sup:#9fc3d6}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}
+h2{font-size:clamp(26px,3.6vw,38px)}
+h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--sup)}
+code,pre{font-family:ui-monospace,monospace;font-size:15px}
+code{background:var(--panel);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:#0a0b0c;border:1px solid var(--line);border-radius:10px;padding:16px 18px;overflow-x:auto;margin:0;line-height:1.5}
+pre code{background:none;padding:0}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+.mute{color:var(--mute)}
+.acc{color:var(--acc)}
+nav{position:sticky;top:0;z-index:5;background:rgba(14,16,17,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:start}
+.answer{font-size:clamp(19px,2.2vw,23px);line-height:1.45}
+.answer b{color:var(--acc)}
+figure{margin:0}
+figcaption{color:var(--mute);font-size:15px;margin-top:10px}
+svg.dia{width:100%;height:auto;display:block;color:var(--ink)}
+.stage{background:#0a0b0c;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,20px)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+button{font:600 16px system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mute)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#140806}
+.count{color:var(--mute);font-size:15px;margin-left:auto}
+.say{margin-top:14px;min-height:6.5em}
+.say h3{margin:0 0 .3em;color:var(--acc)}
+.say p{margin:0}
+.say .wire{display:block;margin-top:8px;color:var(--sup);font-size:14px}
+.defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:24px}
+.defs div{background:var(--bg);padding:22px}
+.defs h3{margin:0 0 .4em;font-size:22px}
+.defs .tag{display:inline-block;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px;margin-bottom:10px}
+.yes{background:#3a1d17;color:var(--acc)}
+.part{background:#1b2a32;color:var(--sup)}
+.defs p{font-size:16px;margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);align-items:start}
+.code{position:relative}
+.code .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:var(--mute);font-size:14px}
+.code .bar button{min-height:36px;font-size:14px;padding:0 12px}
+.tools{display:grid;gap:10px;margin:18px 0 0}
+.tools div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.tools code{background:none;padding:0;color:var(--acc);font-weight:600}
+@media(max-width:600px){.tools div{grid-template-columns:1fr;gap:4px}}
+ol.checks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+ol.checks li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+ol.checks li span{font:700 20px system-ui;color:var(--acc)}
+.big{font:700 clamp(28px,4vw,44px)/1.05 system-ui;color:var(--acc);word-break:break-all}
+footer{color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.dia .edge{transition:opacity .25s}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="scroll">
+<a href="#what-is-it">What it is</a>
+<a href="#code">Code</a>
+<a href="#messages">Messages</a>
+<a href="#ours">This server</a>
+<a href="#login">Login step by step</a>
+<a href="#safety">Safety</a>
+<a href="#use">Use it in another app</a>
+</div></nav>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>MCP is a protocol: an agreed language between an AI and your programs</h1>
+<p class="answer">MCP stands for <i>Model Context Protocol</i>. It is not a program or a website. It is a set of <b>rules for a conversation</b>: how an AI app asks "what can you do?" and how it asks "do this". Two programs follow the rules: the <b>client</b> (the AI app) and the <b>server</b> (this project, running on your own domain).</p>
+<p class="mute">USB-C is a standard, not a device. Any charger that follows the standard fits any phone that follows it. MCP works the same way: a server written once works in Claude, ChatGPT and any app that speaks MCP.</p>
+</div>
+
+<figure class="stage" id="the-diagram">
+<svg class="dia" viewBox="0 0 640 400" role="img" aria-label="Diagram: the AI app talks to the MCP server, which asks GitHub who signed in and reads the profile sections">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs>
+<g font-family="system-ui,sans-serif" font-size="13" fill="currentColor">
+<!-- you -->
+<g id="n-voce"><circle cx="70" cy="62" r="20" fill="none" stroke="currentColor" stroke-width="2"/><path d="M40 118q30-38 60 0" fill="none" stroke="currentColor" stroke-width="2"/><text x="70" y="140" text-anchor="middle" font-weight="600">You</text></g>
+<!-- app -->
+<g id="n-cli"><rect x="20" y="200" width="150" height="110" rx="12" fill="#171a1c" stroke="currentColor" stroke-width="1.5"/><rect x="34" y="216" width="122" height="14" rx="4" fill="#2a2f33"/><rect x="34" y="238" width="90" height="10" rx="3" fill="#2a2f33"/><rect x="34" y="254" width="104" height="10" rx="3" fill="#2a2f33"/><text x="95" y="290" text-anchor="middle" font-weight="600">AI app</text><text x="95" y="330" text-anchor="middle" fill="#b3b8bc">MCP client</text></g>
+<!-- server -->
+<g id="n-srv"><rect x="250" y="150" width="170" height="200" rx="12" fill="#171a1c" stroke="#ff6f59" stroke-width="2"/><rect x="268" y="170" width="134" height="22" rx="5" fill="#2a2f33"/><rect x="268" y="200" width="134" height="22" rx="5" fill="#2a2f33"/><rect x="268" y="230" width="134" height="22" rx="5" fill="#2a2f33"/><circle cx="388" cy="181" r="4" fill="#ff6f59"/><circle cx="388" cy="211" r="4" fill="#ff6f59"/><circle cx="388" cy="241" r="4" fill="#ff6f59"/><text x="335" y="290" text-anchor="middle" font-weight="600">example.com/mcp</text><text x="335" y="310" text-anchor="middle" fill="#b3b8bc">MCP server</text><text x="335" y="330" text-anchor="middle" fill="#b3b8bc">(Python, FastMCP)</text></g>
+<!-- github -->
+<g id="n-gh"><rect x="490" y="30" width="130" height="80" rx="12" fill="#171a1c" stroke="currentColor" stroke-width="1.5"/><text x="555" y="66" text-anchor="middle" font-weight="600">GitHub</text><text x="555" y="86" text-anchor="middle" fill="#b3b8bc">checks who you are</text></g>
+<!-- profile -->
+<g id="n-profile"><path d="M500 230h80l20 20v90h-100z" fill="#171a1c" stroke="currentColor" stroke-width="1.5"/><path d="M510 214h80l20 20v90" fill="none" stroke="#2a2f33" stroke-width="1.5"/><text x="550" y="282" text-anchor="middle" font-weight="600">profile</text><text x="550" y="302" text-anchor="middle" fill="#b3b8bc">your sections</text></g>
+</g>
+<g fill="none" stroke-width="2.5" font-family="system-ui,sans-serif" font-size="12">
+<path class="edge" data-e="1" d="M70 150V196" stroke="currentColor" marker-end="url(#ar)"/>
+<path class="edge" data-e="2" d="M172 232H246" stroke="currentColor" marker-end="url(#ar)"/>
+<path class="edge" data-e="3" d="M246 262H172" stroke="currentColor" marker-end="url(#ar)"/>
+<path class="edge" data-e="4" d="M120 196Q190 90 486 70" stroke="currentColor" marker-end="url(#ar)"/>
+<path class="edge" data-e="5" d="M486 92Q440 120 400 148" stroke="currentColor" marker-end="url(#ar)"/>
+<path class="edge" data-e="6" d="M172 286H246" stroke="currentColor" marker-end="url(#ar)"/>
+<path class="edge" data-e="7" d="M422 272H496" stroke="currentColor" marker-end="url(#ar)"/>
+</g>
+</svg>
+<div class="ctrl">
+<button id="prev" type="button">Previous</button>
+<button id="next" type="button" class="pri">Next step</button>
+<span class="count" id="count" aria-live="polite"></span>
+</div>
+<div class="say" id="say" aria-live="polite"></div>
+<figcaption>The real path of a login to this server, in the order it happens. Use the buttons or the arrow keys.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band alt" id="what-is-it">
+<div class="wrap">
+<h2>Protocol, API, software or server? A bit of each word, each in its own place</h2>
+<p>The confusion is normal, because the four words show up together. Each one names a different piece:</p>
+<div class="defs">
+<div><span class="tag yes">this is it</span><h3>Protocol</h3><p>MCP itself. A text of rules: which messages exist, in which format (JSON), in which order. Introduced by Anthropic in November 2024 as an open standard. Nobody "installs" a protocol; programs follow it.</p></div>
+<div><span class="tag part">similar</span><h3>API</h3><p>An API is the door of a service, each with its own rules. MCP is a standard way to describe and call those doors, so an AI can use any service without a custom integration. Every MCP server ends up being an API that follows the standard.</p></div>
+<div><span class="tag part">follows it</span><h3>Server</h3><p>The program that offers the tools. This one keeps your profile and decides what each app may read.</p></div>
+<div><span class="tag part">follows it</span><h3>Client</h3><p>The AI app that calls the server: claude.ai, ChatGPT, Claude Code. The model reads the list of tools and decides by itself when to call each one.</p></div>
+</div>
+<p class="mute" style="margin-top:20px">Software is the server and the client. The protocol is the agreement between the two.</p>
+</div>
+</section>
+
+<section class="band" id="code">
+<div class="wrap two">
+<div>
+<h2>A whole MCP server fits in eight lines</h2>
+<p>This example uses FastMCP, the library behind this server. It offers one tool, <code>add</code>. The text in triple quotes becomes the description the AI reads to know when to use the tool.</p>
+<p>This code is tested in this repository: the test suite calls <code>add</code> with 2 and 3 and expects 5.</p>
+<p class="mute">Connected to an AI app, asking "what is 2 plus 3?" makes the model see the tool, call <code>add(a=2, b=3)</code>, receive 5 and answer with it.</p>
+</div>
+<div class="code">
+<div class="bar"><span>server.py</span><button type="button" data-copy="c1">Copy</button></div>
+<pre><code id="c1">from fastmcp import FastMCP
+
+mcp = FastMCP("example")
+
+
+@mcp.tool
+def add(a: int, b: int) -&gt; int:
+    """Add two numbers."""
+    return a + b</code></pre>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="messages">
+<div class="wrap two">
+<div>
+<h2>Underneath, it is three questions in JSON</h2>
+<p>Client and server exchange short messages over the internet (HTTPS). The format is called JSON-RPC: each request has a <code>method</code>, and the answer comes back with the same <code>id</code>.</p>
+<ol class="checks">
+<li><span>1</span><div><b>initialize</b>: "hello, I speak MCP in this version". The server answers with its name and version.</div></li>
+<li><span>2</span><div><b>tools/list</b>: "what can you do?". It returns the list of tools with their descriptions and fields.</div></li>
+<li><span>3</span><div><b>tools/call</b>: "run this tool with this data". It returns the result as text.</div></li>
+</ol>
+</div>
+<div class="code">
+<div class="bar"><span>reading section 01, as it goes over the wire</span><button type="button" data-copy="c2">Copy</button></div>
+<pre><code id="c2">-&gt; the app sends (POST /mcp, token in the header)
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "read_section",
+    "arguments": { "name": "01-about-me" }
+  }
+}
+
+&lt;- the server answers
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "content": [
+      { "type": "text",
+        "text": "# 01 - About me\n\n| Fact | Value | ..." }
+    ]
+  }
+}</code></pre>
+</div>
+</div>
+</section>
+
+<section class="band" id="ours">
+<div class="wrap two">
+<div>
+<h2>This server has four tools, and all of them go through the same filter</h2>
+<p>The profile server is the example above with two extra layers: the login and the section filter. Each tool first asks "which sections did this app receive?" and only then reads the file.</p>
+<div class="tools">
+<div><code>list_sections</code><span>Returns only the names of the sections released to the app that is calling.</span></div>
+<div><code>read_section</code><span>Reads one section by name. If it was not released, the answer is the same as for a section that does not exist, so the app cannot even tell it exists.</span></div>
+<div><code>read_profile</code><span>Reads everything at once, but only what was released.</span></div>
+<div><code>propose_fact</code><span>Queues a new fact for you to review. It changes nothing by itself.</span></div>
+</div>
+<p class="mute" style="margin-top:18px">Every read is noted in the panel: which app, which section and when. The content that was read is not stored in the log.</p>
+</div>
+<div class="code">
+<div class="bar"><span>from server.py (shortened)</span><button type="button" data-copy="c3">Copy</button></div>
+<pre><code id="c3">@mcp.tool(auth=check)          # only your GitHub account passes
+async def read_section(name: str) -&gt; str:
+    """Read one profile section by a name
+    returned by list_sections."""
+    granted, app, key = _grant()   # what this app received
+    if name not in granted:
+        # not granted = same as nonexistent
+        raise ToolError("unknown section; use list_sections")
+    text = store.read_section(name)
+    await grants.record_access(key, app, name)  # note it in the panel
+    return text</code></pre>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="login">
+<div class="wrap">
+<h2>The login is OAuth: the app never sees your password</h2>
+<p>OAuth is the same scheme as "Sign in with Google" on other sites. GitHub confirms who you are. The server only receives the answer "it is account number N" and hands the app a <b>token</b>, a temporary badge. The app shows that badge on every call.</p>
+<p>These are the steps of a real connection, in order:</p>
+<ol class="checks" id="steps"></ol>
+</div>
+</section>
+
+<section class="band" id="safety">
+<div class="wrap two">
+<div>
+<h2>Anyone who is not you gets no badge</h2>
+<p>The server is open on the internet, because the AI app has to reach it. The protection is in the rules, not in hiding the address.</p>
+</div>
+<ol class="checks">
+<li><span>1</span><div><b>Only your GitHub account.</b> The server compares the account's fixed number, not its name, which can change. Any other account is refused.</div></li>
+<li><span>2</span><div><b>Each app gets only what you ticked.</b> Nothing ticked = nothing read. The choice applies to that app; other apps have their own.</div></li>
+<li><span>3</span><div><b>Known return addresses only.</b> The login only hands the badge back to known addresses (claude.ai, ChatGPT, your own computer) or to ones you release in the panel. A look-alike site cannot receive the badge.</div></li>
+<li><span>4</span><div><b>Revoking is immediate.</b> In the panel, "revoke" invalidates that app's badge on the next call.</div></li>
+<li><span>5</span><div><b>Sensitive data is not there.</b> ID numbers, health and the like stay in a file on your own machine, behind a local MCP. The server never receives them.</div></li>
+<li><span>6</span><div><b>HTTPS everywhere.</b> Messages travel encrypted between the app and the server.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band alt" id="use">
+<div class="wrap two">
+<div>
+<h2>To connect another app, it is the same address</h2>
+<p>In any app that accepts a "remote MCP connector" or "custom connector", paste:</p>
+<p class="big">https://profile.example.com/mcp</p>
+<p>It opens the GitHub login and the section screen. If the app uses a return address the server does not know yet, the login is refused and the request shows up in your panel, for you to review and release.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Your panel</h3>
+<p><code>https://profile.example.com/panel</code></p>
+<p class="mute">There you see each connected app, change its sections, revoke it, read the log of reads and release return addresses. The panel has its own GitHub login. It is not a connector address: pasted into an AI app, it does not work.</p>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Written from this repository's code. Tool names and steps are the real ones; the JSON example is shortened. Domains are examples.</div></footer>
+
+<script>
+{
+const steps = [
+ {e:[1], t:"You paste the address", d:"In the AI app, under connectors, you add https://profile.example.com/mcp.", w:"Custom connector -> URL"},
+ {e:[2], t:"The app tries without a badge", d:"It calls the server. The server answers 401: \"login needed\" and says where the login is described.", w:"POST /mcp -> 401 - GET /.well-known/oauth-protected-resource/mcp"},
+ {e:[3], t:"The server checks who is asking", d:"The app introduces itself and says where the badge must be returned. The server checks that this return address is on its closed list.", w:"client document read - return: the app's callback address"},
+ {e:[4], t:"You sign in as the owner", d:"The server shows only the app's name and return domain. You sign in at GitHub; only your account number opens the next screen.", w:"GET /panel?consent=... - GET /auth/callback/panel -> 302"},
+ {e:[1], t:"You choose the sections", d:"Now the screen shows one checkbox per section and a description of each. You tick what this app may read.", w:"GET /consent -> 200 - POST /consent -> 302"},
+ {e:[5], t:"GitHub sends you back with the code", d:"The app's own login at GitHub ends here. The server receives the one-time code and hands it to the app.", w:"GET /auth/callback -> 302"},
+ {e:[3], t:"The account is checked, the app receives the badge", d:"The app exchanges the code for a token. The server asks GitHub which account signed in: if the number is not yours, no token is issued. If it is, your choice of sections is bound to this app.", w:"POST /token -> 200"},
+ {e:[6,7], t:"Every call goes through the filter", d:"Lists and reads arrive with the token. The server sees which app it is, returns only the ticked sections and notes the read in the panel.", w:"POST /mcp -> 200 (tools/list, tools/call read_section)"}
+];
+const edges = [...document.querySelectorAll('.dia .edge')];
+const say = document.getElementById('say');
+const count = document.getElementById('count');
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let i = 0;
+function show(n){
+ i = Math.max(0, Math.min(steps.length - 1, n));
+ const s = steps[i];
+ edges.forEach(p => {
+  const on = s.e.includes(+p.dataset.e);
+  p.style.opacity = on ? 1 : .14;
+  p.setAttribute('stroke', on ? '#ff6f59' : 'currentColor');
+ });
+ say.innerHTML = '<h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p><code class="wire">' + esc(s.w) + '</code>';
+ count.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+ prev.disabled = i === 0;
+ next.textContent = i === steps.length - 1 ? 'Start over' : 'Next step';
+}
+prev.addEventListener('click', () => show(i - 1));
+next.addEventListener('click', () => show(i === steps.length - 1 ? 0 : i + 1));
+document.getElementById('the-diagram').addEventListener('keydown', e => {
+ if (e.key === 'ArrowRight') { show(i + 1); e.preventDefault(); }
+ if (e.key === 'ArrowLeft') { show(i - 1); e.preventDefault(); }
+});
+document.getElementById('the-diagram').tabIndex = 0;
+document.getElementById('steps').innerHTML = steps.map((s, k) =>
+ '<li><span>' + (k + 1) + '</span><div><b>' + esc(s.t) + '.</b> ' + esc(s.d) + ' <span class="mute" style="font:14px ui-monospace,monospace;color:var(--sup)">' + esc(s.w) + '</span></div></li>'
+).join('');
+show(0);
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+ try {
+  await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
+  b.textContent = 'Copied';
+ } catch (err) { b.textContent = 'Select and copy'; }
+ setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+}));
+}
+</script>
+</body>
+</html>

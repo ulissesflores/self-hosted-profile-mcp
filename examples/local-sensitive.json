@@ -1,0 +1,11 @@
+{
+  "identity": {
+    "full_name": "Alex Example",
+    "birth_date": "1990-01-01",
+    "national_id": "REPLACE-ME"
+  },
+  "health": {
+    "allergies": ["example-allergy"],
+    "blood_type": "O+"
+  }
+}

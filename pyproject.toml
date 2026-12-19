@@ -1,0 +1,44 @@
+[project]
+name = "self-hosted-profile-mcp"
+version = "0.1.0"
+description = "Self-hosted MCP server that serves your personal profile to AI apps, with per-app and per-section consent."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp==4.2.9",
+    "httpx2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/profile_mcp"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"docs/assets/*.py" = ["E501"]
+"assets/brand/*.py" = ["E501", "E402"]
+"examples/*.py" = ["E501"]

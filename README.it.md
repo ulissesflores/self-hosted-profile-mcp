@@ -1,0 +1,131 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
+  <img alt="self-hosted-profile-mcp: il tuo profilo, servito alle tue app di IA. Solo le sezioni che spunti." src="assets/brand/banner-it-light.svg" width="100%">
+</picture>
+
+**Di' a ogni IA chi sei una volta sola. Decidi, app per app e sezione per sezione, che cosa può leggere ciascuna.**
+
+[English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
+
+![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-0f766e)
+![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
+![test: 432](https://img.shields.io/badge/tests-432-0f766e)
+![server MCP](https://img.shields.io/badge/MCP-server-0f766e)
+![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
+
+</div>
+
+> [!IMPORTANT]
+> **Che cos'è.** Un piccolo server che ospiti tu. Pubblica il tuo profilo personale (un file Markdown per
+> sezione) alle app di IA tramite il [Model Context Protocol](docs/how-mcp-works.md). Accedi con un solo
+> account GitHub e, quando un'app si collega, vedi una schermata con una casella per sezione, **tutte non
+> spuntate**. L'app legge solo ciò che spunti. Puoi cambiarlo o tagliare l'app quando vuoi, e ogni lettura
+> viene registrata senza il contenuto.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
+  <img alt="0 sezioni spuntate di default; 4 strumenti, tutti filtrati dal permesso dell'app; 4 indirizzi di ritorno integrati; 432 test" src="assets/brand/cards-it-light.svg" width="100%">
+</picture>
+
+## Perché esiste: sei problemi, e il pezzo che risolve ciascuno
+
+| Il problema | Che cosa lo risolve |
+|---|---|
+| Ripeti chi sei a ogni IA | Un profilo, un indirizzo; qualsiasi app MCP lo legge |
+| Condividere è tutto o niente | Una schermata di consenso per app con una casella per sezione |
+| Un'app di terzi vede ciò che non dovrebbe | Un permesso verificato a ogni chiamata; una sezione negata sembra inesistente |
+| Non c'è modo di togliere l'accesso a un'app | Revoca dal pannello; la chiamata successiva fallisce |
+| Non sai chi ha letto che cosa | Un registro degli accessi: app, sezione, ora, mai il contenuto |
+| I dati sensibili finiscono fuori dalla tua macchina | Un MCP locale per loro; non entrano mai nella cartella ospitata |
+
+Ogni riga ha una spiegazione più lunga, il codice e il test che la dimostra in
+[docs/pain-points.md](docs/pain-points.md) (documentazione in inglese).
+
+## Guardalo in azione
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/demo/consent-filter-dark.gif">
+  <img alt="Registrazione del terminale: due app con permessi diversi elencano e leggono sezioni diverse; una sezione negata risponde 'unknown section'; il registro mostra solo nomi" src="assets/demo/consent-filter-light.gif" width="760">
+</picture>
+</p>
+
+Due app, un profilo. L'app di note ha ricevuto due sezioni; l'agente di codice ne ha ricevute tre. Una sezione
+che l'app non ha ricevuto risponde esattamente come una sezione che non esiste.
+
+## Avvio rapido (senza server)
+
+```bash
+git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
+uv sync
+uv run pytest -q          # 432 passed
+uv run python examples/demo.py
+```
+
+La dimostrazione qui sopra è l'ultimo comando. Per usarlo davvero sul tuo dominio, segui la
+[guida al self-hosting](docs/self-hosting.md): OAuth App di GitHub, file di ambiente, systemd, nginx, primo
+accesso, collegamento di claude.ai, ChatGPT o Claude Code.
+
+## Come funziona
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/login-flow-dark.svg">
+  <img alt="Percorso del login tra te, l'app di IA, questo server e GitHub, in otto passi" src="docs/assets/login-flow-light.svg" width="100%">
+</picture>
+
+Se MCP è nuovo per te, parti da [Come funziona MCP](docs/how-mcp-works.md) (anche come
+[pagina interattiva](docs/how-mcp-works.html)): protocollo, API, server e client, un server di otto righe che
+puoi eseguire, i messaggi JSON e il login qui sopra, passo dopo passo. Il progetto è in
+[docs/architecture.md](docs/architecture.md) e ogni decisione ha un registro in [docs/adr](docs/adr/README.md).
+
+## In sintesi
+
+| | |
+|---|---|
+| Strumenti | `list_sections`, `read_section`, `read_profile`, `propose_fact` (si può disattivare) |
+| Login | OAuth di GitHub, limitato a **un solo account tramite id numerico** |
+| Consenso | Per app e per sezione, negato di default, modificabile in seguito |
+| Indirizzi di ritorno | Elenco chiuso (claude.ai, ChatGPT, loopback); il proprietario ne abilita altri nel pannello |
+| Pannello | App, sezioni, revoca, indirizzi abilitati, registro degli accessi; login proprio, CSRF, CSP rigorosa |
+| Dati sensibili | MCP locale via stdio, comando esterno di decifratura opzionale |
+| Stack | Python 3.13, [FastMCP](https://gofastmcp.com) bloccato a 4.2.9, nessun database |
+| Configurazione | Variabili d'ambiente `PROFILE_*` ([elenco](docs/self-hosting.md#4-configure-the-environment)) |
+
+## Che cosa si afferma e che cosa no
+
+| Affermato (e testato) | Non affermato |
+|---|---|
+| Solo l'account GitHub configurato ottiene un token o apre il pannello | Che un'app a cui è stata data una sezione non possa copiare ciò che ha letto |
+| Un'app legge solo le sezioni spuntate per lei, a ogni chiamata | Protezione da un host compromesso o da un file di ambiente trapelato |
+| Revocare o modificare un permesso vale dalla chiamata successiva | Più utenti, gruppi o ruoli: una persona, un profilo |
+| Il registro degli accessi non conserva mai il contenuto | Una traccia di audit a prova di manomissione: il registro è limitato e il nome dell'app è autodichiarato |
+| Gli indirizzi di ritorno fuori dall'elenco chiuso sono rifiutati finché non vengono abilitati | Che il framework su cui si appoggia non cambi: è bloccato e i suoi agganci sono vincolati dai test ([ADR 0007](docs/adr/0007-pinned-fastmcp-private-attributes.md)) |
+
+## Integrità
+
+Le versioni e le build devono poter essere verificate da chiunque: vedi [docs/verifying.md](docs/verifying.md)
+per il file dei checksum, commit firmati, l'attestazione di build e il controllo di licenza REUSE. I commit sono
+firmati con una chiave SSH; anche i tag saranno firmati quando esisterà una release (non ce n'è ancora).
+
+```bash
+uv run pytest -q                 # la suite, con le guardie di privacy e dei numeri
+uvx --from "reuse[charset-normalizer]" reuse lint   # ogni file dichiara la licenza
+```
+
+## Struttura del repository
+
+```text
+src/profile_mcp/      il server (nucleo, permessi, ritorni, pannello, schermata di consenso, MCP locale)
+tests/                432 test, inclusi quelli che bloccano gli agganci di FastMCP e gli esempi della documentazione
+docs/                 problemi, come funziona MCP, architettura, self-hosting, verifica, adr/
+deploy/               unit di systemd, frammenti nginx, modello del file di ambiente
+examples/             un profilo di esempio generico, descrizioni, un file sensibile locale, una demo offline
+assets/               banner, schede dei risultati e registrazioni della demo (generati da codice)
+```
+
+## Contribuire, sicurezza, licenza
+
+[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) (segnala le vulnerabilità in privato) ·
+[MIT](LICENSE) ([perché](docs/adr/0008-mit-license.md)).

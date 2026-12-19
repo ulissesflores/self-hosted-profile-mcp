@@ -1,0 +1,47 @@
+# /etc/systemd/system/profile-mcp.service
+[Unit]
+Description=Self-hosted profile MCP server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=profile-mcp
+Group=profile-mcp
+# Secrets live in a root-owned 0640 file, never in the repo. Variables: see profile-mcp.env.example.
+EnvironmentFile=/etc/profile-mcp/env
+Environment=PROFILE_DIR=/srv/profile-mcp/profile
+Environment=PROFILE_PROPOSALS_DIR=/var/lib/profile-mcp/proposals
+Environment=FASTMCP_HOME=/var/lib/profile-mcp/fastmcp
+Environment=FASTMCP_CHECK_FOR_UPDATES=off
+Environment=PORT=8765
+ExecStart=/opt/profile-mcp/.venv/bin/python -m profile_mcp.server
+Restart=on-failure
+RestartSec=5
+StateDirectory=profile-mcp
+StateDirectoryMode=0700
+UMask=0077
+# Hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+SystemCallArchitectures=native
+ReadOnlyPaths=/srv/profile-mcp/profile /opt/profile-mcp
+ReadWritePaths=/var/lib/profile-mcp
+MemoryMax=300M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

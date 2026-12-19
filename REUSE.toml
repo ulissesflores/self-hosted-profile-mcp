@@ -1,0 +1,8 @@
+version = 1
+
+[[annotations]]
+path = ["**.md", "**.json", "**.toml", "**.yml", "**.yaml", "**.svg", "**.gif", "**.tape", "**.html", "**.conf",
+        "**.service", "**.example", "**.lock", "LICENSE", ".gitignore", ".python-version"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 self-hosted-profile-mcp contributors"
+SPDX-License-Identifier = "MIT"

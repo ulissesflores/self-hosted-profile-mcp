@@ -1,0 +1,27 @@
+{
+  "01-about-me": {
+    "text": "Name, role, languages, time zone, tech stack.",
+    "sensitivity": "low",
+    "attention": false
+  },
+  "02-contacts": {
+    "text": "Work e-mail and how to reach you. No passwords.",
+    "sensitivity": "medium",
+    "attention": true
+  },
+  "03-work": {
+    "text": "What you work on, clients and availability.",
+    "sensitivity": "medium",
+    "attention": false
+  },
+  "04-infrastructure": {
+    "text": "Your machines and internal addresses. A map of your own setup.",
+    "sensitivity": "high",
+    "attention": true
+  },
+  "05-preferences": {
+    "text": "How you want to be answered: style and conduct. The one that helps any AI the most.",
+    "sensitivity": "low",
+    "attention": false
+  }
+}
