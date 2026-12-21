@@ -5,9 +5,13 @@ it, and report problems privately.
 
 ## Reporting a vulnerability
 
-Use GitHub's **private vulnerability reporting** on this repository (Security -> Report a vulnerability). Do
-not open a public issue for a security problem. Include what you found, how to reproduce it and the version.
-You will get an acknowledgement; a fix is released first and described publicly after.
+Report it privately at <https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new>
+(GitHub private vulnerability reporting). Do not open a public issue for a security problem. Include what you
+found, how to reproduce it and the version.
+
+Timeline: an acknowledgement within 7 days, a fix or a documented decision within 90 days, and coordinated
+public disclosure only after a fix is released (or after 90 days, whichever comes first). Reports are handled
+by the maintainer on a best-effort basis; there is no bug bounty.
 
 Only the latest release is supported.
 

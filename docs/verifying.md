@@ -6,7 +6,7 @@ run is what is published, using standard tools and no trust in this document.
 | Layer | What it proves | How to check |
 |---|---|---|
 | Tests | The behaviour the README claims | `uv run pytest -q` |
-| Checksums | The files of a checkout (and of a build) are byte-for-byte the recorded ones | `python3 scripts/make_checksums.py --verify SHA256SUMS`, or `sha256sum -c --ignore-missing SHA256SUMS` from the repository root |
+| Checksums | The files of a checkout are byte-for-byte the recorded ones; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Build attestation | A release file was built by this repository's CI from a given commit | `gh attestation verify <file> --repo <owner>/<repo>` |
 | Signed commits | The maintainer made them (tags will be signed too once a release exists) | `git log --show-signature` |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
@@ -14,16 +14,17 @@ run is what is published, using standard tools and no trust in this document.
 
 ## Checksums
 
-[`scripts/make_checksums.py`](../scripts/make_checksums.py) writes a `SHA256SUMS` file that lists every tracked
-file plus any wheel or source archive in `dist/`, in the format `sha256sum -c` understands. The CI uploads the
-file as a build artifact next to the wheel and the source archive. To check a clone against it:
+[`scripts/make_checksums.py`](../scripts/make_checksums.py) writes two files in the format `sha256sum -c`
+understands. The CI uploads both as build artifacts next to the wheel and the source archive:
+
+- `SHA256SUMS`: exactly two lines, the wheel and the source archive. In the folder where you downloaded them,
+  `sha256sum -c --strict SHA256SUMS` must print `OK` twice and nothing else.
+- `REPO-SHA256SUMS`: one line for every file tracked by git. To check a clone against it:
 
 ```bash
-git checkout <tag>
-python3 scripts/make_checksums.py --verify /path/to/SHA256SUMS      # prints "all files match"
+git checkout <commit>
+python3 scripts/make_checksums.py --verify /path/to/REPO-SHA256SUMS      # prints "all files match"
 ```
-
-A fresh checkout has no `dist/`; entries for build output are skipped until you run `uv build`.
 
 ## Build attestation
 
