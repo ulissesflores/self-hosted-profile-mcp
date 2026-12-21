@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --frozen
-      - run: uv run pytest -q
+      - run: uv run python run_all.py   # tests, then the integrity seal
 
   lint:
     runs-on: ubuntu-latest
@@ -31,6 +31,7 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run interrogate .
       - run: uvx reuse lint
+      - run: uvx --from cffconvert==2.0.0 cffconvert --validate
 
   fuzz:
     # Atheris has wheels for Linux only, and for the Python this project pins (.python-version).

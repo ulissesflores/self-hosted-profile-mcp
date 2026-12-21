@@ -6,3 +6,5 @@ dist/
 *.pyc
 .env
 .DS_Store
+docs/paper/
+.profile
