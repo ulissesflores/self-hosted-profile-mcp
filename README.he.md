@@ -11,7 +11,7 @@
 
 ![רישיון: MIT](https://img.shields.io/badge/license-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![בדיקות: 358](https://img.shields.io/badge/tests-358-0f766e)
+![בדיקות: 365](https://img.shields.io/badge/tests-365-0f766e)
 ![שרת MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 
@@ -29,7 +29,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-he-dark.svg">
-  <img alt="0 סעיפים מסומנים כברירת מחדל; 4 כלים, כולם מסוננים לפי ההרשאה של האפליקציה; 4 כתובות חזרה מובנות; 358 בדיקות" src="assets/brand/cards-he-light.svg" width="100%">
+  <img alt="0 סעיפים מסומנים כברירת מחדל; 4 כלים, כולם מסוננים לפי ההרשאה של האפליקציה; 4 כתובות חזרה מובנות; 365 בדיקות" src="assets/brand/cards-he-light.svg" width="100%">
 </picture>
 
 <div dir="rtl">
@@ -71,7 +71,7 @@
 ```bash
 git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 358 passed
+uv run pytest -q          # 365 passed
 uv run python examples/demo.py
 ```
 
@@ -140,7 +140,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # every file carries a licen
 
 ```text
 src/profile_mcp/      the server (core, grants, redirects, panel, consent screen, local MCP)
-tests/                358 tests, including the ones that pin FastMCP's hooks and the doc examples
+tests/                365 tests, including the ones that pin FastMCP's hooks and the doc examples
 docs/                 pain points, how MCP works, architecture, self-hosting, verifying, adr/
 deploy/               systemd unit, nginx snippets, environment file template
 examples/             a generic example profile, descriptions, a local sensitive file, an offline demo
