@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Tests for the one-line section descriptions shown on the consent screen and in the panel."""
+
 import json
 from pathlib import Path
 
@@ -26,7 +27,7 @@ def test_block_shows_description_under_each_box_and_warns_on_sensitive_ones():
     assert "checked" not in html  # nothing pre-ticked
     # the description comes right after the label of its own section
     i = html.index('value="04-infrastructure"')
-    assert "A map of your own setup" in html[i:i + 700]
+    assert "A map of your own setup" in html[i : i + 700]
 
 
 def test_section_without_description_shows_only_the_name():
@@ -41,11 +42,15 @@ def test_broken_or_missing_file_does_not_crash(tmp_path):
     bad = tmp_path / "x.json"
     bad.write_text("{not json")
     assert load_descriptions(bad) == {}
-    bad.write_text(json.dumps({
-        "01": {"text": "t", "sensitivity": "invented"},
-        "02": "x",
-        "03": {"text": "<b>ok</b>", "sensitivity": "low"},
-    }))
+    bad.write_text(
+        json.dumps(
+            {
+                "01": {"text": "t", "sensitivity": "invented"},
+                "02": "x",
+                "03": {"text": "<b>ok</b>", "sensitivity": "low"},
+            }
+        )
+    )
     d = load_descriptions(bad)
     assert list(d) == ["03"]
     line = description_line(d, "03")

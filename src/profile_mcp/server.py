@@ -5,6 +5,7 @@
 Run with `python -m profile_mcp.server` (configuration comes from PROFILE_* environment variables, see
 docs/self-hosting.md).
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -69,8 +70,14 @@ class OwnerGitHubProvider(GitHubProvider):
     pinned and why tests break if their shape changes.
     """
 
-    def __init__(self, *, owner_id: str, valid_sections: Callable[[], list[str]] = lambda: [],
-                 descriptions: dict[str, dict] | None = None, **kw):
+    def __init__(
+        self,
+        *,
+        owner_id: str,
+        valid_sections: Callable[[], list[str]] = lambda: [],
+        descriptions: dict[str, dict] | None = None,
+        **kw,
+    ):
         if not owner_id.isdigit():
             raise ValueError("owner_id must be the numeric GitHub account id")
         super().__init__(**kw)
@@ -119,8 +126,11 @@ class OwnerGitHubProvider(GitHubProvider):
             return await super().register_client(client_info)
         except RegistrationError as e:
             if e.error == "invalid_redirect_uri":
-                await self._log_block(client_info.redirect_uris or [], str(client_info.client_id or ""),
-                                      getattr(client_info, "client_name", None) or "")
+                await self._log_block(
+                    client_info.redirect_uris or [],
+                    str(client_info.client_id or ""),
+                    getattr(client_info, "client_name", None) or "",
+                )
             raise
 
     async def get_client(self, client_id: str):
@@ -168,7 +178,8 @@ class OwnerGitHubProvider(GitHubProvider):
             f"<p>App declared: <strong>{escape(name)}</strong><br />"
             f"Return domain: <strong>{escape(host_of(txn.client_redirect_uri))}</strong></p>"
             "<p>Only the profile owner can choose what an app may read. "
-            f'<a href="{link}">Sign in with GitHub</a>; the choice of sections appears after you sign in.</p>')
+            f'<a href="{link}">Sign in with GitHub</a>; the choice of sections appears after you sign in.</p>'
+        )
 
     async def _show_consent_page(self, request):
         if not self._owner_in(request):
@@ -186,16 +197,15 @@ class OwnerGitHubProvider(GitHubProvider):
         name = self._app_name(client, txn)
         # the framework's own text carries the declared name as sent: drop invisible control/format characters
         # from the whole page (nothing else on it needs them), whatever the name was
-        body = "".join(c for c in resp.body.decode("utf-8")
-                       if c in "\n\r\t" or unicodedata.category(c) not in ("Cc", "Cf"))
+        body = "".join(
+            c for c in resp.body.decode("utf-8") if c in "\n\r\t" or unicodedata.category(c) not in ("Cc", "Cf")
+        )
         marker = '<div class="button-group">'
         if marker not in body:  # the screen format changed: fail closed, never a page without the boxes
             return create_secure_html_response("<h1>Error</h1><p>Consent screen unavailable.</p>", 500)
-        block = consent_block(name, host_of(txn.client_redirect_uri), self._valid_sections(), [],
-                              self._descriptions)
+        block = consent_block(name, host_of(txn.client_redirect_uri), self._valid_sections(), [], self._descriptions)
         body = body.replace(marker, block + marker, 1)
-        body = body.replace("</head>", CONSENT_CSS + "</head>", 1) if "</head>" in body \
-            else CONSENT_CSS + body
+        body = body.replace("</head>", CONSENT_CSS + "</head>", 1) if "</head>" in body else CONSENT_CSS + body
         new = body.encode("utf-8")
         resp.body = new
         resp.headers["content-length"] = str(len(new))
@@ -210,7 +220,8 @@ class OwnerGitHubProvider(GitHubProvider):
         chosen = sorted({str(v) for v in form.getlist("sec") if str(v) in valid})
         if approved and not chosen:
             return create_secure_html_response(
-                "<h1>No section ticked</h1><p>Go back, tick at least one section or deny access.</p>", 400)
+                "<h1>No section ticked</h1><p>Go back, tick at least one section or deny access.</p>", 400
+            )
         resp = await super()._submit_consent(request)
         # the grant only after the parent validated CSRF/cookie and approved (302 approval response)
         if approved and isinstance(resp, RedirectResponse) and resp.status_code == 302:
@@ -223,8 +234,15 @@ class OwnerGitHubProvider(GitHubProvider):
                 # merely knows the txn_id cannot overwrite or move the choice.
                 n = secrets.token_urlsafe(24)
                 await self.grants.hold_pending(f"txn:{txn.txn_id}:{n}", name, chosen)
-                resp.set_cookie(_pending_cookie(txn.txn_id), n, max_age=15 * 60, path="/", secure=True,
-                                httponly=True, samesite="lax")
+                resp.set_cookie(
+                    _pending_cookie(txn.txn_id),
+                    n,
+                    max_age=15 * 60,
+                    path="/",
+                    secure=True,
+                    httponly=True,
+                    samesite="lax",
+                )
         return resp
 
     async def _handle_idp_callback(self, request):
@@ -313,9 +331,17 @@ def _grant() -> tuple[list[str], str, str]:
     return sections, str(c.get("app", "")), str(c.get("app_key", ""))
 
 
-def build_server(store: ProfileStore, auth, owner_id: str | None = None, *, _insecure_test_mode: bool = False,
-                 _check_override: Callable | None = None, proposals_enabled: bool = True,
-                 grants: GrantStore | None = None, panel=None) -> FastMCP:
+def build_server(
+    store: ProfileStore,
+    auth,
+    owner_id: str | None = None,
+    *,
+    _insecure_test_mode: bool = False,
+    _check_override: Callable | None = None,
+    proposals_enabled: bool = True,
+    grants: GrantStore | None = None,
+    panel=None,
+) -> FastMCP:
     if auth is None and not _insecure_test_mode:
         raise ValueError("auth is required (a server without login does not start)")
     check = _check_override or owner_check(owner_id)
@@ -356,6 +382,7 @@ def build_server(store: ProfileStore, auth, owner_id: str | None = None, *, _ins
         return body
 
     if proposals_enabled:
+
         @mcp.tool(auth=check)
         def propose_fact(section: str, fact: str, source: str) -> str:
             """Propose a new fact for the PROPOSALS queue. It does not change the profile; the owner approves first."""
@@ -376,8 +403,9 @@ def build_server(store: ProfileStore, auth, owner_id: str | None = None, *, _ins
     return mcp
 
 
-def make_provider(env, valid_sections: Callable[[], list[str]] = lambda: [], storage=None,
-                  descriptions: dict[str, dict] | None = None):
+def make_provider(
+    env, valid_sections: Callable[[], list[str]] = lambda: [], storage=None, descriptions: dict[str, dict] | None = None
+):
     owner_check(env["PROFILE_OWNER_GITHUB_ID"])  # validate the id early
     key = env["PROFILE_JWT_SIGNING_KEY"]
     if len(key.encode()) < 32 or key == env["PROFILE_GITHUB_CLIENT_SECRET"]:
@@ -411,16 +439,30 @@ def main() -> None:  # pragma: no cover - production wiring, exercised by the wa
     store = ProfileStore(Path(env["PROFILE_DIR"]), Path(env["PROFILE_PROPOSALS_DIR"]))
     descriptions = descriptions_from_env(env)
     auth = make_provider(env, store.list_sections, descriptions=descriptions)
-    panel = Panel(PanelConfig(
-        base_url=env["PROFILE_BASE_URL"], secret_key=env["PROFILE_JWT_SIGNING_KEY"],
-        # the panel's own OAuth App (exact callback /auth/callback/panel) if set; otherwise reuse the server's
-        client_id=env.get("PROFILE_PANEL_GITHUB_CLIENT_ID", env["PROFILE_GITHUB_CLIENT_ID"]),
-        client_secret=env.get("PROFILE_PANEL_GITHUB_CLIENT_SECRET", env["PROFILE_GITHUB_CLIENT_SECRET"]),
-        allowed_id=env["PROFILE_OWNER_GITHUB_ID"], grants=auth.grants,
-        valid_sections=store.list_sections, revoke=auth.revoke_app,
-        redirects=auth.redirects, apply=auth.sync_redirects, descriptions=descriptions))
-    srv = build_server(store, auth, env["PROFILE_OWNER_GITHUB_ID"],
-                       proposals_enabled=proposals_enabled_from_env(env), grants=auth.grants, panel=panel)
+    panel = Panel(
+        PanelConfig(
+            base_url=env["PROFILE_BASE_URL"],
+            secret_key=env["PROFILE_JWT_SIGNING_KEY"],
+            # the panel's own OAuth App (exact callback /auth/callback/panel) if set; otherwise reuse the server's
+            client_id=env.get("PROFILE_PANEL_GITHUB_CLIENT_ID", env["PROFILE_GITHUB_CLIENT_ID"]),
+            client_secret=env.get("PROFILE_PANEL_GITHUB_CLIENT_SECRET", env["PROFILE_GITHUB_CLIENT_SECRET"]),
+            allowed_id=env["PROFILE_OWNER_GITHUB_ID"],
+            grants=auth.grants,
+            valid_sections=store.list_sections,
+            revoke=auth.revoke_app,
+            redirects=auth.redirects,
+            apply=auth.sync_redirects,
+            descriptions=descriptions,
+        )
+    )
+    srv = build_server(
+        store,
+        auth,
+        env["PROFILE_OWNER_GITHUB_ID"],
+        proposals_enabled=proposals_enabled_from_env(env),
+        grants=auth.grants,
+        panel=panel,
+    )
     public_host = urlparse(env["PROFILE_BASE_URL"]).hostname
     # allowed_hosts: nginx forwards Host=<domain>; without this FastMCP's host protection answers 421.
     srv.run(transport="http", host="127.0.0.1", port=int(env.get("PORT", "8765")), allowed_hosts=[public_host])

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Real HTTP path (ASGI) with a Bearer token: no token is 401; another account sees nothing; the owner reads."""
+
 import httpx2 as httpx
 import pytest
 from fastmcp import Client
@@ -12,8 +13,14 @@ from profile_mcp.core import ProfileStore
 from profile_mcp.server import build_server
 
 TOKENS = {
-    "tok-owner": {"client_id": "x", "scopes": [], "sub": "42",
-                  "sections": ["01-about-me", "02-accounts", "03-education"], "app": "Test", "app_key": "k1"},
+    "tok-owner": {
+        "client_id": "x",
+        "scopes": [],
+        "sub": "42",
+        "sections": ["01-about-me", "02-accounts", "03-education"],
+        "app": "Test",
+        "app_key": "k1",
+    },
     "tok-other": {"client_id": "y", "scopes": [], "sub": "999"},
     "tok-lookalike": {"client_id": "z", "scopes": [], "sub": "420"},  # the owner id is "42": exact match, not prefix
 }
@@ -30,6 +37,7 @@ def factory(app):
     def make(**kw):
         kw.pop("transport", None)
         return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), **kw)
+
     return make
 
 
@@ -48,8 +56,11 @@ async def test_no_token_is_401(app):
     _, a = app
     async with a.router.lifespan_context(a):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a), base_url="http://t") as c:
-            r = await c.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
-                             headers={"Accept": "application/json, text/event-stream"})
+            r = await c.post(
+                "/mcp",
+                json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"},
+                headers={"Accept": "application/json, text/event-stream"},
+            )
             assert r.status_code == 401
 
 
@@ -70,8 +81,12 @@ async def test_other_account_sees_nothing_and_calls_nothing(app, tok):
     async with a.router.lifespan_context(a):
         async with client(a, tok) as c:
             assert await c.list_tools() == []
-            for name, args in [("read_profile", {}), ("list_sections", {}), ("read_section", {"name": "01-about-me"}),
-                               ("propose_fact", {"section": "01-about-me", "fact": "x", "source": "y"})]:
+            for name, args in [
+                ("read_profile", {}),
+                ("list_sections", {}),
+                ("read_section", {"name": "01-about-me"}),
+                ("propose_fact", {"section": "01-about-me", "fact": "x", "source": "y"}),
+            ]:
                 with pytest.raises(ToolError, match="not authorized"):
                     await c.call_tool(name, args)
 

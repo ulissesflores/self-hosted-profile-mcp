@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Tests for owner_check: only the numeric GitHub id in the token's sub claim is accepted."""
+
 from types import SimpleNamespace
 
 import pytest
@@ -29,8 +30,16 @@ def test_only_the_numeric_id_is_checked_the_login_is_ignored():
 
 @pytest.mark.parametrize(
     "claims",
-    [{}, {"sub": ""}, {"sub": None}, {"sub": "43"}, {"sub": "420"}, {"sub": ["42"]},
-     {"login": "owner"}, {"login": ["owner"]}],
+    [
+        {},
+        {"sub": ""},
+        {"sub": None},
+        {"sub": "43"},
+        {"sub": "420"},
+        {"sub": ["42"]},
+        {"login": "owner"},
+        {"login": ["owner"]},
+    ],
 )
 def test_other_id_or_odd_claim_denies(claims):
     assert owner_check("42")(ctx(claims)) is False

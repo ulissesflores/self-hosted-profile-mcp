@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Web panel at /panel: own GitHub login, owner id only, CSRF, change sections, revoke, accesses."""
+
 import re
 from urllib.parse import parse_qs, urlparse
 
@@ -36,10 +37,19 @@ async def stack(dirs):
         assert redirect == "https://example.com/auth/callback/panel"
         return None if code == "bad" else who["id"]
 
-    panel = Panel(PanelConfig(base_url="https://example.com", secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
-                              client_id="cid", client_secret="secret", allowed_id="42", grants=prov.grants,
-                              valid_sections=store.list_sections, revoke=prov.revoke_app,
-                              exchange=exchange))
+    panel = Panel(
+        PanelConfig(
+            base_url="https://example.com",
+            secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
+            client_id="cid",
+            client_secret="secret",
+            allowed_id="42",
+            grants=prov.grants,
+            valid_sections=store.list_sections,
+            revoke=prov.revoke_app,
+            exchange=exchange,
+        )
+    )
     srv = build_server(store, prov, "42", grants=prov.grants, panel=panel)
     await prov.grants.grant("app1", CB, "App <b>One</b>", ["01-about-me"])
     return prov, srv.http_app(path="/mcp"), who
@@ -114,9 +124,11 @@ async def test_changing_sections_applies_immediately_and_ignores_invalid_names(s
     async with app.router.lifespan_context(app):
         async with http(app) as c:
             _, csrf = await sign_in(c)
-            r = await c.post("/panel/sections", data={"csrf": csrf, "key": k,
-                                                      "sec": ["02-accounts", "secrets"]},
-                             headers={"Origin": "https://example.com"})
+            r = await c.post(
+                "/panel/sections",
+                data={"csrf": csrf, "key": k, "sec": ["02-accounts", "secrets"]},
+                headers={"Origin": "https://example.com"},
+            )
     assert r.status_code == 303
     assert (await prov.grants.get(k)).sections == ["02-accounts"]
 

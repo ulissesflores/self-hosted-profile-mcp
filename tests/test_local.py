@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Tests for the local (stdio) MCP: plain or externally decrypted JSON file, top-level keys only, masked errors."""
+
 import json
 import shlex
 import subprocess
@@ -56,7 +57,8 @@ def test_reads_section_as_json(store):
 
 
 @pytest.mark.parametrize(
-    "name", ["", "../x", "national_id", "identity/national_id", "IDENTITY", "sops", "identity.full_name"])
+    "name", ["", "../x", "national_id", "identity/national_id", "IDENTITY", "sops", "identity.full_name"]
+)
 def test_rejects_unknown_section(store, name):
     with pytest.raises(KeyError):
         store.read_section(name)

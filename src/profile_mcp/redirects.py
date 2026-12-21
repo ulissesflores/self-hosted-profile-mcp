@@ -8,6 +8,7 @@ A blocked attempt stores only the address, the name/id the client declared and t
 or content). Any client on the internet can feed attempts, so: a cap, dedupe, a 7-day expiry, and the
 panel shows the name as "declared, not verified".
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -67,7 +68,7 @@ def validate_redirect(uri: str) -> str:
     if any(seg in ("..", ".") for seg in p.path.split("/")):
         raise ValueError("a path with . or .. is not allowed")
     scheme, _, rest = u.partition("://")  # scheme and domain lowercase; the rest stays as given
-    return f"{scheme.lower()}://{p.netloc.lower()}{rest[len(p.netloc):]}"
+    return f"{scheme.lower()}://{p.netloc.lower()}{rest[len(p.netloc) :]}"
 
 
 def clean_name(name: str) -> str:
@@ -103,8 +104,11 @@ class _State(BaseModel):
 class RedirectStore:
     def __init__(self, storage):
         self._state = PydanticAdapter[_State](
-            key_value=storage, pydantic_model=_State,
-            default_collection="profile-redirects", raise_on_validation_error=True)
+            key_value=storage,
+            pydantic_model=_State,
+            default_collection="profile-redirects",
+            raise_on_validation_error=True,
+        )
         self._lock = asyncio.Lock()
 
     async def _load(self) -> _State:
@@ -143,8 +147,14 @@ class RedirectStore:
             if prev is None and len(state.attempts) >= MAX_ATTEMPTS:  # full: refuse the new one, never evict the old
                 return False
             state.attempts[tid] = Attempt(
-                id=tid, uri=uri, host=(urlparse(uri).hostname or "").lower(), client_id=client_id[:200],
-                name=clean_name(name), when=now, times=(prev.times + 1 if prev else 1))
+                id=tid,
+                uri=uri,
+                host=(urlparse(uri).hostname or "").lower(),
+                client_id=client_id[:200],
+                name=clean_name(name),
+                when=now,
+                times=(prev.times + 1 if prev else 1),
+            )
             await self._save(state)
         return True
 
@@ -154,8 +164,9 @@ class RedirectStore:
             state = await self._load()
             if uri not in state.allowed and len(state.allowed) >= MAX_ALLOWED:
                 raise ValueError(f"limit of {MAX_ALLOWED} allowed addresses; remove one")
-            item = state.allowed.get(uri) or Allowed(uri=uri, host=(urlparse(uri).hostname or "").lower(),
-                                                     created=time.time())
+            item = state.allowed.get(uri) or Allowed(
+                uri=uri, host=(urlparse(uri).hostname or "").lower(), created=time.time()
+            )
             state.allowed[uri] = item
             state.attempts.pop(attempt_id(uri), None)
             await self._save(state)

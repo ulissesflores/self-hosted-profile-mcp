@@ -7,6 +7,7 @@ No network and no login: tokens are faked with the same claims a real grant prod
 
 Run: uv run python examples/demo.py
 """
+
 import asyncio
 import logging
 import tempfile
@@ -29,10 +30,20 @@ PROFILE = Path(__file__).parent / "profile"
 FICTIONAL_START = 1894699800
 OWNER = {"sub": "42", "scopes": []}
 TOKENS = {
-    "notes": {**OWNER, "client_id": "notes", "sections": ["01-about-me", "05-preferences"],
-              "app": "Notes app", "app_key": "k1"},
-    "coder": {**OWNER, "client_id": "coder", "sections": ["01-about-me", "03-work", "04-infrastructure"],
-              "app": "Coding agent", "app_key": "k2"},
+    "notes": {
+        **OWNER,
+        "client_id": "notes",
+        "sections": ["01-about-me", "05-preferences"],
+        "app": "Notes app",
+        "app_key": "k1",
+    },
+    "coder": {
+        **OWNER,
+        "client_id": "coder",
+        "sections": ["01-about-me", "03-work", "04-infrastructure"],
+        "app": "Coding agent",
+        "app_key": "k2",
+    },
 }
 
 
@@ -51,8 +62,7 @@ def say(line: str = "") -> None:
 async def main() -> None:
     with tempfile.TemporaryDirectory() as proposals:
         grants = GrantStore(MemoryStore())
-        server = build_server(ProfileStore(PROFILE, Path(proposals)), StaticTokenVerifier(TOKENS), "42",
-                              grants=grants)
+        server = build_server(ProfileStore(PROFILE, Path(proposals)), StaticTokenVerifier(TOKENS), "42", grants=grants)
         app = server.http_app(path="/mcp")
         async with app.router.lifespan_context(app):
             for token, label in (("notes", "Notes app"), ("coder", "Coding agent")):

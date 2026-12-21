@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Tests for ProfileStore: closed section list, no path escape, proposal queue."""
+
 import pytest
 
 from profile_mcp.core import ProfileStore, ProposalRejected
@@ -27,8 +28,17 @@ def test_reads_section(store):
 
 @pytest.mark.parametrize(
     "name",
-    ["../secrets.sops", "secrets.sops", "PASTE-INTO-CHAT", "01-about-me.md", "/etc/passwd", "", "01-about-me\x00",
-     "PROFILE", "PROFILE.md"],
+    [
+        "../secrets.sops",
+        "secrets.sops",
+        "PASTE-INTO-CHAT",
+        "01-about-me.md",
+        "/etc/passwd",
+        "",
+        "01-about-me\x00",
+        "PROFILE",
+        "PROFILE.md",
+    ],
 )
 def test_rejects_name_outside_the_list(store, name):
     with pytest.raises(KeyError):
@@ -45,8 +55,20 @@ def test_section_numbered_10_or_more_is_listed(dirs):
 
 @pytest.mark.parametrize(
     "filename",
-    ["1-short.md", "001-three-digits.md", "01-Upper.md", "01-under_score.md", "01-.md", "01-x.md.bak", "01-x.txt",
-     "xx-letters.md", "01 space.md", ".01-hidden.md", "01-x.sops.yaml", "age-key.md"],
+    [
+        "1-short.md",
+        "001-three-digits.md",
+        "01-Upper.md",
+        "01-under_score.md",
+        "01-.md",
+        "01-x.md.bak",
+        "01-x.txt",
+        "xx-letters.md",
+        "01 space.md",
+        ".01-hidden.md",
+        "01-x.sops.yaml",
+        "age-key.md",
+    ],
 )
 def test_odd_file_names_are_never_listed_or_served(dirs, filename):
     profile, proposals = dirs

@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Every call is filtered by the app's grant (the `sections` claim); secret files are never exposed."""
+
 import httpx2 as httpx
 import pytest
 from fastmcp import Client
@@ -16,12 +17,22 @@ from profile_mcp.server import build_server
 OWNER = {"sub": "42", "scopes": []}
 TOKENS = {
     "tok-a": {**OWNER, "client_id": "a", "sections": ["01-about-me", "03-education"], "app": "App A", "app_key": "ka"},
-    "tok-b": {**OWNER, "client_id": "b", "sections": ["01-about-me", "02-accounts", "03-education"],
-              "app": "App B", "app_key": "kb"},
+    "tok-b": {
+        **OWNER,
+        "client_id": "b",
+        "sections": ["01-about-me", "02-accounts", "03-education"],
+        "app": "App B",
+        "app_key": "kb",
+    },
     "tok-empty": {**OWNER, "client_id": "c", "sections": [], "app": "App C", "app_key": "kc"},
     "tok-no-claim": {**OWNER, "client_id": "d"},
-    "tok-secrets": {**OWNER, "client_id": "e", "sections": ["secrets", "../secrets.sops", "PROFILE"],
-                    "app": "E", "app_key": "ke"},
+    "tok-secrets": {
+        **OWNER,
+        "client_id": "e",
+        "sections": ["secrets", "../secrets.sops", "PROFILE"],
+        "app": "E",
+        "app_key": "ke",
+    },
 }
 
 
@@ -37,6 +48,7 @@ def cli(app, token):
     def f(**kw):
         kw.pop("transport", None)
         return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), **kw)
+
     return Client(StreamableHttpTransport("http://t/mcp", auth=token, httpx_client_factory=f))
 
 

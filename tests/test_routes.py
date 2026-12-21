@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Pins the public route list a reverse proxy has to expose (see deploy/)."""
+
 from pathlib import Path
 
 from key_value.aio.stores.memory import MemoryStore
@@ -52,9 +53,18 @@ def test_panel_routes_are_pinned(dirs):
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore())
-    panel = Panel(PanelConfig(base_url="https://example.com", secret_key="k" * 40, client_id="c",
-                              client_secret="s", allowed_id="42", grants=prov.grants,
-                              valid_sections=store.list_sections, revoke=prov.revoke_app))
+    panel = Panel(
+        PanelConfig(
+            base_url="https://example.com",
+            secret_key="k" * 40,
+            client_id="c",
+            client_secret="s",
+            allowed_id="42",
+            grants=prov.grants,
+            valid_sections=store.list_sections,
+            revoke=prov.revoke_app,
+        )
+    )
     srv = build_server(store, prov, "42", grants=prov.grants, panel=panel)
     routes = {r.path for r in srv.http_app(path="/mcp").routes}
     assert PANEL_ROUTES <= routes
@@ -73,12 +83,15 @@ def test_no_panel_routes_without_a_panel(dirs):
 
 # ---- the nginx example never writes one-time secrets (code, state, transaction id) to the access log ----
 NGINX = Path(__file__).parent.parent / "deploy" / "nginx-profile-mcp.conf"
-QUERY_VARS = ("$request ", "$request\"", "$request_uri", "$args", "$query_string", "$is_args", "$arg_")
+QUERY_VARS = ("$request ", '$request"', "$request_uri", "$args", "$query_string", "$is_args", "$arg_")
 
 
 def _active_lines() -> list[str]:
-    return [line.split("#", 1)[0].strip() for line in NGINX.read_text(encoding="utf-8").splitlines()
-            if line.split("#", 1)[0].strip()]
+    return [
+        line.split("#", 1)[0].strip()
+        for line in NGINX.read_text(encoding="utf-8").splitlines()
+        if line.split("#", 1)[0].strip()
+    ]
 
 
 def _location_blocks() -> dict[str, list[str]]:

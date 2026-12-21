@@ -12,6 +12,7 @@ file path as its last argument (e.g. `sops -d --output-type json`, `age -d -i /p
 
 Run: PROFILE_LOCAL_FILE=/path/to/sensitive.json python -m profile_mcp.local
 """
+
 from __future__ import annotations
 
 import json
@@ -27,8 +28,14 @@ from fastmcp.exceptions import ToolError
 
 def decrypt_with_command(path: Path, command: str) -> dict:
     """Run `<command> <path>` (no shell) and parse its stdout as JSON."""
-    r = subprocess.run([*shlex.split(command), str(path)], capture_output=True, text=True, timeout=30, check=True,
-                       stdin=subprocess.DEVNULL)  # never read the MCP protocol stream
+    r = subprocess.run(
+        [*shlex.split(command), str(path)],
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=True,
+        stdin=subprocess.DEVNULL,
+    )  # never read the MCP protocol stream
     return json.loads(r.stdout)
 
 
