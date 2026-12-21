@@ -12,7 +12,10 @@ import make_figures  # noqa: E402
 
 
 def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
-    """Redraw every figure and compare with the committed file; each headline number must be printed in it."""
+    """Redraw every figure and compare with the committed file; each headline number must be printed in it.
+
+    The paper variant must have no background, no drawn title and the number format of its edition.
+    """
     drawn = make_figures.render_all()
     assert drawn and all(
         (ROOT / "assets" / "figures" / name).read_text(encoding="utf-8") == svg for name, svg in drawn.items()
@@ -22,3 +25,11 @@ def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
     assert f"{numbers['surface.with_gate.page_bytes_min']:,} bytes" in surface
     assert f"{numbers['surface.without_gate.names_visible']} of {numbers['surface.sections']}" in surface
     assert f"{numbers['threats.covered']} covered" in drawn["threats-en-light.svg"]
+    # the paper variant is transparent, leaves the title to the caption and prints numbers as the edition does
+    hi = numbers["surface.without_gate.page_bytes_max"]
+    for lang in ("en", "pt-BR", "es", "it"):
+        for name in ("surface", "threats"):
+            svg = drawn[f"{name}-{lang}-paper.svg"]
+            assert "<rect width=" not in svg
+            assert make_figures.TEXT[lang][f"{name}_title"] not in svg.split("</desc>", 1)[1]
+        assert f"{hi:,}".replace(",", make_figures.TEXT[lang]["thousands"]) in drawn[f"surface-{lang}-paper.svg"]

@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `9d963cc43b58abb61bedc48d1e2dd92ba1aa2dc77f0b369b2872314fdf84e60e`
+`chain_hash`: `e03523c33d8f58a6c10544aaff8efa106577b1e97bedef6f5c2b29d199f686e7`
 
 SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -41,7 +41,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 fi
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
-- `cc1694365f77ef0669edfa07525b42284e5785645be851cfabe4cc7a333bf6ba`  scripts/make_figures.py
+- `4f081fa7a3d17b9a5d093c4017169ffc53678ea40dd2bd883654f44b3cc216f0`  scripts/make_figures.py
 - `b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48`  scripts/measure_fuzz.py
 - `33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598`  scripts/measure_surface.py
 - `9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea`  scripts/measure_threats.py
@@ -66,7 +66,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 fi
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
 - `67e71209add7c41724e95b65ed78695122774225eb7b0951997b644c7b0144f1`  tests/test_descriptions.py
 - `1acf92fa505f65e89c406e251f9fcf5dce9ca63e017d27a5a35ab03b2c907863`  tests/test_docs_example.py
-- `83462275a2644f8c14035b6c6d6b15b96299e3d80f4e5ec1dbb688f5a864784b`  tests/test_figures.py
+- `f8141769ce00b0d4504eb0809516be3972b7a46fb90b84b079f8ec856e37f053`  tests/test_figures.py
 - `064e5bc3b60f9ef50ea82b1f678d9b368f1c5c9735b36ee53c04abd7eb6bc9fc`  tests/test_filter.py
 - `e642971582b4a9cdbbbb84f860a6e9311eb36b66a59ebfa2c81201abfe739c58`  tests/test_fuzz_targets.py
 - `5af45fb7df64b4526c3472ec64a422c21188fb7b7cc1b65d4c021ec825979432`  tests/test_grants.py
@@ -131,8 +131,28 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 fi
 - assets/demo/consent-filter-light.tape
 - assets/figures/surface-en-dark.svg
 - assets/figures/surface-en-light.svg
+- assets/figures/surface-en-paper.svg
+- assets/figures/surface-es-dark.svg
+- assets/figures/surface-es-light.svg
+- assets/figures/surface-es-paper.svg
+- assets/figures/surface-it-dark.svg
+- assets/figures/surface-it-light.svg
+- assets/figures/surface-it-paper.svg
+- assets/figures/surface-pt-BR-dark.svg
+- assets/figures/surface-pt-BR-light.svg
+- assets/figures/surface-pt-BR-paper.svg
 - assets/figures/threats-en-dark.svg
 - assets/figures/threats-en-light.svg
+- assets/figures/threats-en-paper.svg
+- assets/figures/threats-es-dark.svg
+- assets/figures/threats-es-light.svg
+- assets/figures/threats-es-paper.svg
+- assets/figures/threats-it-dark.svg
+- assets/figures/threats-it-light.svg
+- assets/figures/threats-it-paper.svg
+- assets/figures/threats-pt-BR-dark.svg
+- assets/figures/threats-pt-BR-light.svg
+- assets/figures/threats-pt-BR-paper.svg
 - codemeta.json
 - docs/adr/0001-single-account-by-numeric-id.md
 - docs/adr/0002-consent-per-app-and-section.md
