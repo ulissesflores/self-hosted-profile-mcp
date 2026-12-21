@@ -21,6 +21,8 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "dist"}
+# Timestamp authorities sign with certificates that carry a contact e-mail; those files are never edited.
+SKIP_PREFIXES = ("timestamps/",)
 TEXT = {
     ".py",
     ".md",
@@ -35,6 +37,8 @@ TEXT = {
     ".example",
     ".tape",
     ".txt",
+    ".cff",
+    ".in",
     "",
 }
 THIS = Path(__file__).resolve()
@@ -64,7 +68,13 @@ def files():
     listed = _git("ls-files", "-z")
     paths = [ROOT / n for n in listed.split("\0") if n] if listed is not None else sorted(ROOT.rglob("*"))
     for p in paths:
-        if not p.is_file() or SKIP_DIRS & set(p.relative_to(ROOT).parts) or p.resolve() == THIS:
+        rel = p.relative_to(ROOT)
+        if (
+            not p.is_file()
+            or SKIP_DIRS & set(rel.parts)
+            or p.resolve() == THIS
+            or rel.as_posix().startswith(SKIP_PREFIXES)
+        ):
             continue
         if p.suffix in TEXT:
             yield p
@@ -93,24 +103,35 @@ def test_the_scan_sees_the_repository():
     assert {"README.md", "server.py", "SECURITY.md"} <= names
 
 
-@pytest.mark.parametrize("path", FILES, ids=lambda p: str(p.relative_to(ROOT)))
-def test_no_personal_data(path):
-    """Find no personal path, address, IP, key material or work note in a tracked text file."""
+def _findings(path: Path) -> list[str]:
+    """Return the privacy findings of one text file, as ``label in path`` strings."""
+    rel = path.relative_to(ROOT)
     text = path.read_text(encoding="utf-8", errors="ignore")
-    for label, rx in PATTERNS.items():
-        if label in FIXTURES.get(path.name, set()):
-            continue
-        assert not rx.search(text), f"{label} in {path.relative_to(ROOT)}"
+    found = [
+        f"{label} in {rel}"
+        for label, rx in PATTERNS.items()
+        if label not in FIXTURES.get(path.name, set()) and rx.search(text)
+    ]
     if path.name in THIRD_PARTY:
-        return
+        return found
     for m in EMAIL.finditer(text):
         domain = m.group(0).split("@")[1].lower()
-        assert domain in OK_EMAIL_DOMAINS or domain.endswith(".example"), f"e-mail {m.group(0)} in {path.name}"
+        if not (domain in OK_EMAIL_DOMAINS or domain.endswith(".example")):
+            found.append(f"e-mail {m.group(0)} in {rel}")
     for m in IPV4.finditer(text):
         parts = [int(x) for x in m.groups()]
-        if m.group(0) in OK_IPS or any(x > 255 for x in parts) or m.group(0).startswith(DOC_PREFIXES):
-            continue
-        pytest.fail(f"IP address {m.group(0)} in {path.relative_to(ROOT)}")
+        if not (m.group(0) in OK_IPS or any(x > 255 for x in parts) or m.group(0).startswith(DOC_PREFIXES)):
+            found.append(f"IP address {m.group(0)} in {rel}")
+    return found
+
+
+def test_no_personal_data():
+    """Find no personal path, address, IP, key material or work note in any tracked text file.
+
+    One case for the whole tree on purpose: a new file must not change the number of tests the README states.
+    """
+    findings = [f for path in FILES for f in _findings(path)]
+    assert not findings, "\n".join(findings)
 
 
 def test_git_author_and_committer_are_one_consistent_public_address():

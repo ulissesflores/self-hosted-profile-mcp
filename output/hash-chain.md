@@ -1,0 +1,144 @@
+# Hash chain
+
+`chain_hash`: `8be699b497da182c51c64a750d18bf97f76b2cffd80cfa9c0d40c3a9a3fcb2eb`
+
+SHA-256 over the sorted `digest  path` lines of the files inside the seal (64 files). Recompute with `python3 make_provenance.py --verify`.
+
+## Inside the seal
+
+- `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
+- `d82e7756d95ad0488ce1a46c6af2e6122113f10d3b1949bbdb113092267462fd`  .github/requirements/fuzz.in
+- `159c09d0720cca8881fa02fd501011cbe58b8025a917c0e92f6c1df8cc91a18d`  .github/requirements/fuzz.txt
+- `b155e42a058e1ba9cf811af12a3b6c707d7a00bd8fd064cd41f6006a73e3068c`  .github/workflows/ci.yml
+- `98105da181dfbd975a1bd45803de5314e50ba1a754f99835f17a14bf4662e447`  .github/workflows/codeql.yml
+- `f48da076aa0e6aa89c10f7dfa885c3d084f61f788de6f723ba69979ab96b727f`  .github/workflows/scorecard.yml
+- `02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398`  .python-version
+- `f8fd78c9667c8a71a48a4f2e3c3f1b55c1585834c8f50e60300ea2c0b69c000a`  LICENSE
+- `f8fd78c9667c8a71a48a4f2e3c3f1b55c1585834c8f50e60300ea2c0b69c000a`  LICENSES/MIT.txt
+- `68d9880f91965031f7fa0a8e2c80943a6b684d5375195a106db9f95d914cdc17`  colab/replication.ipynb
+- `5f95b01a49fb30485cad450bbdf14cc53987225a125728a1aaf6b479c79323d7`  deploy/nginx-profile-mcp.conf
+- `4d5ca735bb9f944b6174f7716e7fa9189efdd03c52152bd927916e776631697c`  deploy/profile-mcp.env.example
+- `9c09f34cd4555fb22dfb9fa726f3159db38499c296748026f103af4b14f282d3`  deploy/profile-mcp.service
+- `fd4e00613e3db659d089324da84360815d8c28ea893ccea91cdde71b822a0f29`  examples/demo.py
+- `4b090519f45b3f8078ba9725e483c71c290bb6519a63e3fe92fac89317c718cd`  examples/descriptions.json
+- `953f102addd74ed8eb043224d45c1e6664ee3793a1c118b14d4cf34f978d5979`  examples/local-sensitive.json
+- `15f6bc9918aa0f806349bdbed5cdc9055f1ee2f747f30117d08bdde7b1413e9a`  examples/profile/01-about-me.md
+- `abf5fdfcf7bdaf10337668d76a84b2465a0438eda6413ad6ab0cab184c2c1d15`  examples/profile/02-contacts.md
+- `a9a35641956e74d8b0668095183659573e39d9cd1b374d408e730d9b80609345`  examples/profile/03-work.md
+- `5c014a831f596af9a004e1d73037054e7c2422965caf46354929c69c1a8b04df`  examples/profile/04-infrastructure.md
+- `c36cdf0c7e5563976b9f5b39e9e8fd8d2529444ac9c594051da1da58c41c92b2`  examples/profile/05-preferences.md
+- `82a8d03e938a68a7b993c4b097477aa6c565f97c4b288639b68c2d1e7e4bef28`  fuzz/run.py
+- `4179e10b609d045d33beb2dc9b9f2649da8e2915e7611dc0b51136f8b269bde7`  fuzz/targets.py
+- `21d0adcabdaba6b83af7c3a7ead692cb182f108ecb891e07dcfa11a894d76489`  make_provenance.py
+- `6e59aad4c1e0ef5aa4ed1cfd354cf17548bde07f89467a2686bb45cae0061e38`  pyproject.toml
+- `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
+- `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
+- `ed5be0456eca0ec7e154a523826e8a60d1946cf910ed968f6824be19a9c39d7a`  src/profile_mcp/__init__.py
+- `9bc5ed77317d45a0cca8fc76c742bde2a7de4f8a1104e0a63b048cc3214ba4e7`  src/profile_mcp/consent_ui.py
+- `71f2f2a93f58c926c14bf73cab5267f056cffc81f78a4375953becf36a5aad50`  src/profile_mcp/core.py
+- `66da911e312867f6afd1485b04aea3c9a6b4dab1097a03633f5381d77eb82069`  src/profile_mcp/descriptions.py
+- `0b8b8768d091a630070af4f39247346a5ee5a499ef14165bf8097f67d36e3245`  src/profile_mcp/grants.py
+- `ef318ce4835cbad087b4acff3f675e632a8c3c75432f81d6563b5ab714b7c4f8`  src/profile_mcp/local.py
+- `a0f1d987617565399e0dd72d6df5be3efa103883a462064806915bbcf631ce1e`  src/profile_mcp/panel.py
+- `d836e4eed7b45ad25b0a57cf30790929d50625b8415c8bf3c22c57d3246eb8d4`  src/profile_mcp/redirects.py
+- `632d5eb0451808925835a922d0f64e2e356ba7d28e45ca42247c55f94b18d96c`  src/profile_mcp/server.py
+- `4312a4bf54efbb26c8dd89b82744db72e66f275e2d1eb931d3c2d45e83b89165`  src/profile_mcp/theme.py
+- `07019d3f0d06031d1294d79d0d96d79cb0bff7bf54243db1c4df05da5d192da4`  tests/conftest.py
+- `a6fbd6bf328009eb98452f0f816b50770010dd13ec6e0ca7d708bd15dae0f94e`  tests/test_auth.py
+- `345d762de851e84599971b8444717c45da5c8d90d1cc06a7dd4513bad9114c9c`  tests/test_brand_numbers.py
+- `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
+- `34528acf7bc918e38f8e074570040fb00a046c0b87683412debeb6e054f25033`  tests/test_consent.py
+- `82f7d733b8da5ff65d9bceee67c39de82262dfc34652059f2b62c6795ece350d`  tests/test_core.py
+- `fc659c460873fb3fe34c39aaece2a99c2588d92cc566194dd9ad0914861991e4`  tests/test_core_review.py
+- `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
+- `67e71209add7c41724e95b65ed78695122774225eb7b0951997b644c7b0144f1`  tests/test_descriptions.py
+- `1acf92fa505f65e89c406e251f9fcf5dce9ca63e017d27a5a35ab03b2c907863`  tests/test_docs_example.py
+- `064e5bc3b60f9ef50ea82b1f678d9b368f1c5c9735b36ee53c04abd7eb6bc9fc`  tests/test_filter.py
+- `e642971582b4a9cdbbbb84f860a6e9311eb36b66a59ebfa2c81201abfe739c58`  tests/test_fuzz_targets.py
+- `5af45fb7df64b4526c3472ec64a422c21188fb7b7cc1b65d4c021ec825979432`  tests/test_grants.py
+- `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
+- `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
+- `1b93a8422182b4cef8a25c4e82c9d0d6ce548400b5eb559818b125a766bed405`  tests/test_local.py
+- `345680c6e84b9fe7e4e3a761585aa35a776e8001e9bd5bd7df721f8a5103dade`  tests/test_metadata.py
+- `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
+- `4bf1273073f30c47a8d5f7ed773eb27f46dcaa1bbf99b70bc54b6700d575be8b`  tests/test_privacy.py
+- `55628b9bccc25f94af252c57846054fe4bb92a1e20941232c36e49c37c6826ab`  tests/test_property_denial.py
+- `7140413cc46be4f950a975d443f964783ff90e42cea857c8b215788aed5bc2b8`  tests/test_provider.py
+- `4e7caed49627e463936651c881a81d9fec4daa376db82cf5209c44ea7e87e97e`  tests/test_redirect_flow.py
+- `0bb69adf0fd2b6360cd368a4218f312a7183c6e35a619cf33f9d1f81d48d5244`  tests/test_redirects.py
+- `7517e05fb1d5e0e59fc746023b330c479fed4fea781cecda7e37c037877bb588`  tests/test_routes.py
+- `3a5381f1626e16a99f68c65d89caf437adf214549bf9871322a5b57337141465`  tests/test_seal.py
+- `b9dd1c74d7c7c66c2a9af5c254c50d280518ab40d8f79ee21e3484f9538698c8`  tests/test_server.py
+- `0df0ca0c3ce31928b33ca0d8cc329972b45c1f39908c5c6e466ad6d930200f7e`  uv.lock
+
+## Informational (NOT hashed)
+
+- .gitignore
+- .zenodo.json
+- CITATION.cff
+- CONTRIBUTING.md
+- NOTICE
+- README.es.md
+- README.he.md
+- README.it.md
+- README.md
+- README.pt-BR.md
+- REPRODUCIBILITY.md
+- REUSE.toml
+- SECURITY.md
+- assets/brand/banner-en-dark.svg
+- assets/brand/banner-en-light.svg
+- assets/brand/banner-es-dark.svg
+- assets/brand/banner-es-light.svg
+- assets/brand/banner-he-dark.svg
+- assets/brand/banner-he-light.svg
+- assets/brand/banner-it-dark.svg
+- assets/brand/banner-it-light.svg
+- assets/brand/banner-pt-BR-dark.svg
+- assets/brand/banner-pt-BR-light.svg
+- assets/brand/cards-en-dark.svg
+- assets/brand/cards-en-light.svg
+- assets/brand/cards-es-dark.svg
+- assets/brand/cards-es-light.svg
+- assets/brand/cards-he-dark.svg
+- assets/brand/cards-he-light.svg
+- assets/brand/cards-it-dark.svg
+- assets/brand/cards-it-light.svg
+- assets/brand/cards-pt-BR-dark.svg
+- assets/brand/cards-pt-BR-light.svg
+- assets/brand/facts.json
+- assets/brand/make_brand.py
+- assets/demo/consent-filter-dark.gif
+- assets/demo/consent-filter-dark.tape
+- assets/demo/consent-filter-light.gif
+- assets/demo/consent-filter-light.tape
+- codemeta.json
+- docs/adr/0001-single-account-by-numeric-id.md
+- docs/adr/0002-consent-per-app-and-section.md
+- docs/adr/0003-denied-section-looks-nonexistent.md
+- docs/adr/0004-closed-redirect-list.md
+- docs/adr/0005-access-log-without-content.md
+- docs/adr/0006-sensitive-data-local-mcp-only.md
+- docs/adr/0007-pinned-fastmcp-private-attributes.md
+- docs/adr/0008-mit-license.md
+- docs/adr/0009-sections-only-after-owner-login.md
+- docs/adr/0010-seal-scope.md
+- docs/adr/0011-licenses-mit-code-cc-by-documents.md
+- docs/adr/0012-scorecard-limits-of-a-solo-project.md
+- docs/adr/README.md
+- docs/architecture.md
+- docs/assets/architecture-dark.svg
+- docs/assets/architecture-light.svg
+- docs/assets/login-flow-dark.svg
+- docs/assets/login-flow-light.svg
+- docs/assets/make_diagrams.py
+- docs/assets/mcp-layers-dark.svg
+- docs/assets/mcp-layers-light.svg
+- docs/how-mcp-works.html
+- docs/how-mcp-works.md
+- docs/mcp-in-8-lines/tiny_server.py
+- docs/pain-points.md
+- docs/self-hosting.md
+- docs/verifying.md
+- output/hash-chain.md
+- output/provenance.json

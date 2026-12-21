@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
+# SPDX-License-Identifier: MIT
+"""Citation and archive metadata agree with each other and with the package, in every phase of a release."""
+
+import json
+import tomllib
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+CFF = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+CODEMETA = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+ZENODO = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+VERSION = PYPROJECT["project"]["version"]
+ORCID = "0000-0002-6034-7765"
+
+
+def test_versions_agree_across_package_citation_and_codemeta():
+    """Use one version string in ``pyproject.toml``, ``CITATION.cff`` and ``codemeta.json``."""
+    assert CFF["version"] == VERSION
+    assert CODEMETA["version"] == VERSION
+
+
+def test_zenodo_metadata_is_closed_or_open_with_the_release_version():
+    """Accept ``.zenodo.json`` only in a valid phase.
+
+    Phases: ``closed`` (before any release), or ``open`` with the package version or that version plus ``-rc1``.
+    """
+    if ZENODO["access_right"] == "closed":
+        assert "No DOI without operator's explicit authorization" in ZENODO["notes"]
+        assert ZENODO["version"] == VERSION
+    else:
+        assert ZENODO["access_right"] == "open"
+        assert ZENODO["version"] in (VERSION, f"{VERSION}-rc1")
+
+
+def test_the_author_is_written_the_same_way_everywhere():
+    """Name the author in canonical form, with the ORCID, in all three metadata files."""
+    author = CFF["authors"][0]
+    assert (author["family-names"], author["given-names"]) == ("Flores", "Carlos Ulisses")
+    assert author["orcid"] == f"https://orcid.org/{ORCID}"
+    person = CODEMETA["author"][0]
+    assert (person["familyName"], person["givenName"], person["@id"]) == ("Flores", "Carlos Ulisses", author["orcid"])
+    creator = ZENODO["creators"][0]
+    assert creator["name"] == "Flores, Carlos Ulisses" and creator["orcid"] == ORCID
+
+
+def test_the_license_is_mit_in_every_file():
+    """Declare MIT in the package, the citation, the codemeta record and the archive metadata."""
+    assert PYPROJECT["project"]["license"] == "MIT"
+    assert CFF["license"] == "MIT"
+    assert CODEMETA["license"].endswith("/MIT")
+    assert ZENODO["license"] == "mit"
+
+
+def test_the_repository_url_is_the_same_everywhere():
+    """Point CITATION.cff and codemeta.json at one repository address."""
+    assert CFF["repository-code"] == CODEMETA["codeRepository"]

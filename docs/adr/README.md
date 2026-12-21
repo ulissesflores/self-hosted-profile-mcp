@@ -14,3 +14,6 @@ One short record per decision that shaped the design: context, decision, consequ
 | [0007](0007-pinned-fastmcp-private-attributes.md) | Pin FastMCP and lock its private attributes with tests | Accepted |
 | [0008](0008-mit-license.md) | MIT license | Accepted |
 | [0009](0009-sections-only-after-owner-login.md) | Section names appear only after the owner signs in | Accepted |
+| [0010](0010-seal-scope.md) | What the integrity seal covers, and what it leaves out | Accepted |
+| [0011](0011-licenses-mit-code-cc-by-documents.md) | MIT for code, CC-BY-4.0 for documents and figures | Accepted |
+| [0012](0012-scorecard-limits-of-a-solo-project.md) | Hygiene checks a one-person project cannot honestly pass | Accepted |
