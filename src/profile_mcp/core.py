@@ -43,6 +43,7 @@ class ProfileStore:
     """The profile directory (read-only) and the proposals directory (append-only)."""
 
     def __init__(self, profile_dir: Path, proposals_dir: Path, max_pending: int = 50):
+        """Store the two directories and the cap on queued proposals, and create the lock that guards the queue."""
         self.profile_dir = Path(profile_dir)
         self.proposals_dir = Path(proposals_dir)
         self.max_pending = max_pending
@@ -56,10 +57,12 @@ class ProfileStore:
             return False
 
     def list_sections(self) -> list[str]:
+        """Return the names of the valid section files in the profile directory, sorted."""
         found = (p for p in self.profile_dir.glob(SECTION_GLOB) if self._safe(p))
         return sorted(p.stem for p in found if _SECTION.fullmatch(p.stem))
 
     def read_section(self, name: str) -> str:
+        """Return the text of one section; raise ``KeyError`` if it is not a listed section."""
         if name not in self.list_sections():
             raise KeyError(name)
         return (self.profile_dir / f"{name}.md").read_text(encoding="utf-8")

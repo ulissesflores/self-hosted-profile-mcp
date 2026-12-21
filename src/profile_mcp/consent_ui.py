@@ -16,6 +16,10 @@ from .redirects import clean_name
 def consent_block(
     app_name: str, host: str, sections: list[str], checked: list[str], descriptions: dict[str, dict] | None = None
 ) -> str:
+    """Return the fieldset with one checkbox per section, naming the app and its return domain.
+
+    ``checked`` lists the sections shown already ticked; every inserted value is HTML-escaped.
+    """
     already = set(checked)
     descriptions = descriptions or {}
     rows = "".join(

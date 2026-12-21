@@ -40,23 +40,30 @@ def decrypt_with_command(path: Path, command: str) -> dict:
 
 
 def read_plain(path: Path) -> dict:
+    """Parse the file at ``path`` as plain JSON."""
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 class LocalStore:
+    """The local sensitive file, read fresh on every call through a pluggable decrypt function."""
+
     def __init__(self, path: Path, decrypt: Callable[[Path], dict] = read_plain):
+        """Store the file path and the function that turns it into a dict (plain JSON by default)."""
         self.path, self._decrypt = Path(path), decrypt
 
     def _data(self) -> dict:
+        """Load the file through the decrypt function; raise ``ValueError`` unless it holds a JSON object."""
         data = self._decrypt(self.path)
         if not isinstance(data, dict):
             raise ValueError("the local file must be a JSON object")
         return data
 
     def list_sections(self) -> list[str]:
+        """Return the top-level keys of the local file, sorted."""
         return sorted(self._data())
 
     def read_section(self, name: str) -> str:
+        """Return one top-level value as indented JSON; raise ``KeyError`` for an unknown name."""
         data = self._data()
         if name not in data:  # existing top-level keys only; never a path
             raise KeyError(name)
@@ -64,6 +71,7 @@ class LocalStore:
 
 
 def build_local_server(store: LocalStore) -> FastMCP:
+    """Build the stdio MCP server exposing the two read-only tools over ``store``."""
     mcp = FastMCP("profile-local", mask_error_details=True)
 
     @mcp.tool
@@ -88,6 +96,7 @@ def build_local_server(store: LocalStore) -> FastMCP:
 
 
 def store_from_env(env) -> LocalStore:
+    """Build a ``LocalStore`` from the environment, using the decrypt command when one is set."""
     path = Path(env["PROFILE_LOCAL_FILE"])
     command = env.get("PROFILE_LOCAL_DECRYPT_CMD", "").strip()
     if not command:

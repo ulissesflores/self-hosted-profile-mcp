@@ -32,6 +32,7 @@ READMES = {"en": "README.md", **{lang: f"README.{lang}.md" for lang in LANGS[1:]
 
 
 def test_tool_count_matches_the_server():
+    """Match the tool count in the facts file to the tools the server lists."""
     with tempfile.TemporaryDirectory() as d:
         mcp = build_server(
             ProfileStore(Path(d), Path(d)), None, "1", _insecure_test_mode=True, _check_override=lambda ctx: True
@@ -40,7 +41,7 @@ def test_tool_count_matches_the_server():
 
 
 async def _real_consent_screen(tmp: Path) -> str:
-    """The page the owner really gets: /authorize's transaction -> owner login -> GET /consent."""
+    """Return the page the owner really gets: /authorize's transaction -> owner login -> GET /consent."""
     (tmp / "profile").mkdir()
     for name in ("01-a", "02-b", "03-c"):
         (tmp / "profile" / f"{name}.md").write_text(f"# {name}\n", encoding="utf-8")
@@ -55,6 +56,7 @@ async def _real_consent_screen(tmp: Path) -> str:
     prov = make_provider(env, store.list_sections, storage=MemoryStore())
 
     async def exchange(*_):
+        """Stand in for the GitHub code exchange and return the owner id."""
         return "42"
 
     panel = Panel(
@@ -94,6 +96,7 @@ async def _real_consent_screen(tmp: Path) -> str:
 
 
 def test_nothing_ticked_by_default_and_redirect_count():
+    """Match the facts file to the real consent page and the built-in redirect count."""
     with tempfile.TemporaryDirectory() as d:
         page = asyncio.run(_real_consent_screen(Path(d)))
     boxes = re.findall(r"<input[^>]*type=\"checkbox\"[^>]*>", page)
@@ -103,6 +106,7 @@ def test_nothing_ticked_by_default_and_redirect_count():
 
 
 def test_test_count_matches_the_suite():
+    """Match the test count in the facts file to what pytest collects."""
     if not (ROOT / ".git").exists():
         pytest.skip("the count depends on the tracked files; no git metadata in an unpacked archive")
     out = subprocess.run(
@@ -118,6 +122,7 @@ def test_test_count_matches_the_suite():
 @pytest.mark.parametrize("lang", LANGS)
 @pytest.mark.parametrize("theme", ["light", "dark"])
 def test_cards_show_the_facts(lang, theme):
+    """Show the four fact numbers on each banner card, reversed for right-to-left Hebrew."""
     svg = (ROOT / "assets" / "brand" / f"cards-{lang}-{theme}.svg").read_text(encoding="utf-8")
     shown = re.findall(r">(\d+)<", svg)  # the four big numbers, in card order
     expected = [str(FACTS[k]) for k in ("ticked_by_default", "tools", "builtin_redirects", "tests")]
@@ -126,6 +131,7 @@ def test_cards_show_the_facts(lang, theme):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_readme_numbers_and_assets_agree(lang):
+    """Check each README's test badge, embedded assets and language links."""
     text = (ROOT / READMES[lang]).read_text(encoding="utf-8")
     assert f"tests-{FACTS['tests']}" in text
     assert f"assets/brand/banner-{lang}-light.svg" in text and f"assets/brand/cards-{lang}-dark.svg" in text

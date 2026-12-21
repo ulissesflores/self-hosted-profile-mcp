@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
-"""A scan of the repository's TEXT files for personal paths, e-mail addresses, public IPs, key material and
-work-note phrases, plus a consistency check of the git author and committer.
+"""Scan the repository's text files for personal data and check the git author address.
+
+The scan looks for personal paths, e-mail addresses, public IPs, key material and work-note phrases, and checks
+that the git author and committer are consistent.
 
 What it does NOT cover (so do not read it as a clean bill of health): binary files (the two GIFs, images),
 anything whose extension is not in TEXT, names or places a pattern cannot recognise, and which person the author
@@ -46,6 +48,7 @@ FIXTURES = {
 
 
 def _git(*args: str) -> str | None:
+    """Run git in the repository and return its output, or None when git or the repository is unavailable."""
     if shutil.which("git") is None or not (ROOT / ".git").exists():
         return None
     r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
@@ -53,8 +56,11 @@ def _git(*args: str) -> str | None:
 
 
 def files():
-    """The files git tracks (so an untracked scratch file cannot change what is scanned or the test count);
-    without git (an unpacked archive), every file under the folder."""
+    """Yield the text files to scan.
+
+    These are the files git tracks, so an untracked scratch file cannot change what is scanned or the test count.
+    Without git (an unpacked archive), every file under the folder is used.
+    """
     listed = _git("ls-files", "-z")
     paths = [ROOT / n for n in listed.split("\0") if n] if listed is not None else sorted(ROOT.rglob("*"))
     for p in paths:
@@ -82,12 +88,14 @@ PATTERNS = {
 
 
 def test_the_scan_sees_the_repository():
+    """Confirm the scan finds the repository's own files."""
     names = {p.name for p in FILES}
     assert {"README.md", "server.py", "SECURITY.md"} <= names
 
 
 @pytest.mark.parametrize("path", FILES, ids=lambda p: str(p.relative_to(ROOT)))
 def test_no_personal_data(path):
+    """Find no personal path, address, IP, key material or work note in a tracked text file."""
     text = path.read_text(encoding="utf-8", errors="ignore")
     for label, rx in PATTERNS.items():
         if label in FIXTURES.get(path.name, set()):

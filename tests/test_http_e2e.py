@@ -28,13 +28,17 @@ TOKENS = {
 
 @pytest.fixture
 def app(dirs):
+    """Build the server with a static token verifier; return it with its ASGI app."""
     profile, proposals = dirs
     srv = build_server(ProfileStore(profile, proposals), StaticTokenVerifier(TOKENS), "42")
     return srv, srv.http_app(path="/mcp")
 
 
 def factory(app):
+    """Return an httpx client factory that routes every request to the ASGI app."""
+
     def make(**kw):
+        """Build an in-process httpx client and drop any transport the caller passes."""
         kw.pop("transport", None)
         return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), **kw)
 
@@ -42,17 +46,20 @@ def factory(app):
 
 
 def client(app, token):
+    """Return an MCP client that sends the given Bearer token."""
     t = StreamableHttpTransport("http://t/mcp", auth=token, httpx_client_factory=factory(app))
     return Client(t)
 
 
 async def test_every_tool_has_auth(app):
+    """Require authorization on every registered tool."""
     srv, _ = app
     for t in await srv.list_tools():
         assert t.auth is not None, t.name
 
 
 async def test_no_token_is_401(app):
+    """Answer 401 to a request without a token."""
     _, a = app
     async with a.router.lifespan_context(a):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=a), base_url="http://t") as c:
@@ -65,6 +72,7 @@ async def test_no_token_is_401(app):
 
 
 async def test_owner_reads_the_profile(app):
+    """Let the owner list the tools and read a section."""
     _, a = app
     async with a.router.lifespan_context(a):
         async with client(a, "tok-owner") as c:
@@ -77,6 +85,7 @@ async def test_owner_reads_the_profile(app):
 # the login is no longer checked, so a lookalike numeric id stands in for it.
 @pytest.mark.parametrize("tok", ["tok-other", "tok-lookalike"])
 async def test_other_account_sees_nothing_and_calls_nothing(app, tok):
+    """Hide every tool from another account and refuse each call as not authorized."""
     _, a = app
     async with a.router.lifespan_context(a):
         async with client(a, tok) as c:
@@ -92,6 +101,7 @@ async def test_other_account_sees_nothing_and_calls_nothing(app, tok):
 
 
 async def test_proposal_from_another_account_is_not_written(app, dirs):
+    """Refuse a proposal from another account and write no file."""
     _, a = app
     _, proposals = dirs
     async with a.router.lifespan_context(a):

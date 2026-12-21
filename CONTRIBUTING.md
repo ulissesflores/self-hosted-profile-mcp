@@ -10,6 +10,8 @@ git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git && cd self
 uv sync
 uv run pytest -q
 uv run ruff check .
+uv run ruff format --check .
+uv run interrogate .      # every module, class and function has a docstring (numpy style)
 ```
 
 Python 3.13 and [uv](https://docs.astral.sh/uv/) are the only requirements. The tests need no network and no
@@ -27,7 +29,9 @@ GitHub account.
 5. **Generated files.** The banner, the finding cards and the diagrams are produced by code
    (`assets/brand/make_brand.py`, `docs/assets/make_diagrams.py`). Edit the generator, run it and commit the
    result; the numbers on the pictures are checked by tests.
-6. **Docs in English first.** Translations live in `README.<lang>.md` and must carry the same numbers and
+6. **Docstrings.** Every module, class, method and function, tests included, has a numpy-style docstring
+   with an imperative one-line summary. CI runs `ruff` (rule set `D`) and `interrogate` at 100%.
+7. **Docs in English first.** Translations live in `README.<lang>.md` and must carry the same numbers and
    sections as the English README.
 
 ## Changing FastMCP

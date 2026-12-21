@@ -43,6 +43,7 @@ PANEL_ROUTES = {
 
 
 def test_real_fastmcp_routes():
+    """Expose exactly the OAuth and MCP routes the reverse proxy must forward."""
     prov = make_provider(ENV, storage=MemoryStore())
     routes = {r.path for r in prov.get_routes(mcp_path="/mcp")} | {"/mcp"}
     assert routes == EXPECTED
@@ -73,6 +74,7 @@ def test_panel_routes_are_pinned(dirs):
 
 
 def test_no_panel_routes_without_a_panel(dirs):
+    """Register no panel route when the server is built without a panel."""
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore())
@@ -87,6 +89,7 @@ QUERY_VARS = ("$request ", '$request"', "$request_uri", "$args", "$query_string"
 
 
 def _active_lines() -> list[str]:
+    """Return the nginx example's lines with comments and blanks removed."""
     return [
         line.split("#", 1)[0].strip()
         for line in NGINX.read_text(encoding="utf-8").splitlines()
@@ -95,6 +98,7 @@ def _active_lines() -> list[str]:
 
 
 def _location_blocks() -> dict[str, list[str]]:
+    """Group the active nginx lines by the location block they belong to."""
     blocks, name, depth = {}, None, 0
     for line in _active_lines():
         if depth == 0 and line.startswith("location "):
@@ -108,12 +112,14 @@ def _location_blocks() -> dict[str, list[str]]:
 
 
 def test_nginx_log_format_has_no_query_variable():
+    """Keep every query-string variable out of the profile_noquery log format."""
     formats = [line for line in _active_lines() if line.startswith("log_format profile_noquery")]
     assert len(formats) == 1
     assert not [v for v in QUERY_VARS if v in formats[0] + " "]
 
 
 def test_every_location_that_carries_a_secret_in_the_query_logs_without_it():
+    """Turn logging off or use the query-free format on routes whose query holds one-time secrets."""
     blocks = _location_blocks()
     secret_routes = [k for k in blocks if any(w in k for w in ("authorize", "consent", "callback", "panel"))]
     assert len(secret_routes) == 2, secret_routes  # the OAuth routes and the panel routes
@@ -123,6 +129,7 @@ def test_every_location_that_carries_a_secret_in_the_query_logs_without_it():
 
 
 def test_no_location_logs_with_a_format_that_has_the_query():
+    """Allow only the query-free format in any active access_log line."""
     for loc, lines in _location_blocks().items():
         for line in lines:
             if line.startswith("access_log") and line != "access_log off;":

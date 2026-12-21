@@ -74,6 +74,8 @@ async def github_user_id(client_id: str, client_secret: str, code: str, redirect
 
 @dataclass
 class PanelConfig:
+    """Everything the panel needs: the GitHub OAuth App, the allowed account, the stores and the callbacks."""
+
     base_url: str
     secret_key: str  # the JWT signing key; derived with its own salt
     client_id: str
@@ -89,31 +91,39 @@ class PanelConfig:
 
 
 def _resp(html: str, status: int = 200) -> HTMLResponse:
+    """Wrap HTML in a response carrying the panel's security headers."""
     r = HTMLResponse(html, status_code=status)
     r.headers.update(HEADERS)
     return r
 
 
 def _redir(url: str, status: int = 302) -> RedirectResponse:
+    """Build a redirect carrying the panel's security headers."""
     r = RedirectResponse(url, status_code=status)
     r.headers.update(HEADERS)
     return r
 
 
 class Panel:
+    """The owner's web panel: GitHub sign-in, the list of connected apps and the return-address screens."""
+
     def __init__(self, cfg: PanelConfig):
+        """Keep the config and derive the cookie signing key and the expected Origin from it."""
         self.cfg = cfg
         self._k = hashlib.sha256(b"profile-panel|" + cfg.secret_key.encode()).digest()
         self._origin = cfg.base_url.rstrip("/")
 
     # ---- signed cookies ----
     def _sig(self, msg: str) -> str:
+        """Return the HMAC-SHA256 of a message under the panel key, as hex."""
         return hmac.new(self._k, msg.encode(), hashlib.sha256).hexdigest()
 
     def _sign(self, msg: str, domain: str) -> str:  # the domain separates state, session and csrf (same key)
+        """Return ``msg`` with a signature bound to ``domain`` appended."""
         return f"{msg}.{self._sig(domain + '|' + msg)}"
 
     def _open(self, value: str | None, domain: str) -> str | None:
+        """Return the message of a signed value if its signature matches ``domain``, else ``None``."""
         if not value or "." not in value:
             return None
         msg, _, sig = value.rpartition(".")
@@ -132,13 +142,15 @@ class Panel:
         return nonce if ok and nonce else None
 
     def _csrf(self, nonce: str) -> str:
+        """Return the CSRF token tied to a session nonce."""
         return self._sig("csrf|" + nonce)
 
     def _set(self, r: Response, name: str, value: str, seconds: int) -> None:
+        """Set a cookie that is Secure, HttpOnly and SameSite=Lax, valid for ``seconds``."""
         r.set_cookie(name, value, max_age=seconds, path="/", secure=True, httponly=True, samesite="lax")
 
     def has_session(self, request: Request) -> bool:
-        """True when the browser holds a valid owner session (the owner signed in at GitHub)."""
+        """Return whether the browser holds a valid owner session (the owner signed in at GitHub)."""
         return self._session(request) is not None
 
     @staticmethod
@@ -148,6 +160,7 @@ class Panel:
 
     # ---- handlers ----
     async def home(self, request: Request) -> Response:
+        """Serve /panel: start the GitHub sign-in, continue to the consent screen, or show the panel."""
         txn = request.query_params.get("consent", "")
         txn = txn if _TXN.fullmatch(txn) else ""
         # Only a click on this server's own sign-in page may carry a transaction: a link from another site
@@ -176,6 +189,7 @@ class Panel:
         return await self._page(request)
 
     async def callback(self, request: Request) -> Response:
+        """Finish the GitHub sign-in: check the state, accept only the allowed account and set the session."""
         opened = self._open(request.cookies.get(STATE_COOKIE), "state")
         state, _, txn = (opened or "").partition("~")
         received = request.query_params.get("state", "")
@@ -220,6 +234,7 @@ class Panel:
         return nonce, form
 
     async def sections(self, request: Request) -> Response:
+        """Save the sections ticked for one app, ignoring names that are not valid sections."""
         nonce, form = await self._post_ok(request)
         if nonce is None:
             return _resp("<h1>Refused</h1>", 403)
@@ -230,6 +245,7 @@ class Panel:
         return _redir(self._origin + PANEL_PATH, 303)
 
     async def revoke(self, request: Request) -> Response:
+        """Revoke one app's access."""
         nonce, form = await self._post_ok(request)
         if nonce is None:
             return _resp("<h1>Refused</h1>", 403)
@@ -237,6 +253,7 @@ class Panel:
         return _redir(self._origin + PANEL_PATH, 303)
 
     async def logout(self, request: Request) -> Response:
+        """End the session by deleting its cookie."""
         nonce, _ = await self._post_ok(request)
         r = _redir(self._origin + PANEL_PATH, 303)
         if nonce is not None:
@@ -245,6 +262,7 @@ class Panel:
 
     # ---- return addresses ----
     def _simple_page(self, title: str, body: str, status: int = 200) -> Response:
+        """Render a small page with a title, an HTML body and a link back to the panel."""
         return _resp(
             '<!doctype html><html lang="en"><meta charset="utf-8"><title>Return address</title>'
             + PANEL_CSS
@@ -289,6 +307,7 @@ class Panel:
         )
 
     async def redirect_allow(self, request: Request) -> Response:
+        """Release a return address and reload the live list; show the reason if it is refused."""
         nonce, form = await self._post_ok(request)
         if nonce is None or self.cfg.redirects is None:
             return _resp("<h1>Refused</h1>", 403)
@@ -301,6 +320,7 @@ class Panel:
         return _redir(self._origin + PANEL_PATH, 303)
 
     async def redirect_dismiss(self, request: Request) -> Response:
+        """Dismiss one blocked attempt, or all of them when ``all=1``."""
         nonce, form = await self._post_ok(request)
         if nonce is None or self.cfg.redirects is None:
             return _resp("<h1>Refused</h1>", 403)
@@ -311,6 +331,7 @@ class Panel:
         return _redir(self._origin + PANEL_PATH, 303)
 
     async def redirect_remove(self, request: Request) -> Response:
+        """Withdraw a released return address and reload the live list."""
         nonce, form = await self._post_ok(request)
         if nonce is None or self.cfg.redirects is None:
             return _resp("<h1>Refused</h1>", 403)
@@ -320,10 +341,12 @@ class Panel:
         return _redir(self._origin + PANEL_PATH, 303)
 
     async def _redirects_block(self, csrf: str) -> str:
+        """Return the HTML for blocked attempts and released addresses, or nothing without a redirect store."""
         if self.cfg.redirects is None:
             return ""
 
         def form(action: str, field: str, value: str, label: str) -> str:
+            """Build a one-button POST form for a return-address action."""
             return (
                 f'<form method="POST" action="{PANEL_PATH}/redirects/{action}" style="display:inline">'
                 f'<input type="hidden" name="csrf" value="{csrf}" />'
@@ -332,6 +355,7 @@ class Panel:
             )
 
         def cimd_doc(t) -> str:  # CIMD: the client_id is the URL hosting the app's document (verified)
+            """Return a line naming the host of the app's client document, or nothing if the id is not an https URL."""
             h = urlparse(t.client_id).hostname if t.client_id.startswith("https://") else None
             return f"App document hosted at: <strong>{escape(h)}</strong><br />" if h else ""
 
@@ -377,6 +401,7 @@ class Panel:
         )
 
     async def _page(self, request: Request) -> Response:
+        """Render the panel: connected apps with their sections, return addresses and the latest reads."""
         nonce = self._session(request)
         csrf = self._csrf(nonce or "")
         valid = self.cfg.valid_sections()
@@ -426,6 +451,7 @@ class Panel:
         return _resp(html)
 
     def register(self, mcp) -> None:
+        """Attach the panel pages and actions to the server as custom routes."""
         mcp.custom_route(PANEL_PATH, methods=["GET"])(self.home)
         mcp.custom_route(CALLBACK_PATH, methods=["GET"])(self.callback)
         mcp.custom_route(f"{PANEL_PATH}/sections", methods=["POST"])(self.sections)

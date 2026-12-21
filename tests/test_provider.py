@@ -26,51 +26,65 @@ CB = "https://app.example/cb"
 
 
 class FakeCodes:
+    """Stand-in for the authorization-code store that records which codes were deleted."""
+
     def __init__(self):
+        """Start with no deleted codes."""
         self.deleted = []
 
     async def get(self, key):
+        """Return a fake code record for the key."""
         return SimpleNamespace(
             idp_tokens={"access_token": "tok-" + key}, client_id="app1", redirect_uri=CB, code_challenge=None
         )
 
     async def delete(self, key):
+        """Record the code as deleted."""
         self.deleted.append(key)
         return True
 
 
 class FakeVerifier:
+    """Stand-in for the GitHub token validator that reports a fixed account id."""
+
     def __init__(self, sub):
+        """Store the account id to report; ``None`` stands for an invalid token."""
         self.sub = sub
 
     async def verify_token(self, token):
+        """Return claims for the stored account id, or ``None`` when the token is invalid."""
         return None if self.sub is None else SimpleNamespace(claims={"sub": self.sub})
 
 
 @pytest.fixture
 def prov():
+    """Build a provider over three sections and an in-memory store."""
     p = make_provider(ENV, lambda: ["01-about-me", "02-accounts", "03-education"], storage=MemoryStore())
     p.set_mcp_path("/mcp")
     return p
 
 
 def test_make_provider_is_a_subclass_with_minimal_scope_and_ttl(prov):
+    """Build the owner provider with the minimal ``read:user`` scope and a 30-day registration lifetime."""
     assert isinstance(prov, OwnerGitHubProvider)
     assert prov.required_scopes == ["read:user"]
     assert prov._client_registration_ttl_seconds == 30 * 86400
 
 
 def test_short_jwt_key_refused():
+    """Refuse a JWT signing key that is too short."""
     with pytest.raises(ValueError):
         make_provider({**ENV, "PROFILE_JWT_SIGNING_KEY": "short"})
 
 
 def test_jwt_key_equal_to_the_secret_refused():
+    """Refuse a JWT signing key identical to the GitHub client secret."""
     with pytest.raises(ValueError):
         make_provider({**ENV, "PROFILE_JWT_SIGNING_KEY": "s" * 40, "PROFILE_GITHUB_CLIENT_SECRET": "s" * 40})
 
 
 async def test_code_exchange_denies_another_account_before_issuing(prov):
+    """Deny a code exchange for another account and burn the code before any token is issued."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("999")
     ac = SimpleNamespace(code="abc")
@@ -81,6 +95,7 @@ async def test_code_exchange_denies_another_account_before_issuing(prov):
 
 
 async def test_code_exchange_denies_invalid_token(prov):
+    """Deny a code exchange whose GitHub token is invalid."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier(None)
     with pytest.raises(TokenError):
@@ -88,6 +103,7 @@ async def test_code_exchange_denies_invalid_token(prov):
 
 
 async def test_right_account_without_a_grant_gets_no_token(prov):
+    """Issue no token to the owner when no consent choice is pending for the code."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("42")
     with pytest.raises(TokenError) as e:
@@ -97,10 +113,11 @@ async def test_right_account_without_a_grant_gets_no_token(prov):
 
 
 def install_parent(monkeypatch, prov, upstream="up1", jti="j1"):
-    """The parent issues a real JWT and the jti->upstream mapping; load returns the right account."""
+    """Patch the parent to issue a real JWT and its jti-to-upstream mapping, and to load the owner's account."""
     parent = OwnerGitHubProvider.__mro__[1]
 
     async def exchange(self, client, ac):
+        """Issue a real JWT and store its jti mapping, as the parent provider does."""
         tok = self.jwt_issuer.issue_access_token(client_id="app1", scopes=["read:user"], jti=jti, expires_in=3600)
         await self._jti_mapping_store.put(
             key=jti, value=JTIMapping(jti=jti, upstream_token_id=upstream, created_at=time.time())
@@ -108,6 +125,7 @@ def install_parent(monkeypatch, prov, upstream="up1", jti="j1"):
         return SimpleNamespace(access_token=tok)
 
     async def load(self, token):
+        """Return an access token for the owner's account."""
         return AccessToken(token=token, client_id="app1", scopes=["read:user"], claims={"sub": "42", "login": "u"})
 
     monkeypatch.setattr(parent, "exchange_authorization_code", exchange)
@@ -115,6 +133,7 @@ def install_parent(monkeypatch, prov, upstream="up1", jti="j1"):
 
 
 async def issue(prov, monkeypatch, sections, **kw):
+    """Hold a pending choice, exchange the code and return the issued access token."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("42")
     await prov.grants.hold_pending("code:abc", "App One", sections)
@@ -123,6 +142,7 @@ async def issue(prov, monkeypatch, sections, **kw):
 
 
 async def test_token_carries_only_the_granted_sections_and_follows_changes(prov, monkeypatch):
+    """Limit a token to its granted sections and follow later changes at once."""
     tok = await issue(prov, monkeypatch, ["01-about-me", "03-education"])
     at = await prov.load_access_token(tok)
     assert at.claims["sections"] == ["01-about-me", "03-education"] and at.claims["app"] == "App One"
@@ -133,15 +153,18 @@ async def test_token_carries_only_the_granted_sections_and_follows_changes(prov,
 
 
 async def test_section_missing_from_the_grant_is_dropped(prov, monkeypatch):
+    """Drop a granted section that is not in the section list."""
     tok = await issue(prov, monkeypatch, ["01-about-me", "ghost"])
     assert (await prov.load_access_token(tok)).claims["sections"] == ["01-about-me"]
 
 
 async def test_revoke_cuts_immediately_and_does_not_revive_with_new_consent(prov, monkeypatch):
+    """Cut access at revoke and keep the old token dead after a new consent."""
     tok = await issue(prov, monkeypatch, ["01-about-me"])
     ended = []
 
     async def end(upstream_token_id):
+        """Record the upstream token id instead of ending it."""
         ended.append(upstream_token_id)
 
     prov._end_grant = end
@@ -155,11 +178,13 @@ async def test_revoke_cuts_immediately_and_does_not_revive_with_new_consent(prov
 
 
 async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
+    """Give no access to a code from another return host or to a token whose upstream was never bound."""
     await issue(prov, monkeypatch, ["01-about-me"])
     # same client_id, different return host = new app: no grant, no new token is issued
     prov._code_store = FakeCodes()
 
     async def other(key):
+        """Return a code record whose return host differs from the registered app's."""
         return SimpleNamespace(
             idp_tokens={"access_token": "t"},
             client_id="app1",
@@ -180,7 +205,10 @@ async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
 
 @pytest.mark.parametrize("sub", ["43", None])
 async def test_load_access_token_only_for_the_right_account(prov, monkeypatch, sub):
+    """Return no access token when the account is not the owner's or the token is invalid."""
+
     async def parent(self, token):
+        """Return claims for the parametrized account id, or ``None``."""
         return None if sub is None else SimpleNamespace(claims={"sub": sub})
 
     monkeypatch.setattr(OwnerGitHubProvider.__mro__[1], "load_access_token", parent)
@@ -188,6 +216,7 @@ async def test_load_access_token_only_for_the_right_account(prov, monkeypatch, s
 
 
 def test_consent_never_turned_off(prov):
+    """Keep authorization consent switched on."""
     assert prov._require_authorization_consent is True
 
 
@@ -199,6 +228,7 @@ async def test_orphan_binding_does_not_revive_after_reconsent(prov, monkeypatch)
     k = app_key("app1", CB)
 
     async def end(u):
+        """Do nothing when asked to end the grant."""
         return None
 
     prov._end_grant = end
@@ -247,6 +277,7 @@ async def test_only_the_pending_of_the_owners_cookie_reaches_the_code(prov, monk
     await prov.grants.hold_pending("txn:T:Nevil", "App", ["01-about-me", "02-accounts", "03-education"])
 
     async def cb(self, request):
+        """Redirect back to the app with an authorization code."""
         return RedirectResponse("https://app.example/cb?code=CODE&state=s", status_code=302)
 
     monkeypatch.setattr(parent, "_handle_idp_callback", cb)
@@ -259,6 +290,7 @@ async def test_only_the_pending_of_the_owners_cookie_reaches_the_code(prov, monk
 
 
 async def test_callback_without_cookie_or_code_neither_moves_nor_deletes(prov, monkeypatch):
+    """Leave pending entries alone when the callback has no cookie or no code."""
     from starlette.responses import RedirectResponse
 
     parent = OwnerGitHubProvider.__mro__[1]
@@ -268,6 +300,7 @@ async def test_callback_without_cookie_or_code_neither_moves_nor_deletes(prov, m
     target = {"u": "https://app.example/cb?code=C2&state=s"}
 
     async def cb(self, request):
+        """Redirect to the current target address."""
         return RedirectResponse(target["u"], status_code=302)
 
     monkeypatch.setattr(parent, "_handle_idp_callback", cb)
@@ -279,6 +312,7 @@ async def test_callback_without_cookie_or_code_neither_moves_nor_deletes(prov, m
 
 
 async def test_parent_failure_leaves_no_orphan_grant(prov, monkeypatch):
+    """Leave no grant behind when the parent code exchange fails."""
     from profile_mcp.grants import app_key
 
     prov._code_store = FakeCodes()
@@ -286,6 +320,7 @@ async def test_parent_failure_leaves_no_orphan_grant(prov, monkeypatch):
     await prov.grants.hold_pending("code:abc", "App", ["01-about-me"])
 
     async def fail(self, client, ac):
+        """Fail as the parent does for a code that was already used."""
         raise TokenError("invalid_grant", "already used")
 
     monkeypatch.setattr(OwnerGitHubProvider.__mro__[1], "exchange_authorization_code", fail)

@@ -38,6 +38,7 @@ TOKENS = {
 
 @pytest.fixture
 def ctx(dirs):
+    """Return a grant store and the ASGI app of a server that uses it."""
     profile, proposals = dirs
     grants = GrantStore(MemoryStore())
     srv = build_server(ProfileStore(profile, proposals), StaticTokenVerifier(TOKENS), "42", grants=grants)
@@ -45,7 +46,10 @@ def ctx(dirs):
 
 
 def cli(app, token):
+    """Return an MCP client that reaches the in-memory ASGI app with the given bearer token."""
+
     def f(**kw):
+        """Build an httpx client wired to the ASGI app, dropping the transport the caller passes."""
         kw.pop("transport", None)
         return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), **kw)
 
@@ -53,6 +57,7 @@ def cli(app, token):
 
 
 async def test_app_a_sees_only_two_sections(ctx):
+    """Show an app only the sections granted to it, in the list, in reads and in the profile."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, "tok-a") as c:
@@ -63,6 +68,7 @@ async def test_app_a_sees_only_two_sections(ctx):
 
 
 async def test_not_granted_is_indistinguishable_from_nonexistent(ctx):
+    """Return the same error for a section that is not granted and one that does not exist."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, "tok-a") as c:
@@ -75,6 +81,7 @@ async def test_not_granted_is_indistinguishable_from_nonexistent(ctx):
 
 
 async def test_app_b_sees_everything(ctx):
+    """Show every section to an app that was granted all of them."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, "tok-b") as c:
@@ -84,6 +91,7 @@ async def test_app_b_sees_everything(ctx):
 
 @pytest.mark.parametrize("tok", ["tok-empty", "tok-no-claim"])
 async def test_without_a_grant_sees_nothing(ctx, tok):
+    """Show nothing to a token whose grant is empty or missing."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, tok) as c:
@@ -95,6 +103,7 @@ async def test_without_a_grant_sees_nothing(ctx, tok):
 
 
 async def test_secrets_and_files_outside_the_list_are_never_served(ctx):
+    """Refuse names outside the closed list even when a token claims them."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, "tok-secrets") as c:  # forged/malicious claim with names outside the closed list
@@ -107,6 +116,7 @@ async def test_secrets_and_files_outside_the_list_are_never_served(ctx):
 
 
 async def test_access_is_recorded_without_content(ctx):
+    """Log which app read which section without storing the content."""
     grants, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, "tok-a") as c:
@@ -118,6 +128,7 @@ async def test_access_is_recorded_without_content(ctx):
 
 
 async def test_propose_fact_respects_the_grant(dirs):
+    """Allow proposals only on granted sections and mask the error for the rest."""
     profile, proposals = dirs
     srv = build_server(ProfileStore(profile, proposals), StaticTokenVerifier(TOKENS), "42")
     a = srv.http_app(path="/mcp")
