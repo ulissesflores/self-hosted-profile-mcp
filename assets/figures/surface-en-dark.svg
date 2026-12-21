@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Consent screen before sign-in: what an anonymous visitor can read</title>
+<desc id="d">Page size against the number of sections in the profile. With the owner gate the page is the same 284 bytes for every profile and shows no section name. With the gate removed it grows with the profile and shows every name and description token.</desc>
+<rect width="800" height="430" rx="14" fill="#0f1115"/>
+<text x="30.0" y="38.0" fill="#e6e8ec" font-size="18" text-anchor="start" font-weight="600">Consent screen before sign-in: what an anonymous visitor can read</text>
+<line x1="90" y1="320.0" x2="760" y2="320.0" stroke="#343b47"/>
+<text x="80.0" y="325.0" fill="#a3acb9" font-size="12" text-anchor="end" font-weight="400">0</text>
+<line x1="90" y1="260.0" x2="760" y2="260.0" stroke="#343b47"/>
+<text x="80.0" y="265.0" fill="#a3acb9" font-size="12" text-anchor="end" font-weight="400">5,000</text>
+<line x1="90" y1="200.0" x2="760" y2="200.0" stroke="#343b47"/>
+<text x="80.0" y="205.0" fill="#a3acb9" font-size="12" text-anchor="end" font-weight="400">10,000</text>
+<line x1="90" y1="140.0" x2="760" y2="140.0" stroke="#343b47"/>
+<text x="80.0" y="145.0" fill="#a3acb9" font-size="12" text-anchor="end" font-weight="400">15,000</text>
+<line x1="90" y1="80.0" x2="760" y2="80.0" stroke="#343b47"/>
+<text x="80.0" y="85.0" fill="#a3acb9" font-size="12" text-anchor="end" font-weight="400">20,000</text>
+<text x="90.0" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<text x="164.4" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<text x="238.9" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">5</text>
+<text x="313.3" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">6</text>
+<text x="387.8" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">7</text>
+<text x="462.2" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">8</text>
+<text x="536.7" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">9</text>
+<text x="611.1" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">10</text>
+<text x="685.6" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">11</text>
+<text x="760.0" y="340.0" fill="#a3acb9" font-size="12" text-anchor="middle" font-weight="400">12</text>
+<text x="425.0" y="362.0" fill="#a3acb9" font-size="13" text-anchor="middle" font-weight="400">sections in the profile</text>
+<text transform="rotate(-90 30 200.0)" x="30.0" y="200.0" fill="#a3acb9" font-size="13" text-anchor="middle" font-weight="400">size of the page, bytes</text>
+<rect x="531.7" y="123.8" width="10" height="10" fill="#fb923c"/>
+<rect x="233.9" y="137.0" width="10" height="10" fill="#fb923c"/>
+<rect x="85.0" y="143.2" width="10" height="10" fill="#fb923c"/>
+<rect x="308.3" y="133.5" width="10" height="10" fill="#fb923c"/>
+<rect x="308.3" y="133.9" width="10" height="10" fill="#fb923c"/>
+<rect x="755.0" y="114.4" width="10" height="10" fill="#fb923c"/>
+<rect x="755.0" y="115.1" width="10" height="10" fill="#fb923c"/>
+<rect x="457.2" y="126.9" width="10" height="10" fill="#fb923c"/>
+<rect x="308.3" y="133.2" width="10" height="10" fill="#fb923c"/>
+<rect x="606.1" y="120.3" width="10" height="10" fill="#fb923c"/>
+<rect x="755.0" y="113.0" width="10" height="10" fill="#fb923c"/>
+<rect x="606.1" y="119.3" width="10" height="10" fill="#fb923c"/>
+<rect x="606.1" y="121.0" width="10" height="10" fill="#fb923c"/>
+<rect x="382.8" y="130.7" width="10" height="10" fill="#fb923c"/>
+<rect x="159.4" y="139.4" width="10" height="10" fill="#fb923c"/>
+<rect x="308.3" y="133.6" width="10" height="10" fill="#fb923c"/>
+<rect x="457.2" y="126.6" width="10" height="10" fill="#fb923c"/>
+<rect x="680.6" y="117.1" width="10" height="10" fill="#fb923c"/>
+<rect x="233.9" y="136.0" width="10" height="10" fill="#fb923c"/>
+<rect x="85.0" y="143.6" width="10" height="10" fill="#fb923c"/>
+<circle cx="536.7" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="238.9" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="90.0" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="313.3" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="313.3" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="760.0" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="760.0" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="462.2" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="313.3" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="611.1" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="760.0" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="611.1" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="611.1" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="387.8" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="164.4" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="313.3" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="462.2" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="685.6" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="238.9" cy="316.6" r="5" fill="#2dd4bf"/>
+<circle cx="90.0" cy="316.6" r="5" fill="#2dd4bf"/>
+<text x="100.0" y="58.0" fill="#2dd4bf" font-size="13" text-anchor="start" font-weight="600">owner gate on (the project): 284 bytes</text>
+<text x="100.0" y="74.0" fill="#fb923c" font-size="13" text-anchor="start" font-weight="600">owner gate removed (ablation): 14,285 to 16,837 bytes</text>
+<text x="30.0" y="392.0" fill="#e6e8ec" font-size="13" text-anchor="start" font-weight="400">Names read: 0 of 153 (gate on), 153 of 153 (gate removed).  Description tokens read: 0 of 459, 459 of 459.</text>
+<text x="30.0" y="412.0" fill="#a3acb9" font-size="12" text-anchor="start" font-weight="400">20 random profiles, fixed seeds. Page checked without any cookie.</text>
+</svg>

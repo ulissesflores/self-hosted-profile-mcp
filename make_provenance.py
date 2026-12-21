@@ -43,6 +43,8 @@ INSIDE = (
     "scripts/",
     "fuzz/",
     "examples/",
+    "ablation/",
+    "data/",
     "deploy/",
     ".github/",
     "colab/",

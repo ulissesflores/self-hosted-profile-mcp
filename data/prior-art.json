@@ -1,0 +1,71 @@
+{
+  "scope": "Projects and product documentation that offer memory or a personal profile to AI clients through MCP or comparable means. A small hand-read sample from one search round per question, not a survey: absence from this list says nothing.",
+  "rows": [
+    {
+      "id": "context-firewall",
+      "name": "context-firewall",
+      "url": "https://github.com/ketriumlabs/context-firewall",
+      "kind": "software",
+      "license": "Apache-2.0",
+      "read_on": "2026-12-21",
+      "reads": "Deny-by-default policy between a personal context and its clients; per-client, per-field grants; revocable grants; a request log.",
+      "states_itself": "A consent and organization tool, not a sandbox; the client identity is a bearer token, not a cryptographic proof.",
+      "differs_in": "No OAuth with remote clients; this project is a remote server that signs in the owner, shows a consent screen per connection and keeps the grant on the server."
+    },
+    {
+      "id": "epitome",
+      "name": "Epitome",
+      "url": "https://github.com/gunning4it/epitome",
+      "kind": "software",
+      "license": "MIT",
+      "read_on": "2026-12-21",
+      "reads": "Memory service with MCP access; consent and audit per agent; agents authenticate with a bearer API key; the dashboard signs in with Google or GitHub OAuth.",
+      "states_itself": "Consent and audit are listed as per-agent features.",
+      "differs_in": "Agents use API keys, not an OAuth flow with a consent screen; granularity in the page read is per agent, not per profile section."
+    },
+    {
+      "id": "pct-mcp-server",
+      "name": "pct-mcp-server",
+      "url": "https://github.com/mikhashev/pct-mcp-server",
+      "kind": "software",
+      "license": "MIT",
+      "read_on": "2026-12-21",
+      "reads": "Personal context in sections; the user chooses all sections or some sections in the client; stdio transport recommended.",
+      "states_itself": "Recommends stdio for local use; HTTP is an uncommented option.",
+      "differs_in": "The README describes no sign-in and no per-app consent, so the section choice is a client setting rather than a grant the server enforces."
+    },
+    {
+      "id": "mcp-memory-server",
+      "name": "MCP reference memory server",
+      "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+      "kind": "software",
+      "license": "see src/memory/LICENSE in the repository",
+      "read_on": "2026-12-20",
+      "reads": "Knowledge graph kept in a local JSONL file; the tools create, read and delete entities.",
+      "states_itself": "Reference implementation.",
+      "differs_in": "No owner login and no per-app grant in the page read; a baseline for what a memory server does without a consent layer."
+    },
+    {
+      "id": "chatgpt-memory",
+      "name": "ChatGPT memory (help article)",
+      "url": "https://help.openai.com/en/articles/8590148-memory-faq",
+      "kind": "product documentation",
+      "license": "not applicable",
+      "read_on": "2026-12-20",
+      "reads": "Memory can be turned on or off, deleted, or avoided with a temporary chat.",
+      "states_itself": "Not stated: whether memory is shared with third-party apps or MCP servers.",
+      "differs_in": "The public article describes no consent per topic; internal product behaviour was not examined."
+    },
+    {
+      "id": "claude-memory",
+      "name": "Claude memory (announcement)",
+      "url": "https://claude.com/blog/memory",
+      "kind": "product documentation",
+      "license": "not applicable",
+      "read_on": "2026-12-20",
+      "reads": "Optional memory separated by project, an incognito mode, and an administrator switch.",
+      "states_itself": "Not stated: consent per section or per app, or any link to MCP.",
+      "differs_in": "The public post describes no per-section consent; internal product behaviour was not examined."
+    }
+  ]
+}

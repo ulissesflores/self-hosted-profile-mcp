@@ -1,0 +1,44 @@
+# 0013. Numbers come from scripts, and the "before" is a declared ablation
+
+Status: Accepted
+
+## Context
+
+A technical note about this project will quote numbers: how much an anonymous visitor can read before the owner
+signs in, how the eleven threats of the MCP security page map to tests, how much fuzzing runs. A number typed
+into a paper can drift away from the code. There is also no earlier public version to measure: the first public
+commit already contains the owner gate of [ADR 0009](0009-sections-only-after-owner-login.md), so "before the
+fix" cannot be measured from history.
+
+## Decision
+
+- Every number the paper may cite is produced by a script in `scripts/` (`measure_surface.py`,
+  `measure_threats.py`, `measure_fuzz.py`), written to a file in `data/`, and listed in `data/paper_numbers.json`
+  with the SHA-256 of the script and of the file. `tests/test_paper_numbers.py` recomputes every measurement and
+  fails if code, data or the list disagree. A hash alone proves nothing changed; the recomputation is what shows
+  the script produces the number.
+- The comparison for the owner gate is an **ablation**: `ablation/no-owner-gate.patch` removes the gate and
+  nothing else, it is applied to a temporary copy of `src/`, and both builds receive the same inputs from the
+  same seeds. The text says "ablation" and never "older version measured". A test checks that the patch still
+  applies, so the ablation cannot rot.
+- The threat matrix cites only tests that exist (checked by parsing `tests/`), and a threat is "covered" only
+  when every requirement the page states for a server like this one has a test. Behaviour that comes from the
+  pinned framework and is not tested here is labelled "inherited", never "covered". Requirements the page puts
+  on clients are labelled "out of scope" with the reason.
+- The fuzzing figure that counts is the number configured in CI, read from the workflow file. The Atheris job
+  runs only on Linux, so the local script replays seeded random inputs as a smoke test and says so.
+
+## Alternatives considered
+
+- **Type the numbers into the paper and test them later.** Cheap, and exactly how numbers go stale.
+- **Measure "before and after" from a reconstructed old commit.** It would be a fabricated history.
+- **Count every threat that has a mitigation as covered.** Flattering and not checkable.
+
+## Consequences
+
+- Adding or removing a test changes `tests.collected` in `data/paper_numbers.json`; the file is regenerated in
+  the same change, and the paper quotes the count of the sealed suite.
+- The ablation measures one design decision (the display gate). It does not measure how likely an attacker is
+  to find the screen, and the paper must not claim it does.
+- Two requirements of the MCP page had no test before this change (framing of the consent screen, refusal of a
+  token this server did not issue); tests for both were added so the matrix could say "covered" honestly.

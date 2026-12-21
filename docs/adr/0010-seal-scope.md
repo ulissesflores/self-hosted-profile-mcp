@@ -43,3 +43,11 @@ check of the same hash, not a new seal.
   those files does not change the `chain_hash`.
 - The test count quoted in the READMEs depends on the tracked files only through the sealed test suite;
   the privacy scan is one test case on purpose, so adding outside files does not change the count.
+
+## Amendment (2026-12-21)
+
+Before any seal was published, two folders were added to the inside list: `ablation/` (the patch that removes the
+owner gate, [ADR 0013](0013-paper-numbers-and-declared-ablation.md)) and `data/` (measurements the paper quotes,
+the threat matrix, the prior-art table). They decide what the paper may claim, so they are pinned like code.
+`assets/figures/` stays outside: the figures are derived from `data/` by a sealed script.
+

@@ -501,3 +501,42 @@ def test_the_nginx_example_does_not_duplicate_security_headers():
     conf = (Path(__file__).parent.parent / "deploy" / "nginx-profile-mcp.conf").read_text(encoding="utf-8")
     active = [line for line in conf.splitlines() if not line.lstrip().startswith("#")]
     assert not [line for line in active if "add_header" in line and "referrer-policy" in line.lower()]
+
+
+async def test_consent_screens_cannot_be_framed(stack):
+    """Forbid framing of the screen both before and after the owner signs in (clickjacking, MCP security practices)."""
+    prov, app = stack
+    await new_txn(prov)
+    async with app.router.lifespan_context(app):
+        async with http(app) as c:
+            before = await c.get("/consent", params={"txn_id": "t1"})
+            after, _ = await open_consent(c)
+    for r in (before, after):
+        assert r.status_code == 200
+        assert r.headers.get("x-frame-options", "").upper() == "DENY" or "frame-ancestors" in r.headers.get(
+            "content-security-policy", ""
+        )
+
+
+async def test_a_token_this_server_did_not_issue_is_refused(stack):
+    """Refuse bearer tokens issued by someone else: a JWT signed with another key and a bare GitHub-style token."""
+    import base64
+    import hashlib
+    import hmac
+    import json
+
+    def b64(data: bytes) -> str:
+        """Return URL-safe base64 without padding, as JWTs use."""
+        return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+    head = b64(json.dumps({"alg": "HS256", "typ": "JWT"}).encode())
+    body = b64(json.dumps({"sub": "42", "iss": "https://example.com", "exp": int(time.time()) + 600}).encode())
+    sig = b64(hmac.new(b"another-key-" + b"z" * 32, f"{head}.{body}".encode(), hashlib.sha256).digest())
+    foreign = [f"{head}.{body}.{sig}", "gho_" + "a" * 36]
+    _, app = stack
+    async with app.router.lifespan_context(app):
+        async with http(app) as c:
+            codes = [
+                (await c.post("/mcp", headers={"Authorization": f"Bearer {t}"}, json={})).status_code for t in foreign
+            ]
+    assert codes == [401, 401]

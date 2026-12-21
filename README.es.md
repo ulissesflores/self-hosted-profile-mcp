@@ -11,7 +11,7 @@
 
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![pruebas: 358](https://img.shields.io/badge/tests-358-0f766e)
+![pruebas: 365](https://img.shields.io/badge/tests-365-0f766e)
 ![servidor MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 
@@ -26,7 +26,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="0 secciones marcadas por defecto; 4 herramientas, todas filtradas por el permiso de la app; 4 direcciones de retorno integradas; 358 pruebas" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="0 secciones marcadas por defecto; 4 herramientas, todas filtradas por el permiso de la app; 4 direcciones de retorno integradas; 365 pruebas" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## Por qué existe: seis dolores, y la pieza que resuelve cada uno
@@ -60,7 +60,7 @@ la app no recibió responde exactamente igual que una sección que no existe.
 ```bash
 git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 358 passed
+uv run pytest -q          # 365 passed
 uv run python examples/demo.py
 ```
 
@@ -118,7 +118,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # cada archivo declara su li
 
 ```text
 src/profile_mcp/      el servidor (núcleo, permisos, retornos, panel, pantalla de consentimiento, MCP local)
-tests/                358 pruebas, incluidas las que fijan los ganchos de FastMCP y los ejemplos de la documentación
+tests/                365 pruebas, incluidas las que fijan los ganchos de FastMCP y los ejemplos de la documentación
 docs/                 dolores, cómo funciona MCP, arquitectura, autoalojamiento, verificación, adr/
 deploy/               unidad de systemd, fragmentos de nginx, plantilla del archivo de entorno
 examples/             un perfil de ejemplo genérico, descripciones, un archivo sensible local, una demo sin conexión

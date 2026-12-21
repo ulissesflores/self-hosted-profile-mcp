@@ -8,6 +8,7 @@ run is what is published, using standard tools and no trust in this document.
 | Tests | The behaviour the README claims | `uv run pytest -q` |
 | Checksums | The files of a checkout are byte-for-byte the recorded ones; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
+| Paper numbers | Every number the technical note cites is read from a committed measurement, and the scripts reproduce it | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
 | Build attestation | A release file was built by this repository's CI from a given commit | `gh attestation verify <file> --repo <owner>/<repo>` |
 | Signed commits | The maintainer made them (tags will be signed too once a release exists) | `git log --show-signature` |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |

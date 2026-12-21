@@ -1,0 +1,13 @@
+diff --git a/src/profile_mcp/server.py b/src/profile_mcp/server.py
+index 4ec8ce1..42f3ec6 100644
+--- a/src/profile_mcp/server.py
++++ b/src/profile_mcp/server.py
+@@ -195,8 +195,6 @@ class OwnerGitHubProvider(GitHubProvider):
+ 
+     async def _show_consent_page(self, request):
+         """Serve the section choice to the owner and the sign-in page to anyone else."""
+-        if not self._owner_in(request):
+-            return self._private(await self._owner_login_page(request))
+         return self._private(await self._owner_consent_page(request))
+ 
+     async def _owner_consent_page(self, request):
