@@ -67,6 +67,7 @@ def files():
 FILES = sorted(files())
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
 OK_EMAIL_DOMAINS = {"example.com", "example.org", "example.net"}
+GITHUB_COMMITTER = "noreply@github.com"  # committer of the merges GitHub makes on its own side
 IPV4 = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.])")
 OK_IPS = {"0.0.0.0", "1.0.0.0", "1.1.1.1", "10.0.0.1"}
 DOC_PREFIXES = ("127.", "192.0.2.", "198.51.100.", "203.0.113.")  # loopback and RFC 5737 documentation ranges
@@ -109,7 +110,9 @@ def test_git_author_and_committer_are_one_consistent_public_address():
     out = _git("log", "--format=%ae%n%ce")
     if not out or not out.strip():
         pytest.skip("no git history here (unpacked archive or no commits yet)")
-    addresses = {line.strip().lower() for line in out.splitlines() if line.strip()}
+    # GitHub commits the merges it makes itself (the pull-request test merge and the squash merge) as
+    # noreply@github.com; that address is GitHub's, not a contributor's, so it is left out of the check.
+    addresses = {line.strip().lower() for line in out.splitlines() if line.strip()} - {GITHUB_COMMITTER}
     assert len(addresses) == 1, f"author/committer addresses differ: {len(addresses)} distinct"
     (address,) = addresses
     domain = address.rpartition("@")[2]
