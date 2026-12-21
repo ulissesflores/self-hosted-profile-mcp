@@ -42,3 +42,18 @@ fix" cannot be measured from history.
   to find the screen, and the paper must not claim it does.
 - Two requirements of the MCP page had no test before this change (framing of the consent screen, refusal of a
   token this server did not issue); tests for both were added so the matrix could say "covered" honestly.
+
+## Amendment 2026-12-21
+
+- The surface measurement no longer plants a transaction in the store. Each profile walks the real chain
+  `POST /register` -> `GET /authorize` -> `GET /consent` (and `POST /consent` with "approve") through the HTTP
+  application, and the script stops with an error if a stage does not answer as expected; `data/surface.json`
+  records the stages and their statuses (3 of 3). Byte sizes changed with it: the page is now the one a real
+  transaction produces (333 bytes with the gate; 14,382 to 16,934 without), not the one built around a planted id.
+- "Same size" and "same content" are different claims. The file now also holds the SHA-256 of each page body with
+  the three random values of the run masked (transaction id, client id, CSRF token); the page with the gate is
+  one and the same for all 20 profiles, the page without it is a different one for each.
+- The threat `state-handle-hijacking` moved from "covered" to "out of scope". The page's attack needs a handle
+  that a tool result carries and a tool argument returns; none of the four tools does that
+  (`tests/test_no_state_handles.py` pins the arguments), and the four tests cited before were about the consent
+  choice of the OAuth flow, which is tested under `confused-deputy`. Covered threats: 3 -> 2.

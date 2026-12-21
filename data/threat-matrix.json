@@ -11,7 +11,7 @@
     "covered": "every requirement the page states for a server like this one is asserted by at least one test listed in evidence",
     "partial": "some requirements are asserted by tests listed in evidence; gaps lists what no test here asserts",
     "inherited": "the behaviour comes from the pinned FastMCP framework (ADR 0007); no test in this repository asserts it",
-    "out_of_scope": "the page puts the requirement on MCP clients or on a deployment this project does not have"
+    "out_of_scope": "the page puts the requirement on MCP clients, or on a deployment or feature this project does not have"
   },
   "threats": [
     {
@@ -61,15 +61,13 @@
     {
       "id": "state-handle-hijacking",
       "title": "State Handle Hijacking",
-      "status": "covered",
+      "status": "out_of_scope",
       "adr": ["0002-consent-per-app-and-section"],
-      "evidence": [
-        "test_provider.py::test_only_the_pending_of_the_owners_cookie_reaches_the_code",
-        "test_provider.py::test_pending_from_another_flow_does_not_apply_to_this_code",
-        "test_provider.py::test_orphan_binding_does_not_revive_after_reconsent",
-        "test_consent.py::test_reapproval_by_another_browser_does_not_touch_the_owners_pending"
-      ],
-      "gaps": []
+      "evidence": [],
+      "gaps": [
+        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server does either (tests/test_no_state_handles.py pins the arguments), and the grant is read again on every call",
+        "the consent choice that waits for the owner's login is bound to the approving browser by a cookie (ADR 0002); that is OAuth transaction state, not the handle the page describes, and its tests are cited under confused-deputy"
+      ]
     },
     {
       "id": "local-server-compromise",

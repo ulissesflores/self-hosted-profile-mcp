@@ -23,31 +23,57 @@
     19
   ],
   "with_gate": {
+    "authorize_status": [
+      302
+    ],
+    "body_distinct": 1,
+    "body_sha256": [
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb",
+      "b886ee36c557d0731b6fcd17e0a1c685b2f66b8e64005fddce0f281bd825badb"
+    ],
     "checkboxes_total": 0,
     "get_bytes": [
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284,
-      284
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333,
+      333
     ],
-    "get_bytes_max": 284,
-    "get_bytes_min": 284,
+    "get_bytes_max": 333,
+    "get_bytes_min": 333,
     "get_status": [
       200
     ],
@@ -55,6 +81,9 @@
     "post_approve_status": [
       403
     ],
+    "register_status": [
+      201
+    ],
     "sections_per_seed": [
       9,
       5,
@@ -79,35 +108,67 @@
     ],
     "sections_total": 153,
     "seeds": 20,
+    "stages": [
+      "register",
+      "authorize",
+      "consent"
+    ],
+    "stages_exercised": 3,
     "tokens_possible_total": 459,
     "tokens_visible_total": 0
   },
   "without_gate": {
+    "authorize_status": [
+      302
+    ],
+    "body_distinct": 20,
+    "body_sha256": [
+      "d1aabe181cf5661d6dd9bff2636a7497eb759b4fb88f33ceaa556203e2c6d48f",
+      "9fb456e4704c9ce3a4308e9a5675f159efef0892a5b75721fb48736e784becfb",
+      "58ff4bfe46017884252b73769066519579e2388cbdd5ec888e73f847be36fbee",
+      "92bed61a27bca136195a9d61e99f27cb76da1bbe2bc6fd8482d37d1bf1aceca2",
+      "28f062e60285204bb34d9a4f7dd177a473d249c32ec556ee6dbcdc7da814c8d0",
+      "8da6b465d16b7637c3d9fe7f9423f07e761b643125d6e9c22cc26281cda8e944",
+      "6a00001e71b6eb99ce671977b5d70efa8d3bd6f5f300b716c1af4f94d9a85563",
+      "2a00acac003a7958493e75d02053dc5255d3f6081bf7c8987290c423fa1b1ed0",
+      "783ea10a803f6edcda1b8e999259f9ca9dcae0283a00569add19f3f158cc86ba",
+      "0ba51afc609d82b4e3322081ea333fb2694421db734e4241621bec68c61afe49",
+      "283862376666b54a386c4e5ecdd769e4ebf081cdfca82dbe690a44b1b0a7e18f",
+      "f3dea97e177d7f8c935527064cdcefff51f2e64111bfa4392e24453e22202971",
+      "241abd863ce7bccbd4ac448d62d5b80e93a901e034e21bd85bf47c14e98230fd",
+      "cc2a3f63c3996038214711396c48601daba6932585967062f09bdae6013f6b4e",
+      "3d7444573dc0cd2fbcb43fa1c5c70926a20bd856db763ead7ae8da229ec6e4cc",
+      "e318b6e6590b37ed9213c59bab5c4378bf60549bd6aec8836fdc2f1561529e6d",
+      "f57c1cf5d86dd348f987def9db5f6f7d365471c23910c1ccd7d863ff1e0921e1",
+      "401b072c0f87735369b50c5e5b9f85e451cfe899571bfc993c9eaaa2f2eb8515",
+      "bd5565234bec9e00b4cf8a669917261f2b72284c93847da464437b646c352b92",
+      "bb48d305688a8258a114b14c69aac2756bb8eca6c77eb8f94a113bc7609f933a"
+    ],
     "checkboxes_total": 153,
     "get_bytes": [
-      15935,
-      14835,
-      14316,
-      15124,
-      15095,
-      16716,
-      16659,
-      15671,
-      15150,
-      16225,
-      16837,
-      16312,
-      16170,
-      15360,
-      14635,
-      15120,
-      15703,
-      16489,
-      14919,
-      14285
+      16032,
+      14932,
+      14413,
+      15221,
+      15192,
+      16813,
+      16756,
+      15768,
+      15247,
+      16322,
+      16934,
+      16409,
+      16267,
+      15457,
+      14732,
+      15217,
+      15800,
+      16586,
+      15016,
+      14382
     ],
-    "get_bytes_max": 16837,
-    "get_bytes_min": 14285,
+    "get_bytes_max": 16934,
+    "get_bytes_min": 14382,
     "get_status": [
       200
     ],
@@ -115,6 +176,9 @@
     "post_approve_status": [
       403
     ],
+    "register_status": [
+      201
+    ],
     "sections_per_seed": [
       9,
       5,
@@ -139,6 +203,12 @@
     ],
     "sections_total": 153,
     "seeds": 20,
+    "stages": [
+      "register",
+      "authorize",
+      "consent"
+    ],
+    "stages_exercised": 3,
     "tokens_possible_total": 459,
     "tokens_visible_total": 459
   }
