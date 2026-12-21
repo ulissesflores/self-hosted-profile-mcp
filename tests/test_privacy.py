@@ -8,6 +8,7 @@ anything whose extension is not in TEXT, names or places a pattern cannot recogn
 e-mail belongs to (only that it is one consistent, non-local address; set PROFILE_MCP_EXPECTED_AUTHOR to pin the
 exact one). The release process adds a separate, private pattern guard on the tree and on the history.
 """
+
 import os
 import re
 import shutil
@@ -18,13 +19,30 @@ import pytest
 
 ROOT = Path(__file__).parent.parent
 SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "dist"}
-TEXT = {".py", ".md", ".json", ".toml", ".yml", ".yaml", ".svg", ".html", ".conf", ".service", ".example", ".tape",
-        ".txt", ""}
+TEXT = {
+    ".py",
+    ".md",
+    ".json",
+    ".toml",
+    ".yml",
+    ".yaml",
+    ".svg",
+    ".html",
+    ".conf",
+    ".service",
+    ".example",
+    ".tape",
+    ".txt",
+    "",
+}
 THIS = Path(__file__).resolve()
 THIRD_PARTY = {"uv.lock"}  # metadata of other people's packages
 # Synthetic fixtures that prove the server REFUSES such strings (fake secrets, a made-up /home/x path).
-FIXTURES = {"test_core.py": {"private key", "token"}, "test_core_review.py": {"private key", "token"},
-            "test_local.py": {"home path"}}
+FIXTURES = {
+    "test_core.py": {"private key", "token"},
+    "test_core_review.py": {"private key", "token"},
+    "test_local.py": {"home path"},
+}
 
 
 def _git(*args: str) -> str | None:
@@ -49,13 +67,16 @@ def files():
 FILES = sorted(files())
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}")
 OK_EMAIL_DOMAINS = {"example.com", "example.org", "example.net"}
+GITHUB_COMMITTER = "noreply@github.com"  # committer of the merges GitHub makes on its own side
 IPV4 = re.compile(r"(?<![\d.])(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})(?![\d.])")
 OK_IPS = {"0.0.0.0", "1.0.0.0", "1.1.1.1", "10.0.0.1"}
 DOC_PREFIXES = ("127.", "192.0.2.", "198.51.100.", "203.0.113.")  # loopback and RFC 5737 documentation ranges
 PATTERNS = {
     "home path": re.compile(r"/(Users|home)/[A-Za-z][\w.-]*/"),
     "private key": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
-    "token": re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})"),
+    "token": re.compile(
+        r"\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,})"
+    ),
     "work note": re.compile(r"(STATE\.md|CLAUDE\.md|AGENTS\.md|Co-Authored-By|Claude-Session)"),
 }
 
@@ -89,12 +110,15 @@ def test_git_author_and_committer_are_one_consistent_public_address():
     out = _git("log", "--format=%ae%n%ce")
     if not out or not out.strip():
         pytest.skip("no git history here (unpacked archive or no commits yet)")
-    addresses = {line.strip().lower() for line in out.splitlines() if line.strip()}
+    # GitHub commits the merges it makes itself (the pull-request test merge and the squash merge) as
+    # noreply@github.com; that address is GitHub's, not a contributor's, so it is left out of the check.
+    addresses = {line.strip().lower() for line in out.splitlines() if line.strip()} - {GITHUB_COMMITTER}
     assert len(addresses) == 1, f"author/committer addresses differ: {len(addresses)} distinct"
     (address,) = addresses
     domain = address.rpartition("@")[2]
-    assert "@" in address and "." in domain and not domain.endswith((".local", ".lan", ".internal", ".home")), \
+    assert "@" in address and "." in domain and not domain.endswith((".local", ".lan", ".internal", ".home")), (
         "the commit address looks machine-local"
+    )
     expected = os.environ.get("PROFILE_MCP_EXPECTED_AUTHOR")
     if expected:
         assert address == expected.strip().lower()

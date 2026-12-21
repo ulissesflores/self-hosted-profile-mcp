@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Blocked return address is refused AND logged; allowing it lets the NEXT connection through (provider + panel)."""
+
 import re
 from types import SimpleNamespace
 from urllib.parse import parse_qs, urlparse
@@ -23,8 +24,9 @@ DESCRIPTIONS = {"01-about-me": {"text": "Basic facts about the owner.", "sensiti
 
 
 def client(cid="cli-1", uri=NEW, name="Grok"):
-    return OAuthClientInformationFull(client_id=cid, redirect_uris=[AnyUrl(uri)], client_name=name,
-                                      token_endpoint_auth_method="none")
+    return OAuthClientInformationFull(
+        client_id=cid, redirect_uris=[AnyUrl(uri)], client_name=name, token_endpoint_auth_method="none"
+    )
 
 
 @pytest.fixture
@@ -36,11 +38,22 @@ async def stack(dirs):
     async def exchange(cid, secret, code, redirect):
         return "42"
 
-    panel = Panel(PanelConfig(base_url="https://example.com", secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
-                              client_id="cid", client_secret="secret", allowed_id="42", grants=prov.grants,
-                              valid_sections=store.list_sections, revoke=prov.revoke_app, exchange=exchange,
-                              redirects=prov.redirects, apply=prov.sync_redirects,
-                              descriptions=prov._descriptions))
+    panel = Panel(
+        PanelConfig(
+            base_url="https://example.com",
+            secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
+            client_id="cid",
+            client_secret="secret",
+            allowed_id="42",
+            grants=prov.grants,
+            valid_sections=store.list_sections,
+            revoke=prov.revoke_app,
+            exchange=exchange,
+            redirects=prov.redirects,
+            apply=prov.sync_redirects,
+            descriptions=prov._descriptions,
+        )
+    )
     srv = build_server(store, prov, "42", grants=prov.grants, panel=panel)
     return prov, srv.http_app(path="/mcp")
 
@@ -95,7 +108,9 @@ async def test_only_adds_never_removes_the_fixed_ones(stack):
     await prov.redirects.allow(NEW)
     await prov.sync_redirects()
     live = prov._allowed_client_redirect_uris
-    assert list(DEFAULT_REDIRECT_URIS) == live[:len(DEFAULT_REDIRECT_URIS)] and NEW in live and "*" not in "".join(live)
+    assert (
+        list(DEFAULT_REDIRECT_URIS) == live[: len(DEFAULT_REDIRECT_URIS)] and NEW in live and "*" not in "".join(live)
+    )
     await prov.redirects.remove(NEW)
     await prov.sync_redirects()
     assert prov._allowed_client_redirect_uris == list(DEFAULT_REDIRECT_URIS)
@@ -127,7 +142,8 @@ async def test_cimd_with_a_blocked_redirect_becomes_an_attempt(stack, monkeypatc
     ts = await prov.redirects.attempts()
     assert {(t.uri, t.client_id, t.name) for t in ts} == {
         (NEW, "https://grok.com/client.json", "Grok CIMD"),
-        ("https://grok.com/other", "https://grok.com/client.json", "Grok CIMD")}
+        ("https://grok.com/other", "https://grok.com/client.json", "Grok CIMD"),
+    }
 
 
 async def test_cimd_with_some_allowed_address_makes_no_noise(stack, monkeypatch):
@@ -190,7 +206,13 @@ async def test_panel_pasting_an_address_by_hand_and_invalid_ones_refused(stack):
             _, csrf = await enter(c)
             ok = await c.post("/panel/redirects/preview", data={"csrf": csrf, "uri": "https://new.example/cb"})
             assert ok.status_code == 200 and "new.example" in ok.text
-            for bad in ("http://evil.example/cb", "https://*.example.com/cb", "https://a.example/cb#f", "javascript:1", ""):
+            for bad in (
+                "http://evil.example/cb",
+                "https://*.example.com/cb",
+                "https://a.example/cb#f",
+                "javascript:1",
+                "",
+            ):
                 for route in ("preview", "allow"):
                     r = await c.post(f"/panel/redirects/{route}", data={"csrf": csrf, "uri": bad})
                     assert r.status_code == 400, (route, bad)
@@ -208,13 +230,21 @@ async def test_panel_dismiss_and_remove(stack):
             _, csrf = await enter(c)
             assert (await c.post("/panel/redirects/dismiss", data={"csrf": csrf, "id": tid})).status_code == 303
             assert await prov.redirects.attempts() == []
-            assert (await c.post("/panel/redirects/remove", data={"csrf": csrf, "uri": "https://other.example/cb"})).status_code == 303
+            assert (
+                await c.post("/panel/redirects/remove", data={"csrf": csrf, "uri": "https://other.example/cb"})
+            ).status_code == 303
             assert await prov.redirects.allowed() == []
 
 
-@pytest.mark.parametrize("route,data", [("preview", {"uri": "https://new.example/cb"}),
-                                        ("allow", {"uri": "https://new.example/cb"}),
-                                        ("dismiss", {"id": "x"}), ("remove", {"uri": "https://new.example/cb"})])
+@pytest.mark.parametrize(
+    "route,data",
+    [
+        ("preview", {"uri": "https://new.example/cb"}),
+        ("allow", {"uri": "https://new.example/cb"}),
+        ("dismiss", {"id": "x"}),
+        ("remove", {"uri": "https://new.example/cb"}),
+    ],
+)
 async def test_without_login_cannot_see_or_allow(stack, route, data):
     prov, app = stack
     with pytest.raises(RegistrationError):
@@ -237,8 +267,9 @@ async def test_csrf_and_origin_required(stack, route):
             data = {"uri": "https://new.example/cb", "id": "x"}
             assert (await c.post(f"/panel/redirects/{route}", data={"csrf": "wrong", **data})).status_code == 403
             assert (await c.post(f"/panel/redirects/{route}", data={**data})).status_code == 403
-            r = await c.post(f"/panel/redirects/{route}", data={"csrf": csrf, **data},
-                             headers={"origin": "https://evil.example"})
+            r = await c.post(
+                f"/panel/redirects/{route}", data={"csrf": csrf, **data}, headers={"origin": "https://evil.example"}
+            )
             assert r.status_code == 403
     assert await prov.redirects.allowed() == []
 
@@ -254,8 +285,13 @@ async def test_panel_shows_a_description_per_section(stack):
 
 async def test_real_blocked_post_register_becomes_an_attempt_and_allowed_passes(stack):
     prov, app = stack
-    body = {"client_name": "Grok", "redirect_uris": [NEW], "token_endpoint_auth_method": "none",
-            "grant_types": ["authorization_code", "refresh_token"], "response_types": ["code"]}
+    body = {
+        "client_name": "Grok",
+        "redirect_uris": [NEW],
+        "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code", "refresh_token"],
+        "response_types": ["code"],
+    }
     async with app.router.lifespan_context(app):
         async with http(app) as c:
             r = await c.post("/register", json=body)
@@ -270,6 +306,7 @@ async def test_real_blocked_post_register_becomes_an_attempt_and_allowed_passes(
 async def test_removing_cuts_the_authorize_of_an_already_registered_client(stack):
     """Review gap (a): the sync inside get_client is the only line that guarantees the removal."""
     from mcp.shared.auth import InvalidRedirectUriError
+
     prov, _ = stack
     await prov.redirects.allow(NEW)
     await prov.register_client(client())
@@ -311,6 +348,7 @@ async def test_failure_in_the_redirect_state_does_not_break_login_of_the_fixed_o
 
 async def test_an_older_sync_does_not_revive_a_removed_address(stack, monkeypatch):
     import asyncio
+
     prov, _ = stack
     await prov.redirects.allow(NEW)
     orig = prov.redirects.allowed
@@ -334,6 +372,7 @@ async def test_an_older_sync_does_not_revive_a_removed_address(stack, monkeypatc
 
 async def test_panel_shows_the_cimd_document_host_full_list_and_dismisses_all(stack):
     from profile_mcp.redirects import MAX_ATTEMPTS
+
     prov, app = stack
     await prov.redirects.record_attempt("https://real.example/cb", "https://docs.real.example/client.json", "Claude")
     for i in range(MAX_ATTEMPTS):
@@ -371,10 +410,20 @@ async def test_allowed_app_still_goes_through_consent_and_gains_no_section(stack
 async def test_http_authorize_of_a_registered_client_with_a_removed_redirect_is_refused(stack):
     """Through the real /authorize route (not just get_client). Allowed passes; removed is refused and creates no transaction."""
     prov, app = stack
-    body = {"client_name": "Grok", "redirect_uris": [NEW], "token_endpoint_auth_method": "none",
-            "grant_types": ["authorization_code"], "response_types": ["code"]}
-    q = {"response_type": "code", "redirect_uri": NEW, "state": "s", "code_challenge": "x" * 43,
-         "code_challenge_method": "S256"}
+    body = {
+        "client_name": "Grok",
+        "redirect_uris": [NEW],
+        "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code"],
+        "response_types": ["code"],
+    }
+    q = {
+        "response_type": "code",
+        "redirect_uri": NEW,
+        "state": "s",
+        "code_challenge": "x" * 43,
+        "code_challenge_method": "S256",
+    }
     async with app.router.lifespan_context(app):
         async with http(app) as c:
             await prov.redirects.allow(NEW)

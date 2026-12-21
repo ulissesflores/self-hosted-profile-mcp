@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """OwnerGitHubProvider: single-account login, per-app grants bound to tokens, pending-consent hand-off."""
+
 import time
 from types import SimpleNamespace
 
@@ -29,7 +30,9 @@ class FakeCodes:
         self.deleted = []
 
     async def get(self, key):
-        return SimpleNamespace(idp_tokens={"access_token": "tok-" + key}, client_id="app1", redirect_uri=CB, code_challenge=None)
+        return SimpleNamespace(
+            idp_tokens={"access_token": "tok-" + key}, client_id="app1", redirect_uri=CB, code_challenge=None
+        )
 
     async def delete(self, key):
         self.deleted.append(key)
@@ -99,8 +102,9 @@ def install_parent(monkeypatch, prov, upstream="up1", jti="j1"):
 
     async def exchange(self, client, ac):
         tok = self.jwt_issuer.issue_access_token(client_id="app1", scopes=["read:user"], jti=jti, expires_in=3600)
-        await self._jti_mapping_store.put(key=jti, value=JTIMapping(jti=jti, upstream_token_id=upstream,
-                                                                     created_at=time.time()))
+        await self._jti_mapping_store.put(
+            key=jti, value=JTIMapping(jti=jti, upstream_token_id=upstream, created_at=time.time())
+        )
         return SimpleNamespace(access_token=tok)
 
     async def load(self, token):
@@ -123,6 +127,7 @@ async def test_token_carries_only_the_granted_sections_and_follows_changes(prov,
     at = await prov.load_access_token(tok)
     assert at.claims["sections"] == ["01-about-me", "03-education"] and at.claims["app"] == "App One"
     from profile_mcp.grants import app_key
+
     await prov.grants.update_sections(app_key("app1", CB), ["02-accounts"])
     assert (await prov.load_access_token(tok)).claims["sections"] == ["02-accounts"]  # takes effect immediately
 
@@ -141,6 +146,7 @@ async def test_revoke_cuts_immediately_and_does_not_revive_with_new_consent(prov
 
     prov._end_grant = end
     from profile_mcp.grants import app_key
+
     assert await prov.revoke_app(app_key("app1", CB)) == 1
     assert ended == ["up1"]
     assert await prov.load_access_token(tok) is None
@@ -154,15 +160,21 @@ async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
     prov._code_store = FakeCodes()
 
     async def other(key):
-        return SimpleNamespace(idp_tokens={"access_token": "t"}, client_id="app1", redirect_uri="https://evil.example/cb", code_challenge=None)
+        return SimpleNamespace(
+            idp_tokens={"access_token": "t"},
+            client_id="app1",
+            redirect_uri="https://evil.example/cb",
+            code_challenge=None,
+        )
 
     prov._code_store.get = other
     with pytest.raises(TokenError):
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="x"))
     # token whose upstream was never bound
     tok2 = prov.jwt_issuer.issue_access_token(client_id="app1", scopes=[], jti="j9", expires_in=60)
-    await prov._jti_mapping_store.put(key="j9", value=JTIMapping(jti="j9", upstream_token_id="loose",
-                                                                  created_at=time.time()))
+    await prov._jti_mapping_store.put(
+        key="j9", value=JTIMapping(jti="j9", upstream_token_id="loose", created_at=time.time())
+    )
     assert await prov.load_access_token(tok2) is None
 
 
@@ -182,6 +194,7 @@ def test_consent_never_turned_off(prov):
 async def test_orphan_binding_does_not_revive_after_reconsent(prov, monkeypatch):
     """A leftover binding (truncated upstream list) does not count for the new grant of the same key."""
     from profile_mcp.grants import _Bind, app_key
+
     tok = await issue(prov, monkeypatch, ["01-about-me"])
     k = app_key("app1", CB)
 
@@ -198,6 +211,7 @@ async def test_orphan_binding_does_not_revive_after_reconsent(prov, monkeypatch)
 async def test_only_becomes_a_grant_at_the_code_exchange_of_the_right_account(prov, monkeypatch):
     """The consent choice stays pending until the right account exchanges the code."""
     from profile_mcp.grants import app_key
+
     k = app_key("app1", CB)
     await prov.grants.hold_pending("code:abc", "App One", ["01-about-me"])
     assert await prov.grants.get(k) is None
@@ -227,6 +241,7 @@ async def test_pending_from_another_flow_does_not_apply_to_this_code(prov, monke
 async def test_only_the_pending_of_the_owners_cookie_reaches_the_code(prov, monkeypatch):
     """The callback only moves the pending entry whose key carries the N from the owner's browser cookie."""
     from starlette.responses import RedirectResponse
+
     parent = OwnerGitHubProvider.__mro__[1]
     await prov.grants.hold_pending("txn:T:Nowner", "App", ["01-about-me"])
     await prov.grants.hold_pending("txn:T:Nevil", "App", ["01-about-me", "02-accounts", "03-education"])
@@ -236,6 +251,7 @@ async def test_only_the_pending_of_the_owners_cookie_reaches_the_code(prov, monk
 
     monkeypatch.setattr(parent, "_handle_idp_callback", cb)
     from profile_mcp.server import _pending_cookie
+
     req = SimpleNamespace(query_params={"state": "T"}, cookies={_pending_cookie("T"): "Nowner"})
     await prov._handle_idp_callback(req)
     assert (await prov.grants.consume_pending("code:CODE")).sections == ["01-about-me"]
@@ -244,8 +260,10 @@ async def test_only_the_pending_of_the_owners_cookie_reaches_the_code(prov, monk
 
 async def test_callback_without_cookie_or_code_neither_moves_nor_deletes(prov, monkeypatch):
     from starlette.responses import RedirectResponse
+
     parent = OwnerGitHubProvider.__mro__[1]
     from profile_mcp.server import _pending_cookie
+
     await prov.grants.hold_pending("txn:T:N", "App", ["01-about-me"])
     target = {"u": "https://app.example/cb?code=C2&state=s"}
 
@@ -262,6 +280,7 @@ async def test_callback_without_cookie_or_code_neither_moves_nor_deletes(prov, m
 
 async def test_parent_failure_leaves_no_orphan_grant(prov, monkeypatch):
     from profile_mcp.grants import app_key
+
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("42")
     await prov.grants.hold_pending("code:abc", "App", ["01-about-me"])

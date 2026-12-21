@@ -5,6 +5,7 @@
 Claim-map: assets/brand/facts.json is produced by assets/brand/make_brand.py from the code; here each fact is
 recomputed independently and compared with the file, the SVG cards and all five READMEs.
 """
+
 import asyncio
 import json
 import re
@@ -32,8 +33,9 @@ READMES = {"en": "README.md", **{lang: f"README.{lang}.md" for lang in LANGS[1:]
 
 def test_tool_count_matches_the_server():
     with tempfile.TemporaryDirectory() as d:
-        mcp = build_server(ProfileStore(Path(d), Path(d)), None, "1", _insecure_test_mode=True,
-                           _check_override=lambda ctx: True)
+        mcp = build_server(
+            ProfileStore(Path(d), Path(d)), None, "1", _insecure_test_mode=True, _check_override=lambda ctx: True
+        )
         assert FACTS["tools"] == len(asyncio.run(mcp.list_tools())) == 4
 
 
@@ -43,21 +45,46 @@ async def _real_consent_screen(tmp: Path) -> str:
     for name in ("01-a", "02-b", "03-c"):
         (tmp / "profile" / f"{name}.md").write_text(f"# {name}\n", encoding="utf-8")
     store = ProfileStore(tmp / "profile", tmp / "proposals")
-    env = {"PROFILE_GITHUB_CLIENT_ID": "id", "PROFILE_GITHUB_CLIENT_SECRET": "secret",
-           "PROFILE_BASE_URL": "https://example.com", "PROFILE_JWT_SIGNING_KEY": "k" * 40,
-           "PROFILE_OWNER_GITHUB_ID": "42"}
+    env = {
+        "PROFILE_GITHUB_CLIENT_ID": "id",
+        "PROFILE_GITHUB_CLIENT_SECRET": "secret",
+        "PROFILE_BASE_URL": "https://example.com",
+        "PROFILE_JWT_SIGNING_KEY": "k" * 40,
+        "PROFILE_OWNER_GITHUB_ID": "42",
+    }
     prov = make_provider(env, store.list_sections, storage=MemoryStore())
 
     async def exchange(*_):
         return "42"
 
-    panel = Panel(PanelConfig(base_url="https://example.com", secret_key=env["PROFILE_JWT_SIGNING_KEY"],
-                              client_id="c", client_secret="s", allowed_id="42", grants=prov.grants,
-                              valid_sections=store.list_sections, revoke=prov.revoke_app, exchange=exchange))
+    panel = Panel(
+        PanelConfig(
+            base_url="https://example.com",
+            secret_key=env["PROFILE_JWT_SIGNING_KEY"],
+            client_id="c",
+            client_secret="s",
+            allowed_id="42",
+            grants=prov.grants,
+            valid_sections=store.list_sections,
+            revoke=prov.revoke_app,
+            exchange=exchange,
+        )
+    )
     app = build_server(store, prov, "42", grants=prov.grants, panel=panel).http_app(path="/mcp")
-    await prov._transaction_store.put(key="t1", value=OAuthTransaction(
-        txn_id="t1", client_id="app", client_redirect_uri="https://app.example/cb", client_state="s",
-        code_challenge=None, code_challenge_method="S256", scopes=["read:user"], created_at=time.time()), ttl=900)
+    await prov._transaction_store.put(
+        key="t1",
+        value=OAuthTransaction(
+            txn_id="t1",
+            client_id="app",
+            client_redirect_uri="https://app.example/cb",
+            client_state="s",
+            code_challenge=None,
+            code_challenge_method="S256",
+            scopes=["read:user"],
+            created_at=time.time(),
+        ),
+        ttl=900,
+    )
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://example.com") as c:
             r = await c.get("/panel", params={"consent": "t1"}, headers={"Sec-Fetch-Site": "same-origin"})
@@ -78,8 +105,13 @@ def test_nothing_ticked_by_default_and_redirect_count():
 def test_test_count_matches_the_suite():
     if not (ROOT / ".git").exists():
         pytest.skip("the count depends on the tracked files; no git metadata in an unpacked archive")
-    out = subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:warnings", "tests"],
-                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    out = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:warnings", "tests"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
     assert FACTS["tests"] == int(re.search(r"(\d+) tests? collected", out).group(1))
 
 

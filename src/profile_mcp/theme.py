@@ -18,8 +18,7 @@ _COMMON = (
 
 # panel: its own page, without the FastMCP styles
 PANEL_CSS = (
-    "<style>" + _COMMON +
-    "body{background:#0f1115!important;color:#e6e8ec!important}"
+    "<style>" + _COMMON + "body{background:#0f1115!important;color:#e6e8ec!important}"
     "h1,h2,h3,strong,legend{color:#f3f4f6!important}"
     "section,fieldset{border-color:#3a404a!important;background:#161a21}"
     "</style>"
@@ -27,8 +26,7 @@ PANEL_CSS = (
 
 # consent: overrides the fixed (light) colors of the FastMCP page
 CONSENT_CSS = (
-    "<style>" + _COMMON +
-    "body{background:#0f1115!important;color:#e6e8ec!important}"
+    "<style>" + _COMMON + "body{background:#0f1115!important;color:#e6e8ec!important}"
     ".container{background:#181b21!important;border-color:#2c313a!important;box-shadow:none!important}"
     ".container *:not(button):not(a){color:#e6e8ec!important;border-color:#3a404a!important}"
     ".container small{color:#aab1bd!important}"

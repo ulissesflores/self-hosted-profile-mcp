@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Consent screen: per-section checkboxes (all unticked) and a grant per app + domain."""
+
 import re
 import time
 from urllib.parse import parse_qs, urlparse
@@ -40,10 +41,20 @@ async def stack(dirs):
     async def exchange(cid, secret, code, redirect):
         return None if code == "bad" else who["id"]
 
-    panel = Panel(PanelConfig(base_url="https://example.com", secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
-                              client_id="cid", client_secret="secret", allowed_id="42", grants=prov.grants,
-                              valid_sections=store.list_sections, revoke=prov.revoke_app, exchange=exchange,
-                              descriptions=DESCRIPTIONS))
+    panel = Panel(
+        PanelConfig(
+            base_url="https://example.com",
+            secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
+            client_id="cid",
+            client_secret="secret",
+            allowed_id="42",
+            grants=prov.grants,
+            valid_sections=store.list_sections,
+            revoke=prov.revoke_app,
+            exchange=exchange,
+            descriptions=DESCRIPTIONS,
+        )
+    )
     srv = build_server(store, prov, "42", grants=prov.grants, panel=panel)
     app = srv.http_app(path="/mcp")
     app.state.who = who
@@ -51,9 +62,20 @@ async def stack(dirs):
 
 
 async def new_txn(prov, client_id="app1", cb=CB, txn_id="t1"):
-    await prov._transaction_store.put(key=txn_id, value=OAuthTransaction(
-        txn_id=txn_id, client_id=client_id, client_redirect_uri=cb, client_state="s", code_challenge=None,
-        code_challenge_method="S256", scopes=["read:user"], created_at=time.time()), ttl=900)
+    await prov._transaction_store.put(
+        key=txn_id,
+        value=OAuthTransaction(
+            txn_id=txn_id,
+            client_id=client_id,
+            client_redirect_uri=cb,
+            client_state="s",
+            code_challenge=None,
+            code_challenge_method="S256",
+            scopes=["read:user"],
+            created_at=time.time(),
+        ),
+        ttl=900,
+    )
 
 
 def http(app):
@@ -124,8 +146,9 @@ async def test_approving_without_the_owner_session_is_refused(stack):
         async with http(app) as c:
             _, csrf = await open_consent(c)
             c.cookies.delete("__Host-profile_panel")  # the session ended between the screen and the click
-            r = await c.post("/consent", data={"txn_id": "t1", "csrf_token": csrf, "action": "approve",
-                                               "sec": ["01-about-me"]})
+            r = await c.post(
+                "/consent", data={"txn_id": "t1", "csrf_token": csrf, "action": "approve", "sec": ["01-about-me"]}
+            )
     assert r.status_code == 403 and "Sign in required" in r.text
     assert not [k for k in r.cookies if k.startswith("__Host-profile_pend_")]
     assert await prov.grants.get(app_key("app1", CB)) is None
@@ -178,8 +201,15 @@ async def test_approve_only_leaves_pending_without_granting(stack):
     async with app.router.lifespan_context(app):
         async with http(app) as c:
             _, csrf = await open_consent(c)
-            r = await c.post("/consent", data={"txn_id": "t1", "csrf_token": csrf, "action": "approve",
-                                               "sec": ["01-about-me", "03-education", "secrets", "../x"]})
+            r = await c.post(
+                "/consent",
+                data={
+                    "txn_id": "t1",
+                    "csrf_token": csrf,
+                    "action": "approve",
+                    "sec": ["01-about-me", "03-education", "secrets", "../x"],
+                },
+            )
     assert r.status_code == 302 and "github.com" in r.headers["location"]
     assert await prov.grants.get(app_key("app1", CB)) is None  # without the owner's login, nothing is granted
     n = [v for k, v in r.cookies.items() if k.startswith("__Host-profile_pend_")][0]  # only the approving browser
@@ -205,8 +235,9 @@ async def test_deny_stores_nothing(stack):
     async with app.router.lifespan_context(app):
         async with http(app) as c:
             _, csrf = await open_consent(c)
-            r = await c.post("/consent", data={"txn_id": "t1", "csrf_token": csrf, "action": "deny",
-                                               "sec": ["01-about-me"]})
+            r = await c.post(
+                "/consent", data={"txn_id": "t1", "csrf_token": csrf, "action": "deny", "sec": ["01-about-me"]}
+            )
     assert r.status_code == 302 and "error=access_denied" in r.headers["location"]
     assert await prov.grants.get(app_key("app1", cb)) is None
 
@@ -217,8 +248,9 @@ async def test_invalid_csrf_stores_nothing(stack):
     async with app.router.lifespan_context(app):
         async with http(app) as c:
             await open_consent(c)
-            r = await c.post("/consent", data={"txn_id": "t1", "csrf_token": "forged", "action": "approve",
-                                               "sec": ["01-about-me"]})
+            r = await c.post(
+                "/consent", data={"txn_id": "t1", "csrf_token": "forged", "action": "approve", "sec": ["01-about-me"]}
+            )
     assert r.status_code in (400, 403)
     assert await prov.grants.get(app_key("app1", CB)) is None
 
@@ -260,11 +292,19 @@ async def test_reapproval_by_another_browser_does_not_touch_the_owners_pending(s
     async with app.router.lifespan_context(app):
         async with http(app) as owner, http(app) as rogue:
             _, c1 = await open_consent(owner)
-            r1 = await owner.post("/consent", data={"txn_id": "t1", "csrf_token": c1, "action": "approve",
-                                                    "sec": ["01-about-me"]})
+            r1 = await owner.post(
+                "/consent", data={"txn_id": "t1", "csrf_token": c1, "action": "approve", "sec": ["01-about-me"]}
+            )
             _, c2 = await open_consent(rogue)
-            r2 = await rogue.post("/consent", data={"txn_id": "t1", "csrf_token": c2, "action": "approve",
-                                                    "sec": ["01-about-me", "02-accounts", "03-education"]})
+            r2 = await rogue.post(
+                "/consent",
+                data={
+                    "txn_id": "t1",
+                    "csrf_token": c2,
+                    "action": "approve",
+                    "sec": ["01-about-me", "02-accounts", "03-education"],
+                },
+            )
     n1 = [v for k, v in r1.cookies.items() if k.startswith("__Host-profile_pend_")][0]
     n2 = [v for k, v in r2.cookies.items() if k.startswith("__Host-profile_pend_")][0]
     assert n1 != n2
@@ -368,9 +408,19 @@ async def test_the_panel_must_allow_the_same_account_as_the_server(dirs):
     async def exchange(*_):
         return "7"
 
-    other = Panel(PanelConfig(base_url="https://example.com", secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
-                              client_id="c", client_secret="s", allowed_id="7", grants=prov.grants,
-                              valid_sections=store.list_sections, revoke=prov.revoke_app, exchange=exchange))
+    other = Panel(
+        PanelConfig(
+            base_url="https://example.com",
+            secret_key=ENV["PROFILE_JWT_SIGNING_KEY"],
+            client_id="c",
+            client_secret="s",
+            allowed_id="7",
+            grants=prov.grants,
+            valid_sections=store.list_sections,
+            revoke=prov.revoke_app,
+            exchange=exchange,
+        )
+    )
     with pytest.raises(ValueError, match="same GitHub account"):
         build_server(store, prov, "42", grants=prov.grants, panel=other)
 
@@ -418,6 +468,7 @@ async def test_consent_screens_carry_exactly_one_referrer_policy(stack):
 
 def test_the_nginx_example_does_not_duplicate_security_headers():
     from pathlib import Path
+
     conf = (Path(__file__).parent.parent / "deploy" / "nginx-profile-mcp.conf").read_text(encoding="utf-8")
     active = [line for line in conf.splitlines() if not line.lstrip().startswith("#")]
     assert not [line for line in active if "add_header" in line and "referrer-policy" in line.lower()]

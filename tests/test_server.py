@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Tests for build_server: no login means no tools, default-deny without a grant, proposals can be switched off."""
+
 import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
@@ -29,7 +30,10 @@ async def test_client_without_token_sees_and_calls_nothing(dirs):
 async def test_test_mode_with_check_released_exposes_tools(dirs):
     profile, proposals = dirs
     srv = build_server(
-        ProfileStore(profile, proposals), auth=None, owner_id="1", _insecure_test_mode=True,
+        ProfileStore(profile, proposals),
+        auth=None,
+        owner_id="1",
+        _insecure_test_mode=True,
         _check_override=lambda ctx: True,
     )
     async with Client(srv) as c:
@@ -51,8 +55,13 @@ async def test_test_mode_with_check_released_exposes_tools(dirs):
 
 async def test_unknown_section_error_text_is_the_masked_one(dirs):
     profile, proposals = dirs
-    srv = build_server(ProfileStore(profile, proposals), auth=None, owner_id="1", _insecure_test_mode=True,
-                       _check_override=lambda ctx: True)
+    srv = build_server(
+        ProfileStore(profile, proposals),
+        auth=None,
+        owner_id="1",
+        _insecure_test_mode=True,
+        _check_override=lambda ctx: True,
+    )
     async with Client(srv) as c:
         with pytest.raises(ToolError, match="unknown section; use list_sections"):
             await c.call_tool("read_section", {"name": "01-about-me"})
@@ -60,8 +69,14 @@ async def test_unknown_section_error_text_is_the_masked_one(dirs):
 
 async def test_proposals_off_do_not_register_the_tool(dirs):
     profile, proposals = dirs
-    srv = build_server(ProfileStore(profile, proposals), auth=None, owner_id="1", _insecure_test_mode=True,
-                       _check_override=lambda ctx: True, proposals_enabled=False)
+    srv = build_server(
+        ProfileStore(profile, proposals),
+        auth=None,
+        owner_id="1",
+        _insecure_test_mode=True,
+        _check_override=lambda ctx: True,
+        proposals_enabled=False,
+    )
     async with Client(srv) as c:
         names = {t.name for t in await c.list_tools()}
         assert names == {"list_sections", "read_section", "read_profile"}

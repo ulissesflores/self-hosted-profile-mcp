@@ -6,6 +6,7 @@ Run: python3 scripts/make_checksums.py --out dist/SHA256SUMS
      python3 scripts/make_checksums.py --verify dist/SHA256SUMS
 The format is the one `sha256sum -c` understands, so a user can check it without this script.
 """
+
 from __future__ import annotations
 
 import argparse

@@ -6,6 +6,7 @@ The texts live in a JSON file the owner points to with PROFILE_DESCRIPTIONS_FILE
 Markdown: the public server only reads sections, it never lets them describe themselves. A section with
 no entry shows only its name.
 """
+
 from __future__ import annotations
 
 import json
@@ -41,5 +42,7 @@ def description_line(descriptions: dict[str, dict], section: str) -> str:
     if d is None:
         return ""
     warn = "<strong>ATTENTION:</strong> " if d["attention"] else ""
-    return (f'<small style="display:block;margin:0 0 6px 22px;color:#444">{warn}{escape(d["text"])} '
-            f'Sensitivity: {escape(d["sensitivity"])}.</small>')
+    return (
+        f'<small style="display:block;margin:0 0 6px 22px;color:#444">{warn}{escape(d["text"])} '
+        f"Sensitivity: {escape(d['sensitivity'])}.</small>"
+    )

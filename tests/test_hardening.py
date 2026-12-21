@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Hardening of the server wiring: closed redirect list, required env, numeric owner id, proposals flag."""
+
 import pytest
 from key_value.aio.stores.memory import MemoryStore
 
@@ -50,6 +51,7 @@ def test_owner_check_requires_a_numeric_id():
 
 def test_main_reads_the_proposals_flag():
     from profile_mcp.server import proposals_enabled_from_env
+
     assert proposals_enabled_from_env({}) is True
     assert proposals_enabled_from_env({"PROFILE_PROPOSALS": "off"}) is False
     assert proposals_enabled_from_env({"PROFILE_PROPOSALS": "OFF"}) is False

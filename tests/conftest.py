@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Shared fixtures: a throwaway profile directory with generic example sections."""
+
 import pytest
 
 SECTIONS = {

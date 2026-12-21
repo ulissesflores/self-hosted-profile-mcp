@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """The 8-line server shown in docs/how-mcp-works.md really lists one tool and adds 2 + 3."""
+
 import importlib.util
 from pathlib import Path
 
@@ -27,6 +28,6 @@ def test_the_eight_lines_in_the_doc_are_the_file():
     """The snippet quoted in the doc matches the real file, so the doc cannot drift from the tested code."""
     src = PATH.read_text(encoding="utf-8")
     start = src.index("from fastmcp import FastMCP")
-    end = src.index('if __name__')
+    end = src.index("if __name__")
     core = src[start:end].strip()
     assert core in DOC.read_text(encoding="utf-8")

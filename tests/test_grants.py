@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Tests for GrantStore: per-app grants, bindings, access log and time formatting."""
+
 import pytest
 from key_value.aio.stores.memory import MemoryStore
 

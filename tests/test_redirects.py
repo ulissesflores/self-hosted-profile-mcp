@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Return-address validation and storage of blocked attempts and allowed addresses."""
+
 import time
 
 import pytest
@@ -17,10 +18,17 @@ from profile_mcp.redirects import (
 )
 
 
-@pytest.mark.parametrize("uri", [
-    "https://grok.com/oauth/cb", "https://app.example.com/a/b?x=1", "HTTPS://App.Example.COM/Cb",
-    "http://localhost/callback", "http://127.0.0.1:8080/callback", "https://a.example:8443/cb",
-])
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "https://grok.com/oauth/cb",
+        "https://app.example.com/a/b?x=1",
+        "HTTPS://App.Example.COM/Cb",
+        "http://localhost/callback",
+        "http://127.0.0.1:8080/callback",
+        "https://a.example:8443/cb",
+    ],
+)
 def test_valid_addresses(uri):
     ok = validate_redirect(uri)
     assert ok.startswith(("https://", "http://"))
@@ -31,16 +39,48 @@ def test_normalizes_scheme_and_domain_but_not_the_path():
     assert validate_redirect("HTTPS://App.Example.COM/Cb") == "https://app.example.com/Cb"
 
 
-@pytest.mark.parametrize("uri", [
-    "", "   ", "http://evil.example/cb", "http://localhost.evil.example/cb", "ftp://a.example/cb",
-    "javascript:alert(1)", "https://*.example.com/cb", "https://a.example/*", "https://a.example/cb#frag",
-    "https://user:pw@a.example/cb", "https://a.example@evil.example/cb", "https://a.example\\@evil.example/",
-    "https:///cb", "https://", "https://a b.example/cb", "https://a.example/../cb", "https://a.example/x/./cb",
-    "https://café.example/cb", "https://-a.example/cb", "https://a..example/cb", "https://a.example:99999/cb",
-    "https://a.example/<script>", "https://app.ex/cb[0-9]", "https://app.ex/cb]", "https://app.ex/cb;x",
-    "http://localhost", "http://localhost/", "https://localhost/cb", "https://127.0.0.2/cb", "https://x.localhost/cb",
-    "https://127.0.0.1/cb", "https://2130706433/cb", "https://10.0.0.1/cb", "http://127.0.0.2/cb", "https://a.example/" + "x" * 300, "app.example/cb", "custom-scheme://x/cb",
-])
+@pytest.mark.parametrize(
+    "uri",
+    [
+        "",
+        "   ",
+        "http://evil.example/cb",
+        "http://localhost.evil.example/cb",
+        "ftp://a.example/cb",
+        "javascript:alert(1)",
+        "https://*.example.com/cb",
+        "https://a.example/*",
+        "https://a.example/cb#frag",
+        "https://user:pw@a.example/cb",
+        "https://a.example@evil.example/cb",
+        "https://a.example\\@evil.example/",
+        "https:///cb",
+        "https://",
+        "https://a b.example/cb",
+        "https://a.example/../cb",
+        "https://a.example/x/./cb",
+        "https://café.example/cb",
+        "https://-a.example/cb",
+        "https://a..example/cb",
+        "https://a.example:99999/cb",
+        "https://a.example/<script>",
+        "https://app.ex/cb[0-9]",
+        "https://app.ex/cb]",
+        "https://app.ex/cb;x",
+        "http://localhost",
+        "http://localhost/",
+        "https://localhost/cb",
+        "https://127.0.0.2/cb",
+        "https://x.localhost/cb",
+        "https://127.0.0.1/cb",
+        "https://2130706433/cb",
+        "https://10.0.0.1/cb",
+        "http://127.0.0.2/cb",
+        "https://a.example/" + "x" * 300,
+        "app.example/cb",
+        "custom-scheme://x/cb",
+    ],
+)
 def test_refused_addresses(uri):
     with pytest.raises(ValueError):
         validate_redirect(uri)

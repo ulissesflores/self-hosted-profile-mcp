@@ -4,6 +4,7 @@
 
 No JavaScript: the page's CSP is default-src 'none'.
 """
+
 from __future__ import annotations
 
 from html import escape
@@ -12,8 +13,9 @@ from .descriptions import description_line
 from .redirects import clean_name
 
 
-def consent_block(app_name: str, host: str, sections: list[str], checked: list[str],
-                  descriptions: dict[str, dict] | None = None) -> str:
+def consent_block(
+    app_name: str, host: str, sections: list[str], checked: list[str], descriptions: dict[str, dict] | None = None
+) -> str:
     already = set(checked)
     descriptions = descriptions or {}
     rows = "".join(

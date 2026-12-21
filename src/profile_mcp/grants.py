@@ -5,6 +5,7 @@
 Everything lives in the same encrypted storage as the OAuth proxy. A grant does NOT travel as an OAuth
 scope: GitHub only returns its own scopes (see docs/adr/0002-consent-per-app-and-section.md).
 """
+
 from __future__ import annotations
 
 import asyncio
@@ -73,14 +74,20 @@ def format_utc(epoch: float | None) -> str:
 class GrantStore:
     def __init__(self, storage):
         self._state = PydanticAdapter[_State](
-            key_value=storage, pydantic_model=_State,
-            default_collection="profile-grants", raise_on_validation_error=True)
+            key_value=storage,
+            pydantic_model=_State,
+            default_collection="profile-grants",
+            raise_on_validation_error=True,
+        )
         self._binds = PydanticAdapter[_Bind](
-            key_value=storage, pydantic_model=_Bind,
-            default_collection="profile-binds", raise_on_validation_error=True)
+            key_value=storage, pydantic_model=_Bind, default_collection="profile-binds", raise_on_validation_error=True
+        )
         self._pending = PydanticAdapter[_Pending](
-            key_value=storage, pydantic_model=_Pending,
-            default_collection="profile-pending", raise_on_validation_error=True)
+            key_value=storage,
+            pydantic_model=_Pending,
+            default_collection="profile-pending",
+            raise_on_validation_error=True,
+        )
         self._lock = asyncio.Lock()
 
     async def _load(self) -> _State:
@@ -101,10 +108,17 @@ class GrantStore:
         async with self._lock:
             state = await self._load()
             prev = state.grants.get(key)
-            g = Grant(key=key, client_id=client_id, host=host_of(redirect_uri), name=clean_name(name),
-                      sections=sorted(set(sections)), created=prev.created if prev else now, updated=now,
-                      last_access=prev.last_access if prev else None,
-                      upstream_ids=prev.upstream_ids if prev else [])
+            g = Grant(
+                key=key,
+                client_id=client_id,
+                host=host_of(redirect_uri),
+                name=clean_name(name),
+                sections=sorted(set(sections)),
+                created=prev.created if prev else now,
+                updated=now,
+                last_access=prev.last_access if prev else None,
+                upstream_ids=prev.upstream_ids if prev else [],
+            )
             state.grants[key] = g
             await self._save(state)
         return g
@@ -113,8 +127,9 @@ class GrantStore:
         """The consent choice, held under `txn:<id>:<N>` (N only in the cookie of the browser that consented)
         and then under `code:<code>`; it becomes a grant only when the code is exchanged, after the login of
         the right account."""
-        await self._pending.put(key=key, value=_Pending(name=clean_name(name), sections=sorted(set(sections))),
-                                ttl=PENDING_TTL)
+        await self._pending.put(
+            key=key, value=_Pending(name=clean_name(name), sections=sorted(set(sections))), ttl=PENDING_TTL
+        )
 
     async def move_pending(self, src: str, dst: str) -> None:
         p = await self._pending.get(key=src)

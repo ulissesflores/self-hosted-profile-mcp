@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """Read-only access to the profile files, and the queue of proposed facts (new files only)."""
+
 from __future__ import annotations
 
 import re
@@ -50,8 +51,7 @@ class ProfileStore:
     def _safe(self, p: Path) -> bool:
         """Regular file, not a symlink, resolving inside profile_dir."""
         try:
-            return (not p.is_symlink() and p.is_file()
-                    and p.resolve().is_relative_to(self.profile_dir.resolve()))
+            return not p.is_symlink() and p.is_file() and p.resolve().is_relative_to(self.profile_dir.resolve())
         except OSError:
             return False
 
@@ -74,8 +74,7 @@ class ProfileStore:
         if len(fact) > _MAX_FIELD or len(source) > _MAX_FIELD:
             raise ProposalRejected(f"at most {_MAX_FIELD} characters per field")
         if _SENSITIVE.search(fact) or _SENSITIVE.search(source):
-            raise ProposalRejected(
-                "looks like sensitive data (ID number or key); keep it in the local MCP only")
+            raise ProposalRejected("looks like sensitive data (ID number or key); keep it in the local MCP only")
         now = datetime.now(UTC)
         name = f"{now:%Y-%m-%d-%H%M%S}-mcp-{secrets.token_hex(3)}.md"
         # Third-party text goes only inside a fenced block (fence longer than any backtick run in the text),

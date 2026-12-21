@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
 """The smallest useful MCP server: one tool. Run it, or check it with `--check`."""
+
 import sys
 
 from fastmcp import FastMCP
