@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Consenso prima dell&#x27;accesso: cosa può leggere un visitatore anonimo</title>
+<desc id="d">Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario la pagina ha gli stessi 333 byte per ogni profilo e non mostra nomi di sezione. Senza il cancello cresce con il profilo e mostra ogni nome e ogni termine di descrizione.</desc>
+<rect width="800" height="430" rx="14" fill="#ffffff"/>
+<text x="30.0" y="38.0" fill="#1b1f27" font-size="18" text-anchor="start" font-weight="600">Consenso prima dell&#x27;accesso: cosa può leggere un visitatore anonimo</text>
+<line x1="90" y1="320.0" x2="760" y2="320.0" stroke="#c6ccd6"/>
+<text x="80.0" y="325.0" fill="#4d5766" font-size="12" text-anchor="end" font-weight="400">0</text>
+<line x1="90" y1="260.0" x2="760" y2="260.0" stroke="#c6ccd6"/>
+<text x="80.0" y="265.0" fill="#4d5766" font-size="12" text-anchor="end" font-weight="400">5.000</text>
+<line x1="90" y1="200.0" x2="760" y2="200.0" stroke="#c6ccd6"/>
+<text x="80.0" y="205.0" fill="#4d5766" font-size="12" text-anchor="end" font-weight="400">10.000</text>
+<line x1="90" y1="140.0" x2="760" y2="140.0" stroke="#c6ccd6"/>
+<text x="80.0" y="145.0" fill="#4d5766" font-size="12" text-anchor="end" font-weight="400">15.000</text>
+<line x1="90" y1="80.0" x2="760" y2="80.0" stroke="#c6ccd6"/>
+<text x="80.0" y="85.0" fill="#4d5766" font-size="12" text-anchor="end" font-weight="400">20.000</text>
+<text x="90.0" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">3</text>
+<text x="164.4" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">4</text>
+<text x="238.9" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">5</text>
+<text x="313.3" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">6</text>
+<text x="387.8" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">7</text>
+<text x="462.2" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">8</text>
+<text x="536.7" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">9</text>
+<text x="611.1" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">10</text>
+<text x="685.6" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">11</text>
+<text x="760.0" y="340.0" fill="#4d5766" font-size="12" text-anchor="middle" font-weight="400">12</text>
+<text x="425.0" y="362.0" fill="#4d5766" font-size="13" text-anchor="middle" font-weight="400">sezioni nel profilo</text>
+<text transform="rotate(-90 30 200.0)" x="30.0" y="200.0" fill="#4d5766" font-size="13" text-anchor="middle" font-weight="400">dimensione della pagina, byte</text>
+<rect x="531.7" y="122.6" width="10" height="10" fill="#c2410c"/>
+<rect x="233.9" y="135.8" width="10" height="10" fill="#c2410c"/>
+<rect x="85.0" y="142.0" width="10" height="10" fill="#c2410c"/>
+<rect x="308.3" y="132.3" width="10" height="10" fill="#c2410c"/>
+<rect x="308.3" y="132.7" width="10" height="10" fill="#c2410c"/>
+<rect x="755.0" y="113.2" width="10" height="10" fill="#c2410c"/>
+<rect x="755.0" y="113.9" width="10" height="10" fill="#c2410c"/>
+<rect x="457.2" y="125.8" width="10" height="10" fill="#c2410c"/>
+<rect x="308.3" y="132.0" width="10" height="10" fill="#c2410c"/>
+<rect x="606.1" y="119.1" width="10" height="10" fill="#c2410c"/>
+<rect x="755.0" y="111.8" width="10" height="10" fill="#c2410c"/>
+<rect x="606.1" y="118.1" width="10" height="10" fill="#c2410c"/>
+<rect x="606.1" y="119.8" width="10" height="10" fill="#c2410c"/>
+<rect x="382.8" y="129.5" width="10" height="10" fill="#c2410c"/>
+<rect x="159.4" y="138.2" width="10" height="10" fill="#c2410c"/>
+<rect x="308.3" y="132.4" width="10" height="10" fill="#c2410c"/>
+<rect x="457.2" y="125.4" width="10" height="10" fill="#c2410c"/>
+<rect x="680.6" y="116.0" width="10" height="10" fill="#c2410c"/>
+<rect x="233.9" y="134.8" width="10" height="10" fill="#c2410c"/>
+<rect x="85.0" y="142.4" width="10" height="10" fill="#c2410c"/>
+<circle cx="536.7" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="238.9" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="90.0" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="313.3" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="313.3" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="760.0" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="760.0" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="462.2" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="313.3" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="611.1" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="760.0" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="611.1" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="611.1" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="387.8" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="164.4" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="313.3" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="462.2" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="685.6" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="238.9" cy="316.0" r="5" fill="#0f766e"/>
+<circle cx="90.0" cy="316.0" r="5" fill="#0f766e"/>
+<text x="100.0" y="58.0" fill="#0f766e" font-size="13" text-anchor="start" font-weight="600">cancello del proprietario attivo (il progetto): 333 byte</text>
+<text x="100.0" y="74.0" fill="#c2410c" font-size="13" text-anchor="start" font-weight="600">cancello del proprietario rimosso (ablazione): da 14.382 a 16.934 byte</text>
+<text x="30.0" y="392.0" fill="#1b1f27" font-size="13" text-anchor="start" font-weight="400">Nomi letti: 0 su 153 (cancello attivo), 153 su 153 (cancello rimosso).  Termini di descrizione letti: 0 su 459, 459 su 459.</text>
+<text x="30.0" y="412.0" fill="#4d5766" font-size="12" text-anchor="start" font-weight="400">20 profili casuali, semi fissi. Pagina controllata senza alcun cookie.</text>
+</svg>
