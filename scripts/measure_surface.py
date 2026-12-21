@@ -10,12 +10,17 @@ ablation and is never described as a measured older release.
 
 Inputs: random profiles drawn from fixed seeds (``SEEDS``); each has 3 to 12 sections whose names and
 descriptions are high-entropy tokens, so a token found in a page can only have come from the profile. For each
-profile an anonymous browser (no cookies) requests ``GET /consent?txn_id=<id>`` and ``POST /consent`` with the
-"approve" action.
+profile an anonymous browser (no cookies) walks the real chain with nothing planted in the store: ``POST
+/register`` (a client with an allowed return address), ``GET /authorize`` (the redirect to ``/consent`` carries
+the transaction id the server created), ``GET /consent?txn_id=<id>`` and ``POST /consent`` with the "approve"
+action. The run stops with an error if any of the three stages does not answer as expected, so the number of
+stages exercised is a count of stages that happened, not a constant.
 
 Outputs: ``data/surface.json`` (written with ``--write``, compared with ``--check``): per build and per seed, the
-status code, the response size in bytes, the number of section checkboxes, and how many of the profile's section
-names and description tokens appear in the page. Nothing in the output depends on the machine or the clock.
+status code of each stage, the response size in bytes, the number of section checkboxes, how many of the profile's
+section names and description tokens appear in the page, and the SHA-256 of the page body with the transaction id, the
+client id and the CSRF token masked (random per run; nothing else in the page is). Nothing in the output depends
+on the machine or the clock.
 
 Run::
 
@@ -32,14 +37,16 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import json
 import random
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import time
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "surface.json"
@@ -48,6 +55,7 @@ SEEDS = tuple(range(20))
 DESCRIPTION_TOKENS = 3  # high-entropy tokens in each section description
 BASE_URL = "https://example.com"
 CALLBACK = "https://app.example/cb"
+STAGES = ("register", "authorize", "consent")
 ENV = {
     "PROFILE_GITHUB_CLIENT_ID": "id",
     "PROFILE_GITHUB_CLIENT_SECRET": "secret",
@@ -93,10 +101,20 @@ def make_profile(seed: int, root: Path) -> tuple[Path, Path, list[str], dict[str
     return profile, proposals, names, descriptions, tokens
 
 
+def _masked_digest(text: str, txn: str, client_id: str) -> str:
+    """Return the SHA-256 of a page body with the three random values of the run masked.
+
+    The transaction id, the client id and the CSRF token (``csrf_token`` hidden field of the owner's consent form)
+    are created per run; everything else in the page is a function of the profile and of the code.
+    """
+    masked = text.replace(txn, "TXN").replace(client_id, "CLIENT")
+    masked = re.sub(r'(name="csrf_token" value=")[^"]*', r"\1CSRF", masked)
+    return hashlib.sha256(masked.encode("utf-8")).hexdigest()
+
+
 async def _measure_one(seed: int, workdir: Path) -> dict:
     """Build a server for the profile of ``seed`` and probe it as an anonymous browser."""
     import httpx2 as httpx
-    from fastmcp.server.auth.oauth_proxy.models import OAuthTransaction
     from key_value.aio.stores.memory import MemoryStore
 
     from profile_mcp.core import ProfileStore
@@ -126,25 +144,40 @@ async def _measure_one(seed: int, workdir: Path) -> dict:
         )
     )
     app = build_server(store, prov, "42", grants=prov.grants, panel=panel).http_app(path="/mcp")
-    await prov._transaction_store.put(
-        key="t1",
-        value=OAuthTransaction(
-            txn_id="t1",
-            client_id="app1",
-            client_redirect_uri=CALLBACK,
-            client_state="s",
-            code_challenge=None,
-            code_challenge_method="S256",
-            scopes=["read:user"],
-            created_at=time.time(),
-        ),
-        ttl=900,
-    )
-    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=BASE_URL) as c:
-        page = await c.get("/consent", params={"txn_id": "t1"})
-        post = await c.post("/consent", data={"action": "approve", "txn_id": "t1", "sec": names[0]})
+    await prov.redirects.allow(CALLBACK)
+    registration = {
+        "client_name": "Measured app",
+        "redirect_uris": [CALLBACK],
+        "token_endpoint_auth_method": "none",
+        "grant_types": ["authorization_code"],
+        "response_types": ["code"],
+    }
+    async with app.router.lifespan_context(app):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url=BASE_URL) as c:
+            reg = await c.post("/register", json=registration)
+            if reg.status_code != 201:
+                raise RuntimeError(f"stage register answered {reg.status_code}: {reg.text[:200]}")
+            auth = await c.get(
+                "/authorize",
+                params={
+                    "response_type": "code",
+                    "client_id": reg.json()["client_id"],
+                    "redirect_uri": CALLBACK,
+                    "state": "s",
+                    "code_challenge": "x" * 43,
+                    "code_challenge_method": "S256",
+                },
+            )
+            where = urlparse(auth.headers.get("location", ""))
+            txn = parse_qs(where.query).get("txn_id", [""])[0]
+            if auth.status_code != 302 or where.path != "/consent" or not txn:
+                raise RuntimeError(f"stage authorize answered {auth.status_code} to {auth.headers.get('location')}")
+            page = await c.get("/consent", params={"txn_id": txn})
+            post = await c.post("/consent", data={"action": "approve", "txn_id": txn, "sec": names[0]})
     text = page.text
     return {
+        "register_status": reg.status_code,
+        "authorize_status": auth.status_code,
         "sections": len(names),
         "get_status": page.status_code,
         "get_bytes": len(page.content),
@@ -152,6 +185,7 @@ async def _measure_one(seed: int, workdir: Path) -> dict:
         "names_visible": sum(n in text for n in names),
         "tokens_visible": sum(t in text for t in tokens),
         "post_approve_status": post.status_code,
+        "body_sha256": _masked_digest(text, txn, reg.json()["client_id"]),
     }
 
 
@@ -179,6 +213,12 @@ def run_child(src: Path) -> dict:
         "tokens_visible_total": sum(r["tokens_visible"] for r in rows),
         "tokens_possible_total": sum(r["sections"] for r in rows) * DESCRIPTION_TOKENS,
         "post_approve_status": sorted({r["post_approve_status"] for r in rows}),
+        "stages": list(STAGES),
+        "stages_exercised": len(STAGES),  # a failing stage raises, so reaching this line means all ran for every seed
+        "register_status": sorted({r["register_status"] for r in rows}),
+        "authorize_status": sorted({r["authorize_status"] for r in rows}),
+        "body_sha256": [r["body_sha256"] for r in rows],
+        "body_distinct": len({r["body_sha256"] for r in rows}),
     }
 
 

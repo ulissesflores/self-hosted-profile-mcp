@@ -1,9 +1,9 @@
 {
   "consulted": "2026-12-21",
-  "covered": 3,
-  "distinct_tests_cited": 24,
+  "covered": 2,
+  "distinct_tests_cited": 21,
   "inherited": 2,
-  "out_of_scope": 3,
+  "out_of_scope": 4,
   "partial": 3,
   "protocol_revision": "2026-07-28",
   "threats_total": 11

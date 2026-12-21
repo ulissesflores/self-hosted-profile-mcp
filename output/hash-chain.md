@@ -1,8 +1,8 @@
 # Hash chain
 
-`chain_hash`: `ba5e359e55f1f6c9697bcc849d9e3da64440c19d8f6c60f241a1c1200b578016`
+`chain_hash`: `9d963cc43b58abb61bedc48d1e2dd92ba1aa2dc77f0b369b2872314fdf84e60e`
 
-SHA-256 over the sorted `digest  path` lines of the files inside the seal (80 files). Recompute with `python3 make_provenance.py --verify`.
+SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
@@ -18,11 +18,11 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (80 fi
 - `892907fcbd44af2a06a95337ee2c4d4b8bf6de71dde3d49ceb4c48b2b6f1824b`  ablation/no-owner-gate.patch
 - `3c95ca29e6da7590c36178ab5f69531dc78eb6dfb8a9e062db43b975a7c1de18`  colab/replication.ipynb
 - `6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7`  data/fuzz.json
-- `e3d34bad42f64a322b60258bd6cdc67d29aafb277664781511b01792b39e4bc1`  data/paper_numbers.json
+- `eda0dabb5a97f746197ed69fc834eaaddb0369380831301f371ed30cb5cc6d84`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
-- `653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459`  data/surface.json
-- `fe6467f2873a9cf3170cfdb629d19ced4de19fccbb28ab8a72b9a03fbb6bf674`  data/threat-matrix.json
-- `738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826`  data/threats.json
+- `06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404`  data/surface.json
+- `71d49cdd8eb14b95920363a52cc4b35cd0268bd81d79e8bddbddaa9c357f9764`  data/threat-matrix.json
+- `d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb`  data/threats.json
 - `5f95b01a49fb30485cad450bbdf14cc53987225a125728a1aaf6b479c79323d7`  deploy/nginx-profile-mcp.conf
 - `4d5ca735bb9f944b6174f7716e7fa9189efdd03c52152bd927916e776631697c`  deploy/profile-mcp.env.example
 - `9c09f34cd4555fb22dfb9fa726f3159db38499c296748026f103af4b14f282d3`  deploy/profile-mcp.service
@@ -41,11 +41,11 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (80 fi
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
-- `010747abf4b6d29ad15dd3ced3c51e4965888a04ee180d1384add0fdfda014c3`  scripts/make_figures.py
+- `cc1694365f77ef0669edfa07525b42284e5785645be851cfabe4cc7a333bf6ba`  scripts/make_figures.py
 - `b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48`  scripts/measure_fuzz.py
-- `99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df`  scripts/measure_surface.py
+- `33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598`  scripts/measure_surface.py
 - `9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea`  scripts/measure_threats.py
-- `06280fec3f864f6a0ce159c8e5dad4c4d04bbbb9af8213c7cd0e1f6f8052b0f1`  scripts/verify_paper_numbers.py
+- `347933ca8fb2891f6044a54078d951dfcd5664e6ef3b8199709c55fa77748f86`  scripts/verify_paper_numbers.py
 - `da491c0c88dca5f6fe7d8371915e49c2a3990e671b4e9fbe6d12a9b6529ef83b`  src/profile_mcp/__init__.py
 - `9bc5ed77317d45a0cca8fc76c742bde2a7de4f8a1104e0a63b048cc3214ba4e7`  src/profile_mcp/consent_ui.py
 - `71f2f2a93f58c926c14bf73cab5267f056cffc81f78a4375953becf36a5aad50`  src/profile_mcp/core.py
@@ -74,8 +74,9 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (80 fi
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `1b93a8422182b4cef8a25c4e82c9d0d6ce548400b5eb559818b125a766bed405`  tests/test_local.py
 - `345680c6e84b9fe7e4e3a761585aa35a776e8001e9bd5bd7df721f8a5103dade`  tests/test_metadata.py
+- `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
-- `d4b257bba2703ba0a95935701cc8600d85c26ed842ccac0cb78834080afc320c`  tests/test_paper_numbers.py
+- `571b41cb42522ab44a2528271a80229f616010801b6c986928b0feadae71d524`  tests/test_paper_numbers.py
 - `4bf1273073f30c47a8d5f7ed773eb27f46dcaa1bbf99b70bc54b6700d575be8b`  tests/test_privacy.py
 - `55628b9bccc25f94af252c57846054fe4bb92a1e20941232c36e49c37c6826ab`  tests/test_property_denial.py
 - `7140413cc46be4f950a975d443f964783ff90e42cea857c8b215788aed5bc2b8`  tests/test_provider.py

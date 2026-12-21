@@ -50,6 +50,12 @@ def test_the_claims_the_paper_makes_hold_in_the_numbers():
     assert v["surface.without_gate.tokens_visible"] == v["surface.terms_possible"]
     assert v["surface.without_gate.checkboxes"] == v["surface.sections"]
     assert v["surface.without_gate.page_bytes_min"] > v["surface.with_gate.page_bytes_max"]
+    # the measurement walks the real chain /register -> /authorize -> /consent, with no transaction planted in the store
+    assert v["surface.stages_exercised"] == v["surface.stages_existing"] == 3
+    # with the gate, the page an anonymous visitor reads has the same content for every profile (a digest of the body
+    # with the transaction id masked); without it, each profile gives a different page
+    assert v["surface.with_gate.body_distinct"] == 1
+    assert v["surface.without_gate.body_distinct"] == v["surface.profiles"]
     # the ablation removes the display gate only: approving without a session is refused either way
     assert v["surface.with_gate.post_approve_status"] == v["surface.without_gate.post_approve_status"] == 403
     # the threat matrix accounts for every threat exactly once

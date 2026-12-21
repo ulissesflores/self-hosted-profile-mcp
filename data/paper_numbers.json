@@ -7,9 +7,9 @@
       "value": 20,
       "unit": "profiles",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.seeds"
     },
     {
@@ -18,9 +18,9 @@
       "value": 153,
       "unit": "sections",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.sections_total"
     },
     {
@@ -29,9 +29,9 @@
       "value": 459,
       "unit": "tokens",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.tokens_possible_total"
     },
     {
@@ -40,9 +40,9 @@
       "value": 0,
       "unit": "names",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.names_visible_total"
     },
     {
@@ -51,9 +51,9 @@
       "value": 0,
       "unit": "tokens",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.tokens_visible_total"
     },
     {
@@ -62,32 +62,76 @@
       "value": 0,
       "unit": "checkboxes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.checkboxes_total"
     },
     {
       "id": "surface.with_gate.page_bytes_min",
       "claim": "smallest anonymous consent page, gate on",
-      "value": 284,
+      "value": 333,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.get_bytes_min"
     },
     {
       "id": "surface.with_gate.page_bytes_max",
       "claim": "largest anonymous consent page, gate on",
-      "value": 284,
+      "value": 333,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.get_bytes_max"
+    },
+    {
+      "id": "surface.stages_exercised",
+      "claim": "stages of the chain /register, /authorize, /consent that ran for every profile",
+      "value": 3,
+      "unit": "stages",
+      "script": "scripts/measure_surface.py",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "output": "data/surface.json",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
+      "key": "with_gate.stages_exercised"
+    },
+    {
+      "id": "surface.stages_existing",
+      "claim": "stages of that chain",
+      "value": 3,
+      "unit": "stages",
+      "script": "scripts/measure_surface.py",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "output": "data/surface.json",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
+      "key": "with_gate.stages#len"
+    },
+    {
+      "id": "surface.with_gate.body_distinct",
+      "claim": "distinct anonymous consent pages across the profiles (random ids masked), gate on",
+      "value": 1,
+      "unit": "pages",
+      "script": "scripts/measure_surface.py",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "output": "data/surface.json",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
+      "key": "with_gate.body_distinct"
+    },
+    {
+      "id": "surface.without_gate.body_distinct",
+      "claim": "distinct anonymous consent pages across the profiles (random ids masked), gate removed",
+      "value": 20,
+      "unit": "pages",
+      "script": "scripts/measure_surface.py",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "output": "data/surface.json",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
+      "key": "without_gate.body_distinct"
     },
     {
       "id": "surface.with_gate.post_approve_status",
@@ -95,9 +139,9 @@
       "value": 403,
       "unit": "HTTP status",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.post_approve_status.0"
     },
     {
@@ -106,9 +150,9 @@
       "value": 153,
       "unit": "names",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.names_visible_total"
     },
     {
@@ -117,9 +161,9 @@
       "value": 459,
       "unit": "tokens",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.tokens_visible_total"
     },
     {
@@ -128,31 +172,31 @@
       "value": 153,
       "unit": "checkboxes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.checkboxes_total"
     },
     {
       "id": "surface.without_gate.page_bytes_min",
       "claim": "smallest anonymous consent page, gate removed",
-      "value": 14285,
+      "value": 14382,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.get_bytes_min"
     },
     {
       "id": "surface.without_gate.page_bytes_max",
       "claim": "largest anonymous consent page, gate removed",
-      "value": 16837,
+      "value": 16934,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.get_bytes_max"
     },
     {
@@ -161,9 +205,9 @@
       "value": 403,
       "unit": "HTTP status",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df",
+      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
       "output": "data/surface.json",
-      "output_sha256": "653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459",
+      "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.post_approve_status.0"
     },
     {
@@ -174,18 +218,18 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "threats_total"
     },
     {
       "id": "threats.covered",
       "claim": "threats covered by tests listed in the matrix",
-      "value": 3,
+      "value": 2,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "covered"
     },
     {
@@ -196,7 +240,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "partial"
     },
     {
@@ -207,29 +251,29 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "inherited"
     },
     {
       "id": "threats.out_of_scope",
       "claim": "threats the page puts on clients or other deployments",
-      "value": 3,
+      "value": 4,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "out_of_scope"
     },
     {
       "id": "threats.tests_cited",
       "claim": "distinct tests cited as evidence",
-      "value": 24,
+      "value": 21,
       "unit": "tests",
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "distinct_tests_cited"
     },
     {
@@ -240,7 +284,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "protocol_revision"
     },
     {
@@ -251,7 +295,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
       "output": "data/threats.json",
-      "output_sha256": "738b47b183e9323bd18607984d7a8d160bd6d555e06344a457489ab9492a0826",
+      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
       "key": "consulted"
     },
     {
@@ -326,7 +370,7 @@
       "value": 6,
       "unit": "rows",
       "script": "scripts/verify_paper_numbers.py",
-      "script_sha256": "06280fec3f864f6a0ce159c8e5dad4c4d04bbbb9af8213c7cd0e1f6f8052b0f1",
+      "script_sha256": "347933ca8fb2891f6044a54078d951dfcd5664e6ef3b8199709c55fa77748f86",
       "output": "data/prior-art.json",
       "output_sha256": "c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937",
       "key": "rows#len"
@@ -334,10 +378,10 @@
     {
       "id": "tests.collected",
       "claim": "tests pytest collects (parametrised cases counted one by one)",
-      "value": 370,
+      "value": 372,
       "unit": "tests",
       "script": "scripts/verify_paper_numbers.py",
-      "script_sha256": "06280fec3f864f6a0ce159c8e5dad4c4d04bbbb9af8213c7cd0e1f6f8052b0f1",
+      "script_sha256": "347933ca8fb2891f6044a54078d951dfcd5664e6ef3b8199709c55fa77748f86",
       "output": "(computed by `pytest --collect-only`)",
       "output_sha256": "",
       "key": ""
