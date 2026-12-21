@@ -166,7 +166,9 @@ class OwnerGitHubProvider(GitHubProvider):
         """Mark the response as uncacheable: the consent screen has two versions chosen by cookie."""
         resp.headers["Cache-Control"] = "no-store"
         resp.headers["Vary"] = "Cookie"
-        resp.headers["Referrer-Policy"] = "no-referrer"  # the URL carries the transaction id; one header, set here
+        # The URL carries the transaction id: no other site may get it. NOT "no-referrer": with it a browser sends
+        # ``Origin: null`` on this page's own form POST, which the Origin checks must (and do) refuse.
+        resp.headers["Referrer-Policy"] = "same-origin"  # one header, set here
         return resp
 
     @staticmethod

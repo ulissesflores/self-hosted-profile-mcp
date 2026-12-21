@@ -11,7 +11,7 @@
 
 ![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![testes: 372](https://img.shields.io/badge/tests-372-0f766e)
+![testes: 413](https://img.shields.io/badge/tests-413-0f766e)
 ![servidor MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 
@@ -26,7 +26,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="0 seções marcadas por padrão; 4 ferramentas, todas filtradas pela concessão do app; 4 endereços de retorno embutidos; 372 testes" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="0 seções marcadas por padrão; 4 ferramentas, todas filtradas pela concessão do app; 4 endereços de retorno embutidos; 413 testes" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 ## Por que existe: seis dores, e a peça que resolve cada uma
@@ -60,7 +60,7 @@ app não recebeu responde exatamente como uma seção que não existe.
 ```bash
 git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 372 passed
+uv run pytest -q          # 413 passed
 uv run python examples/demo.py
 ```
 
@@ -118,7 +118,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # todo arquivo declara a lic
 
 ```text
 src/profile_mcp/      o servidor (núcleo, concessões, retornos, painel, tela de consentimento, MCP local)
-tests/                372 testes, incluindo os que travam os ganchos do FastMCP e os exemplos da documentação
+tests/                413 testes, incluindo os que travam os ganchos do FastMCP e os exemplos da documentação
 docs/                 dores, como o MCP funciona, arquitetura, hospedagem, verificação, adr/
 deploy/               unit do systemd, trechos do nginx, modelo do arquivo de ambiente
 examples/             um perfil de exemplo genérico, descrições, um arquivo sensível local, uma demo offline
