@@ -1,8 +1,8 @@
 # Hash chain
 
-`chain_hash`: `e03523c33d8f58a6c10544aaff8efa106577b1e97bedef6f5c2b29d199f686e7`
+`chain_hash`: `dd8addba774df17f55286cfa16430edfe0d5a26ff8ff4619e1942450f44b2530`
 
-SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 files). Recompute with `python3 make_provenance.py --verify`.
+SHA-256 over the sorted `digest  path` lines of the files inside the seal (82 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
@@ -18,7 +18,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 fi
 - `892907fcbd44af2a06a95337ee2c4d4b8bf6de71dde3d49ceb4c48b2b6f1824b`  ablation/no-owner-gate.patch
 - `3c95ca29e6da7590c36178ab5f69531dc78eb6dfb8a9e062db43b975a7c1de18`  colab/replication.ipynb
 - `6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7`  data/fuzz.json
-- `eda0dabb5a97f746197ed69fc834eaaddb0369380831301f371ed30cb5cc6d84`  data/paper_numbers.json
+- `9e0953646e3ccddfcfb2dbef95c790df3471120b192a07b0ad4b7908cc3356c2`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
 - `06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404`  data/surface.json
 - `71d49cdd8eb14b95920363a52cc4b35cd0268bd81d79e8bddbddaa9c357f9764`  data/threat-matrix.json
@@ -52,15 +52,16 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (81 fi
 - `66da911e312867f6afd1485b04aea3c9a6b4dab1097a03633f5381d77eb82069`  src/profile_mcp/descriptions.py
 - `0b8b8768d091a630070af4f39247346a5ee5a499ef14165bf8097f67d36e3245`  src/profile_mcp/grants.py
 - `ef318ce4835cbad087b4acff3f675e632a8c3c75432f81d6563b5ab714b7c4f8`  src/profile_mcp/local.py
-- `a0f1d987617565399e0dd72d6df5be3efa103883a462064806915bbcf631ce1e`  src/profile_mcp/panel.py
+- `1a9d440cac008526827e8b469f46ff5e0a47722358318ed3405970a0d42b46ba`  src/profile_mcp/panel.py
 - `d836e4eed7b45ad25b0a57cf30790929d50625b8415c8bf3c22c57d3246eb8d4`  src/profile_mcp/redirects.py
-- `632d5eb0451808925835a922d0f64e2e356ba7d28e45ca42247c55f94b18d96c`  src/profile_mcp/server.py
+- `8881c6de7237ba66fad5d59bfcf59265b115523dfb010ed08afa657473e9ebdf`  src/profile_mcp/server.py
 - `4312a4bf54efbb26c8dd89b82744db72e66f275e2d1eb931d3c2d45e83b89165`  src/profile_mcp/theme.py
 - `07019d3f0d06031d1294d79d0d96d79cb0bff7bf54243db1c4df05da5d192da4`  tests/conftest.py
 - `a6fbd6bf328009eb98452f0f816b50770010dd13ec6e0ca7d708bd15dae0f94e`  tests/test_auth.py
 - `345d762de851e84599971b8444717c45da5c8d90d1cc06a7dd4513bad9114c9c`  tests/test_brand_numbers.py
+- `6849b874d2856aa1a4c06ac1d2ad265fffff4a59847c69bacdd9dc4d2875e528`  tests/test_browser_origin.py
 - `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
-- `818b7f6dda531559acee018797a90eb56be019641cfb1571d027d63706cd9387`  tests/test_consent.py
+- `3f76907a7feb807b5606a7a419123d10164950d7c0fec363cfd88b994ca0cc3b`  tests/test_consent.py
 - `82f7d733b8da5ff65d9bceee67c39de82262dfc34652059f2b62c6795ece350d`  tests/test_core.py
 - `fc659c460873fb3fe34c39aaece2a99c2588d92cc566194dd9ad0914861991e4`  tests/test_core_review.py
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py

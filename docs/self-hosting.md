@@ -24,10 +24,12 @@ repository; the checks tell you what you should see.
 1. GitHub -> Settings -> Developer settings -> OAuth Apps -> **New OAuth App**.
 2. Application name: anything (for example `My profile MCP`). Homepage URL: `https://profile.example.com`.
 3. Authorization callback URL: `https://profile.example.com/auth/callback`.
-4. That single callback also covers the panel's login at `https://profile.example.com/auth/callback/panel`:
-   GitHub accepts a return address that sits under the registered callback path. You do not need a second
-   OAuth App. (If you prefer to keep the panel on a separate app, create one and set
-   `PROFILE_PANEL_GITHUB_CLIENT_ID` and `PROFILE_PANEL_GITHUB_CLIENT_SECRET` in step 4.)
+4. Register the panel's callback too: **Add redirect URI** and enter `https://profile.example.com/auth/callback/panel`.
+   Both addresses must be listed, exactly as written (leave wildcard matching off). GitHub compares the return
+   address exactly: a path under the registered callback is not accepted, and the panel login fails with
+   "The redirect_uri is not associated with this application". (If you prefer to keep the panel on a separate app,
+   create one with only the panel callback and set `PROFILE_PANEL_GITHUB_CLIENT_ID` and
+   `PROFILE_PANEL_GITHUB_CLIENT_SECRET` in step 4.)
 5. Generate a client secret and keep it for step 4.
 
 ## 2. Find the numeric id of your GitHub account

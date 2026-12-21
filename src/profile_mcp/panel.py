@@ -41,7 +41,9 @@ HEADERS = {
     "base-uri 'none'; frame-ancestors 'none'",
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
-    "Referrer-Policy": "no-referrer",
+    # same-origin, not no-referrer: no other site gets a URL, yet the browser's own form POST carries this site's
+    # Origin (under no-referrer it carries "null", which the Origin check below refuses)
+    "Referrer-Policy": "same-origin",
 }
 
 

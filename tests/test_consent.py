@@ -482,7 +482,11 @@ async def test_plain_panel_login_still_works_from_anywhere(stack):
 
 
 async def test_consent_screens_carry_exactly_one_referrer_policy(stack):
-    """Send exactly one Referrer-Policy header on the consent screens and the panel."""
+    """Send exactly one Referrer-Policy header on the consent screens and the panel: same-origin.
+
+    Not ``no-referrer``: under it a browser puts ``Origin: null`` on the form POST (tests/test_browser_origin.py).
+    ``same-origin`` still sends no URL to any other site.
+    """
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -491,7 +495,7 @@ async def test_consent_screens_carry_exactly_one_referrer_policy(stack):
             after, _ = await open_consent(c)
             panel = await c.get("/panel")
     for r in (before, after, panel):
-        assert r.headers.get_list("referrer-policy") == ["no-referrer"], r.url
+        assert r.headers.get_list("referrer-policy") == ["same-origin"], r.url
 
 
 def test_the_nginx_example_does_not_duplicate_security_headers():
