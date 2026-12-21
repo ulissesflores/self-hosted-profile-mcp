@@ -11,7 +11,7 @@
   ],
   "license": "mit",
   "access_right": "closed",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "Codex Hash Research Laboratory",
   "keywords": ["model-context-protocol", "mcp", "consent", "self-hosted", "personal-data", "oauth"],
   "notes": "No DOI without operator's explicit authorization."

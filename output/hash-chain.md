@@ -1,15 +1,15 @@
 # Hash chain
 
-`chain_hash`: `eddcd9c320c6c5f0debb199f74b16f7eb03ff4fa069ca6f73cc392a35e6c8a76`
+`chain_hash`: `ba5e359e55f1f6c9697bcc849d9e3da64440c19d8f6c60f241a1c1200b578016`
 
-SHA-256 over the sorted `digest  path` lines of the files inside the seal (78 files). Recompute with `python3 make_provenance.py --verify`.
+SHA-256 over the sorted `digest  path` lines of the files inside the seal (80 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
 - `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
 - `d82e7756d95ad0488ce1a46c6af2e6122113f10d3b1949bbdb113092267462fd`  .github/requirements/fuzz.in
 - `159c09d0720cca8881fa02fd501011cbe58b8025a917c0e92f6c1df8cc91a18d`  .github/requirements/fuzz.txt
-- `b155e42a058e1ba9cf811af12a3b6c707d7a00bd8fd064cd41f6006a73e3068c`  .github/workflows/ci.yml
+- `71dab9851bec561db507eca9b5e3a8ace27c94304fd5afa66c77d021389a8afd`  .github/workflows/ci.yml
 - `98105da181dfbd975a1bd45803de5314e50ba1a754f99835f17a14bf4662e447`  .github/workflows/codeql.yml
 - `f48da076aa0e6aa89c10f7dfa885c3d084f61f788de6f723ba69979ab96b727f`  .github/workflows/scorecard.yml
 - `02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398`  .python-version
@@ -18,7 +18,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (78 fi
 - `892907fcbd44af2a06a95337ee2c4d4b8bf6de71dde3d49ceb4c48b2b6f1824b`  ablation/no-owner-gate.patch
 - `3c95ca29e6da7590c36178ab5f69531dc78eb6dfb8a9e062db43b975a7c1de18`  colab/replication.ipynb
 - `6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7`  data/fuzz.json
-- `f08920c312ba1b098589c6bbdf1361448e22fcc8dd7ad3ae5a9ebbd335d2c841`  data/paper_numbers.json
+- `e3d34bad42f64a322b60258bd6cdc67d29aafb277664781511b01792b39e4bc1`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
 - `653c008731d48546222ee26555260ea37972ad7b9d160aef974bb8adb416e459`  data/surface.json
 - `fe6467f2873a9cf3170cfdb629d19ced4de19fccbb28ab8a72b9a03fbb6bf674`  data/threat-matrix.json
@@ -37,15 +37,16 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (78 fi
 - `82a8d03e938a68a7b993c4b097477aa6c565f97c4b288639b68c2d1e7e4bef28`  fuzz/run.py
 - `4179e10b609d045d33beb2dc9b9f2649da8e2915e7611dc0b51136f8b269bde7`  fuzz/targets.py
 - `4e45c6bd7bf108b9530c2fbd2138bbdcd985725fdd25af7d967badea00f7636b`  make_provenance.py
-- `6e59aad4c1e0ef5aa4ed1cfd354cf17548bde07f89467a2686bb45cae0061e38`  pyproject.toml
+- `2c84348d2ddaa55fdcbc38166bac1cf243324326af903eeb4ac99b5a394703d5`  pyproject.toml
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
+- `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
 - `010747abf4b6d29ad15dd3ced3c51e4965888a04ee180d1384add0fdfda014c3`  scripts/make_figures.py
 - `b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48`  scripts/measure_fuzz.py
 - `99b70d87dc29381f2a1acf413d1e8f64c7f1455d6c1551772b137cf1d870d3df`  scripts/measure_surface.py
 - `9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea`  scripts/measure_threats.py
 - `06280fec3f864f6a0ce159c8e5dad4c4d04bbbb9af8213c7cd0e1f6f8052b0f1`  scripts/verify_paper_numbers.py
-- `ed5be0456eca0ec7e154a523826e8a60d1946cf910ed968f6824be19a9c39d7a`  src/profile_mcp/__init__.py
+- `da491c0c88dca5f6fe7d8371915e49c2a3990e671b4e9fbe6d12a9b6529ef83b`  src/profile_mcp/__init__.py
 - `9bc5ed77317d45a0cca8fc76c742bde2a7de4f8a1104e0a63b048cc3214ba4e7`  src/profile_mcp/consent_ui.py
 - `71f2f2a93f58c926c14bf73cab5267f056cffc81f78a4375953becf36a5aad50`  src/profile_mcp/core.py
 - `66da911e312867f6afd1485b04aea3c9a6b4dab1097a03633f5381d77eb82069`  src/profile_mcp/descriptions.py
@@ -83,7 +84,8 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (78 fi
 - `7517e05fb1d5e0e59fc746023b330c479fed4fea781cecda7e37c037877bb588`  tests/test_routes.py
 - `3a5381f1626e16a99f68c65d89caf437adf214549bf9871322a5b57337141465`  tests/test_seal.py
 - `b9dd1c74d7c7c66c2a9af5c254c50d280518ab40d8f79ee21e3484f9538698c8`  tests/test_server.py
-- `0df0ca0c3ce31928b33ca0d8cc329972b45c1f39908c5c6e466ad6d930200f7e`  uv.lock
+- `2a28015bf158ef20f72366f6541747be0b385067434a373c177d06911dc37b76`  tests/test_version.py
+- `90dd06de1fc2c2226153f17e0071e87e9d24fc1553be2e34b88c382a91da97a4`  uv.lock
 
 ## Informational (NOT hashed)
 

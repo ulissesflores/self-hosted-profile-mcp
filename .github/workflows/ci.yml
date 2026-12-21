@@ -63,6 +63,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv build
+      # The wheel and the sdist must carry the version the metadata files declare.
+      - run: python3 scripts/check_dist_version.py dist
       # Release manifest: exactly the wheel and the sdist. Repository manifest: every tracked file.
       - run: python3 scripts/make_checksums.py --assets dist --out dist/SHA256SUMS
       - run: python3 scripts/make_checksums.py --out dist/REPO-SHA256SUMS
