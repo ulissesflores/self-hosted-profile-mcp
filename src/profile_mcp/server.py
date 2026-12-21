@@ -410,7 +410,8 @@ def build_server(
         @mcp.tool(auth=check)
         def propose_fact(section: str, fact: str, source: str) -> str:
             """Propose a new fact for the PROPOSALS queue. It does not change the profile; the owner approves first."""
-            if section not in _grant()[0]:  # not granted = same as nonexistent
+            # not granted, or granted but no longer on disk = same answer as nonexistent
+            if section not in _grant()[0] or section not in store.list_sections():
                 raise ToolError("unknown section; use list_sections") from None
             try:
                 name = store.propose_fact(section, fact, source)
