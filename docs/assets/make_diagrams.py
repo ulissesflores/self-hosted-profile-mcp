@@ -25,6 +25,7 @@ THEMES = {
 
 
 def t(x, y, s, c, size=14, anchor="middle", weight=400, mono=False):
+    """Return an SVG text element with escaped content."""
     fam = MONO if mono else FONT
     return (
         f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{fam}" font-size="{size}" '
@@ -33,6 +34,7 @@ def t(x, y, s, c, size=14, anchor="middle", weight=400, mono=False):
 
 
 def box(x, y, w, h, c, stroke=None, fill=None, r=10, sw=1.5):
+    """Return a rounded rectangle in the theme's panel colors, with optional stroke and fill overrides."""
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill or c["panel"]}" '
         f'stroke="{stroke or c["line"]}" stroke-width="{sw}"/>'
@@ -40,6 +42,7 @@ def box(x, y, w, h, c, stroke=None, fill=None, r=10, sw=1.5):
 
 
 def svg(w, h, body, c, title, desc):
+    """Wrap diagram elements in an accessible SVG with a title, a description and an arrowhead marker."""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
         f'aria-labelledby="t d"><title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>'
@@ -50,6 +53,7 @@ def svg(w, h, body, c, title, desc):
 
 
 def arrow(x1, y1, x2, y2, c, dashed=False):
+    """Return a straight arrow between two points, dashed for a reply."""
     d = ' stroke-dasharray="6 5"' if dashed else ""
     return (
         f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c["acc"]}" stroke-width="2"{d} marker-end="url(#ar)"/>'
@@ -57,6 +61,7 @@ def arrow(x1, y1, x2, y2, c, dashed=False):
 
 
 def login_flow(c):
+    """Return the sequence diagram of the eight login steps between you, the AI app, this server and GitHub."""
     cols = {"You": 110, "AI app": 340, "This server": 600, "GitHub": 830}
     top, step, n = 64, 52, 8
     h = top + step * n + 6
@@ -97,6 +102,7 @@ def login_flow(c):
 
 
 def architecture(c):
+    """Return the diagram of the AI apps, this server, GitHub, the profile folder and the local MCP."""
     b = []
     b.append(box(20, 60, 170, 190, c))
     b.append(t(105, 86, "AI apps", c["ink"], 15, weight=600))
@@ -145,6 +151,7 @@ def architecture(c):
 
 
 def layers(c):
+    """Return the four-card diagram of protocol, client, server and API."""
     b = []
     cards = [
         ("Protocol", "the agreement", "messages, JSON, order", c["acc"]),
@@ -173,6 +180,7 @@ def layers(c):
 
 
 def main() -> None:
+    """Write every diagram in both themes next to this script."""
     for name, fn in (("login-flow", login_flow), ("architecture", architecture), ("mcp-layers", layers)):
         for theme, c in THEMES.items():
             (OUT / f"{name}-{theme}.svg").write_text(fn(c), encoding="utf-8")

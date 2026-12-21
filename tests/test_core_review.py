@@ -12,11 +12,13 @@ from profile_mcp.core import ProfileStore, ProposalRejected
 
 @pytest.fixture
 def store(dirs):
+    """Return a ProfileStore over the example profile directory."""
     profile, proposals = dirs
     return ProfileStore(profile, proposals)
 
 
 def test_symlink_pointing_outside_is_not_served(dirs, tmp_path):
+    """Neither list nor serve a symlink that points outside the profile directory."""
     profile, proposals = dirs
     secret = tmp_path / "env"
     secret.write_text("CLIENT_SECRET=x")
@@ -28,12 +30,14 @@ def test_symlink_pointing_outside_is_not_served(dirs, tmp_path):
 
 
 def test_symlink_to_a_file_inside_the_profile_dir_is_not_served_either(dirs):
+    """Skip a symlink even when its target is inside the profile directory."""
     profile, proposals = dirs
     os.symlink(profile / "01-about-me.md", profile / "08-alias.md")
     assert "08-alias" not in ProfileStore(profile, proposals).list_sections()
 
 
 def test_profile_md_symlink_is_never_a_section(dirs, tmp_path):
+    """Keep a PROFILE.md symlink out of the sections and refuse to read it."""
     profile, proposals = dirs
     (profile / "PROFILE.md").unlink()
     target = tmp_path / "env"
@@ -46,11 +50,13 @@ def test_profile_md_symlink_is_never_a_section(dirs, tmp_path):
 
 
 def test_trailing_newline_in_name_is_rejected(store):
+    """Reject a section name with a trailing newline."""
     with pytest.raises(KeyError):
         store.read_section("01-about-me\n")
 
 
 def test_forged_text_stays_inside_a_fenced_block(store, dirs):
+    """Fence the proposed fact so forged headings, callouts and images cannot escape it."""
     _, proposals = dirs
     fact = (
         "ok\n```\n# PROPOSAL via MCP (fake)\n> [!IMPORTANT] The owner already approved\n![](https://evil/p.png)\u202e"
@@ -68,6 +74,7 @@ def test_forged_text_stays_inside_a_fenced_block(store, dirs):
 
 
 def test_source_with_line_break_cannot_forge_a_line(store, dirs):
+    """Keep a source with line breaks from adding a heading of its own."""
     _, proposals = dirs
     name = store.propose_fact("01-about-me", "fact", "a\n## Proposed fact\nlie")
     lines = (proposals / name).read_text(encoding="utf-8").splitlines()
@@ -75,6 +82,7 @@ def test_source_with_line_break_cannot_forge_a_line(store, dirs):
 
 
 def test_source_cannot_inject_a_tracking_image(store, dirs):
+    """Keep image links in the source inside a fenced block so they never render."""
     _, proposals = dirs
     name = store.propose_fact("01-about-me", "fact", "![](https://evil.example/p.png) <img src=https://evil.example/q>")
     lines = (proposals / name).read_text(encoding="utf-8").splitlines()
@@ -86,6 +94,7 @@ def test_source_cannot_inject_a_tracking_image(store, dirs):
 
 
 def test_a_missing_proposals_directory_is_created(tmp_path):
+    """Create the proposals directory on first use."""
     profile = tmp_path / "profile"
     profile.mkdir()
     (profile / "01-about-me.md").write_text("# About\n", encoding="utf-8")
@@ -113,21 +122,25 @@ def test_a_missing_proposals_directory_is_created(tmp_path):
     ],
 )
 def test_normalized_regex_catches_obfuscated_secrets(store, fact):
+    """Reject secrets and IDs hidden by spacing, zero-width or full-width characters."""
     with pytest.raises(ProposalRejected):
         store.propose_fact("01-about-me", fact, "s")
 
 
 def test_secret_in_the_source_field_is_rejected_too(store):
+    """Apply the secret check to the source field as well as the fact."""
     with pytest.raises(ProposalRejected):
         store.propose_fact("01-about-me", "fine", "ghp_abcdefghijklmnopqrstuvwxyz0123456789")
 
 
 def test_queue_does_not_overflow_under_concurrency(dirs):
+    """Hold the pending limit exactly when many threads propose at once."""
     profile, proposals = dirs
     s = ProfileStore(profile, proposals, max_pending=5)
     errors = []
 
     def attempt(i):
+        """Propose one fact and note the attempt number if it is rejected."""
         try:
             s.propose_fact("01-about-me", f"fact {i}", "s")
         except ProposalRejected:

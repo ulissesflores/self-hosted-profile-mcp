@@ -33,12 +33,14 @@ DESCRIPTIONS = {"01-about-me": {"text": "SECRET-DESCRIPTION-ABOUT", "sensitivity
 
 @pytest.fixture
 async def stack(dirs):
+    """Build a server with the panel and described sections; the test account id is kept on ``app.state.who``."""
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore(), descriptions=DESCRIPTIONS)
     who = {"id": "42"}
 
     async def exchange(cid, secret, code, redirect):
+        """Fake the GitHub code exchange: refuse the code ``bad``, else return the current test account id."""
         return None if code == "bad" else who["id"]
 
     panel = Panel(
@@ -62,6 +64,7 @@ async def stack(dirs):
 
 
 async def new_txn(prov, client_id="app1", cb=CB, txn_id="t1"):
+    """Store a pending OAuth transaction for an app and its return address."""
     await prov._transaction_store.put(
         key=txn_id,
         value=OAuthTransaction(
@@ -79,11 +82,12 @@ async def new_txn(prov, client_id="app1", cb=CB, txn_id="t1"):
 
 
 def http(app):
+    """Return an HTTP client wired straight to the ASGI app."""
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://example.com")
 
 
 async def owner_login(c, txn="t1", code="ok"):
-    """What the sign-in link on the consent screen does: GitHub login of the owner, then back to /consent."""
+    """Follow the consent screen's sign-in link: log in as the owner on GitHub, then return to /consent."""
     r = await c.get("/panel", params={"consent": txn}, headers=SAME_ORIGIN)
     assert r.status_code == 302 and r.headers["location"].startswith("https://github.com/login/oauth/authorize")
     state = parse_qs(urlparse(r.headers["location"]).query)["state"][0]
@@ -91,6 +95,7 @@ async def owner_login(c, txn="t1", code="ok"):
 
 
 async def open_consent(c, txn="t1"):
+    """Sign in as the owner and open the consent screen; return the response and its CSRF token."""
     back = await owner_login(c, txn)
     assert back.status_code == 302 and back.headers["location"] == f"https://example.com/consent?txn_id={txn}"
     r = await c.get("/consent", params={"txn_id": txn})
@@ -116,6 +121,7 @@ async def test_before_the_owner_signs_in_no_section_is_drawn(stack):
 
 
 async def test_unknown_or_expired_request_shows_nothing(stack):
+    """Answer 400 for an unknown or missing transaction id and show no section."""
     _, app = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -126,6 +132,7 @@ async def test_unknown_or_expired_request_shows_nothing(stack):
 
 
 async def test_a_different_github_account_never_sees_the_sections(stack):
+    """Keep the sections hidden from a GitHub account that is not the owner's."""
     prov, app = stack
     await new_txn(prov)
     app.state.who["id"] = "999"
@@ -172,6 +179,7 @@ async def test_unexpected_framework_page_fails_closed(stack, monkeypatch):
     from starlette.responses import HTMLResponse
 
     async def changed(self, request):
+        """Return a replacement consent page that has no section boxes."""
         return HTMLResponse("<html><head></head><body>a new screen with a single Approve button</body></html>")
 
     prov, app = stack
@@ -185,6 +193,7 @@ async def test_unexpected_framework_page_fails_closed(stack, monkeypatch):
 
 
 async def test_page_has_unticked_boxes_and_domain(stack):
+    """Draw every section box unticked and show the return domain."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -196,6 +205,7 @@ async def test_page_has_unticked_boxes_and_domain(stack):
 
 
 async def test_approve_only_leaves_pending_without_granting(stack):
+    """Keep the approved sections pending without a grant, ignoring names outside the section list."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -218,6 +228,7 @@ async def test_approve_only_leaves_pending_without_granting(stack):
 
 
 async def test_zero_boxes_does_not_connect(stack):
+    """Refuse an approval with no box ticked."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -229,6 +240,7 @@ async def test_zero_boxes_does_not_connect(stack):
 
 
 async def test_deny_stores_nothing(stack):
+    """Redirect a denial back to the app and store nothing."""
     prov, app = stack
     cb = "https://claude.ai/api/mcp/auth_callback"  # allowed return address: denial redirects back to the app
     await new_txn(prov, cb=cb)
@@ -243,6 +255,7 @@ async def test_deny_stores_nothing(stack):
 
 
 async def test_invalid_csrf_stores_nothing(stack):
+    """Store nothing when the CSRF token is invalid."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -256,6 +269,7 @@ async def test_invalid_csrf_stores_nothing(stack):
 
 
 async def test_new_domain_is_a_new_app_and_comes_back_unticked(stack):
+    """Treat a new return domain as a new app with every box unticked."""
     prov, app = stack
     await prov.grants.grant("app1", CB, "App", ["01-about-me"])
     await new_txn(prov, cb="https://other.example/cb", txn_id="t2")
@@ -267,6 +281,7 @@ async def test_new_domain_is_a_new_app_and_comes_back_unticked(stack):
 
 
 async def test_reconsent_is_never_pre_ticked_nor_reveals_the_grant(stack):
+    """Leave the boxes unticked on re-consent and do not reveal the existing grant."""
     prov, app = stack
     await prov.grants.grant("app1", CB, "App", ["03-education"])
     await new_txn(prov)
@@ -277,6 +292,7 @@ async def test_reconsent_is_never_pre_ticked_nor_reveals_the_grant(stack):
 
 
 async def test_declared_name_is_escaped(stack):
+    """Escape the declared app name in the page."""
     prov, app = stack
     await new_txn(prov, client_id='"><script>alert(1)</script>')
     async with app.router.lifespan_context(app):
@@ -312,6 +328,7 @@ async def test_reapproval_by_another_browser_does_not_touch_the_owners_pending(s
 
 
 async def test_consent_has_dark_theme_and_keeps_the_boxes(stack):
+    """Serve the consent screen in a dark color scheme, keeping the boxes and using no script."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -347,6 +364,7 @@ async def test_owner_screen_does_show_the_sections_and_descriptions(stack):
 
 
 async def test_consent_screens_are_never_cached(stack):
+    """Send no-store and a cookie-based Vary header with each consent screen."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -358,6 +376,7 @@ async def test_consent_screens_are_never_cached(stack):
 
 
 async def test_panel_link_with_a_session_goes_straight_to_consent_and_plain_panel_is_unchanged(stack):
+    """Redirect a panel link with a session straight to consent and leave the plain panel unchanged."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -369,6 +388,7 @@ async def test_panel_link_with_a_session_goes_straight_to_consent_and_plain_pane
 
 
 async def test_without_a_panel_the_screen_cannot_be_opened_and_shows_nothing(dirs):
+    """Answer 503 and show no section when the server has no panel."""
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore(), descriptions=DESCRIPTIONS)
@@ -381,6 +401,7 @@ async def test_without_a_panel_the_screen_cannot_be_opened_and_shows_nothing(dir
 
 
 async def test_a_name_made_only_of_invisible_characters_falls_back_to_the_client_id(stack):
+    """Fall back to the client id when the declared name has only invisible characters."""
     prov, app = stack
     await new_txn(prov, client_id="\u200b\u202e")
     async with app.router.lifespan_context(app):
@@ -401,11 +422,13 @@ async def test_long_or_odd_declared_names_cannot_rewrite_the_framework_page(stac
 
 
 async def test_the_panel_must_allow_the_same_account_as_the_server(dirs):
+    """Refuse a panel configured for a different account than the server's."""
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore())
 
     async def exchange(*_):
+        """Fake a code exchange that returns account 7."""
         return "7"
 
     other = Panel(
@@ -427,8 +450,11 @@ async def test_the_panel_must_allow_the_same_account_as_the_server(dirs):
 
 @pytest.mark.parametrize("fetch_site", [None, "cross-site", "same-site", "none"])
 async def test_a_login_link_from_another_site_stores_no_state_and_swaps_no_transaction(stack, fetch_site):
-    """The attacker's link /panel?consent=<their txn> must not start anything: no cookie, no redirect to GitHub,
-    and the owner's own pending sign-in (state cookie) is left as it was."""
+    """Refuse a login link from another site, leaving the owner's own sign-in untouched.
+
+    The attacker's link /panel?consent=<their txn> must not start anything: no cookie, no redirect to GitHub,
+    and the owner's own pending sign-in (state cookie) is left as it was.
+    """
     prov, app = stack
     await new_txn(prov)
     await new_txn(prov, client_id="attacker", txn_id="evil1")
@@ -447,6 +473,7 @@ async def test_a_login_link_from_another_site_stores_no_state_and_swaps_no_trans
 
 
 async def test_plain_panel_login_still_works_from_anywhere(stack):
+    """Allow the plain panel login from any origin, such as a typed address or a bookmark."""
     _, app = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -455,6 +482,7 @@ async def test_plain_panel_login_still_works_from_anywhere(stack):
 
 
 async def test_consent_screens_carry_exactly_one_referrer_policy(stack):
+    """Send exactly one Referrer-Policy header on the consent screens and the panel."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -467,6 +495,7 @@ async def test_consent_screens_carry_exactly_one_referrer_policy(stack):
 
 
 def test_the_nginx_example_does_not_duplicate_security_headers():
+    """Check that the nginx example adds no second Referrer-Policy header."""
     from pathlib import Path
 
     conf = (Path(__file__).parent.parent / "deploy" / "nginx-profile-mcp.conf").read_text(encoding="utf-8")

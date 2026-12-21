@@ -14,6 +14,7 @@ SECTIONS = {
 
 @pytest.fixture
 def dirs(tmp_path):
+    """Build a profile directory with example sections and an empty proposals folder, and return both paths."""
     profile = tmp_path / "profile"
     profile.mkdir()
     for name, text in SECTIONS.items():

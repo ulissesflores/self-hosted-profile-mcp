@@ -22,6 +22,7 @@ if __name__ == "__main__":
         from fastmcp import Client
 
         async def check() -> None:
+            """Connect in memory, list the tools and call ``add``, printing both results."""
             async with Client(mcp) as c:
                 print([t.name for t in await c.list_tools()])
                 print((await c.call_tool("add", {"a": 2, "b": 3})).content[0].text)

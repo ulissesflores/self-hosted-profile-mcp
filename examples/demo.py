@@ -48,7 +48,10 @@ TOKENS = {
 
 
 def client(app, token):
+    """Build an MCP client that talks to the in-process app and sends ``token`` as its bearer token."""
+
     def factory(**kw):
+        """Create an HTTP client wired straight to the app, with no network."""
         kw.pop("transport", None)
         return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), **kw)
 
@@ -56,10 +59,12 @@ def client(app, token):
 
 
 def say(line: str = "") -> None:
+    """Print a line and flush, so the output appears in order."""
     print(line, flush=True)
 
 
 async def main() -> None:
+    """Run the demo: each app lists and reads its sections, then the access log is printed."""
     with tempfile.TemporaryDirectory() as proposals:
         grants = GrantStore(MemoryStore())
         server = build_server(ProfileStore(PROFILE, Path(proposals)), StaticTokenVerifier(TOKENS), "42", grants=grants)

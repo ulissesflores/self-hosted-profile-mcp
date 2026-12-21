@@ -24,6 +24,7 @@ DESCRIPTIONS = {"01-about-me": {"text": "Basic facts about the owner.", "sensiti
 
 
 def client(cid="cli-1", uri=NEW, name="Grok"):
+    """Build a client registration with one return address."""
     return OAuthClientInformationFull(
         client_id=cid, redirect_uris=[AnyUrl(uri)], client_name=name, token_endpoint_auth_method="none"
     )
@@ -31,11 +32,13 @@ def client(cid="cli-1", uri=NEW, name="Grok"):
 
 @pytest.fixture
 async def stack(dirs):
+    """Build a provider and a server with the panel and redirect management; return the provider and the ASGI app."""
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore(), descriptions=DESCRIPTIONS)
 
     async def exchange(cid, secret, code, redirect):
+        """Accept any panel login code as the owner's account."""
         return "42"
 
     panel = Panel(
@@ -60,10 +63,12 @@ async def stack(dirs):
 
 # Panel helpers (same flow as the panel tests: own GitHub login, then the page with its CSRF token).
 def http(app):
+    """Return an HTTP client wired straight to the ASGI app."""
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://example.com")
 
 
 async def enter(c):
+    """Log in to the panel; return the page and its CSRF token."""
     r = await c.get("/panel")
     assert r.status_code == 302 and r.headers["location"].startswith("https://github.com/login/oauth/authorize")
     q = parse_qs(urlparse(r.headers["location"]).query)
@@ -75,6 +80,7 @@ async def enter(c):
 
 
 async def test_unreleased_redirect_is_refused_and_shows_up_in_the_attempts(stack):
+    """Refuse a registration with an unreleased return address and list it as an attempt."""
     prov, _ = stack
     with pytest.raises(RegistrationError):
         await prov.register_client(client())
@@ -84,6 +90,7 @@ async def test_unreleased_redirect_is_refused_and_shows_up_in_the_attempts(stack
 
 
 async def test_allowing_lets_the_next_connection_through_and_removing_blocks_again(stack):
+    """Let the next connection through after allow and block it again after remove."""
     prov, _ = stack
     with pytest.raises(RegistrationError):
         await prov.register_client(client())
@@ -98,12 +105,14 @@ async def test_allowing_lets_the_next_connection_through_and_removing_blocks_aga
 
 
 async def test_without_calling_sync_the_registration_itself_sees_the_new_list(stack):
+    """Re-read the allowed list at registration, without an explicit sync."""
     prov, _ = stack
     await prov.redirects.allow(NEW)  # only wrote to storage; the provider re-reads on register
     await prov.register_client(client())
 
 
 async def test_only_adds_never_removes_the_fixed_ones(stack):
+    """Add allowed addresses to the fixed ones on sync and never drop a fixed one."""
     prov, _ = stack
     await prov.redirects.allow(NEW)
     await prov.sync_redirects()
@@ -117,12 +126,14 @@ async def test_only_adds_never_removes_the_fixed_ones(stack):
 
 
 async def test_fixed_redirect_keeps_passing_without_becoming_an_attempt(stack):
+    """Register a fixed return address without recording an attempt."""
     prov, _ = stack
     await prov.register_client(client("cli-f", "https://claude.ai/api/mcp/auth_callback", "Claude"))
     assert await prov.redirects.attempts() == []
 
 
 async def test_invalid_address_is_refused_and_does_not_become_an_attempt(stack):
+    """Refuse an invalid address and record no attempt for it."""
     prov, _ = stack
     for u in ("http://evil.example/cb", "https://a.example/cb#x"):
         with pytest.raises(RegistrationError):
@@ -131,10 +142,12 @@ async def test_invalid_address_is_refused_and_does_not_become_an_attempt(stack):
 
 
 async def test_cimd_with_a_blocked_redirect_becomes_an_attempt(stack, monkeypatch):
+    """Record each blocked return address of a client-metadata document as an attempt."""
     prov, _ = stack
     doc = SimpleNamespace(redirect_uris=[NEW, "https://grok.com/other", "http://localhost:*/cb"])
 
     async def fake(self, client_id):
+        """Return a client whose metadata document lists the blocked addresses."""
         return SimpleNamespace(cimd_document=doc, client_name="Grok CIMD")
 
     monkeypatch.setattr(GitHubProvider, "get_client", fake)
@@ -147,10 +160,12 @@ async def test_cimd_with_a_blocked_redirect_becomes_an_attempt(stack, monkeypatc
 
 
 async def test_cimd_with_some_allowed_address_makes_no_noise(stack, monkeypatch):
+    """Record nothing when the client-metadata document lists an allowed address."""
     prov, _ = stack
     doc = SimpleNamespace(redirect_uris=[NEW, "https://claude.ai/api/mcp/auth_callback"])
 
     async def fake(self, client_id):
+        """Return a client whose metadata document lists an allowed address."""
         return SimpleNamespace(cimd_document=doc, client_name="Claude")
 
     monkeypatch.setattr(GitHubProvider, "get_client", fake)
@@ -159,6 +174,7 @@ async def test_cimd_with_some_allowed_address_makes_no_noise(stack, monkeypatch)
 
 
 async def test_dcr_client_without_cimd_makes_no_attempt_in_get_client(stack):
+    """Record no attempt when the client has no metadata document."""
     prov, _ = stack
     assert await prov.get_client("does-not-exist") is None
     assert await prov.redirects.attempts() == []
@@ -166,10 +182,12 @@ async def test_dcr_client_without_cimd_makes_no_attempt_in_get_client(stack):
 
 # ---- panel ----
 def csrf_of(html):
+    """Extract the CSRF token from a panel page."""
     return re.search(r'name="csrf" value="([0-9a-f]+)"', html).group(1)
 
 
 async def test_panel_lists_the_attempt_with_the_domain_highlighted_and_escapes_the_name(stack):
+    """List an attempt in the panel with its domain highlighted and its name HTML-escaped."""
     prov, app = stack
     with pytest.raises(RegistrationError):
         await prov.register_client(client(name="<script>alert(1)</script>"))
@@ -182,6 +200,7 @@ async def test_panel_lists_the_attempt_with_the_domain_highlighted_and_escapes_t
 
 
 async def test_panel_preview_shows_the_domain_and_does_not_store_only_allow_stores(stack):
+    """Preview an attempt's domain without storing it; store it only on allow."""
     prov, app = stack
     with pytest.raises(RegistrationError):
         await prov.register_client(client())
@@ -200,6 +219,7 @@ async def test_panel_preview_shows_the_domain_and_does_not_store_only_allow_stor
 
 
 async def test_panel_pasting_an_address_by_hand_and_invalid_ones_refused(stack):
+    """Preview a pasted address and refuse invalid ones on both preview and allow."""
     prov, app = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -220,6 +240,7 @@ async def test_panel_pasting_an_address_by_hand_and_invalid_ones_refused(stack):
 
 
 async def test_panel_dismiss_and_remove(stack):
+    """Dismiss an attempt and remove an allowed address from the panel."""
     prov, app = stack
     with pytest.raises(RegistrationError):
         await prov.register_client(client())
@@ -246,6 +267,7 @@ async def test_panel_dismiss_and_remove(stack):
     ],
 )
 async def test_without_login_cannot_see_or_allow(stack, route, data):
+    """Refuse a redirect-page POST without a login and show no attempts."""
     prov, app = stack
     with pytest.raises(RegistrationError):
         await prov.register_client(client())
@@ -260,6 +282,7 @@ async def test_without_login_cannot_see_or_allow(stack, route, data):
 
 @pytest.mark.parametrize("route", ["preview", "allow", "dismiss", "remove"])
 async def test_csrf_and_origin_required(stack, route):
+    """Refuse a redirect-page POST with a wrong or missing CSRF token or a foreign origin."""
     prov, app = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -275,6 +298,7 @@ async def test_csrf_and_origin_required(stack, route):
 
 
 async def test_panel_shows_a_description_per_section(stack):
+    """Show a description for each section in the panel."""
     prov, app = stack
     await prov.grants.grant("app1", "https://app.example/cb", "App", ["01-about-me"])
     async with app.router.lifespan_context(app):
@@ -284,6 +308,7 @@ async def test_panel_shows_a_description_per_section(stack):
 
 
 async def test_real_blocked_post_register_becomes_an_attempt_and_allowed_passes(stack):
+    """Record a blocked ``/register`` call as an attempt and accept it once the address is allowed."""
     prov, app = stack
     body = {
         "client_name": "Grok",
@@ -304,7 +329,7 @@ async def test_real_blocked_post_register_becomes_an_attempt_and_allowed_passes(
 
 
 async def test_removing_cuts_the_authorize_of_an_already_registered_client(stack):
-    """Review gap (a): the sync inside get_client is the only line that guarantees the removal."""
+    """Check that the sync inside get_client is the only line that guarantees the removal."""
     from mcp.shared.auth import InvalidRedirectUriError
 
     prov, _ = stack
@@ -319,7 +344,7 @@ async def test_removing_cuts_the_authorize_of_an_already_registered_client(stack
 
 
 async def test_live_list_is_the_same_reference_for_the_provider_and_cimd(stack):
-    """Review gap (b): replacing the list instead of mutating it in place would leave CIMD with the old list."""
+    """Check that replacing the list instead of mutating it in place would leave CIMD with the old list."""
     prov, _ = stack
     live = prov._allowed_client_redirect_uris
     assert prov._cimd_manager.allowed_redirect_uri_patterns is live
@@ -330,11 +355,13 @@ async def test_live_list_is_the_same_reference_for_the_provider_and_cimd(stack):
 
 
 async def test_failure_in_the_redirect_state_does_not_break_login_of_the_fixed_ones(stack, monkeypatch):
+    """Keep the fixed return addresses working when the redirect state fails to load."""
     prov, _ = stack
     await prov.redirects.allow(NEW)
     await prov.sync_redirects()
 
     async def boom(*a, **k):
+        """Fail as corrupted storage would."""
         raise RuntimeError("corrupted state")
 
     monkeypatch.setattr(prov.redirects, "allowed", boom)
@@ -347,6 +374,7 @@ async def test_failure_in_the_redirect_state_does_not_break_login_of_the_fixed_o
 
 
 async def test_an_older_sync_does_not_revive_a_removed_address(stack, monkeypatch):
+    """Keep a slow, older sync from restoring an address removed in the meantime."""
     import asyncio
 
     prov, _ = stack
@@ -355,6 +383,7 @@ async def test_an_older_sync_does_not_revive_a_removed_address(stack, monkeypatc
     release = asyncio.Event()
 
     async def slow():
+        """Read the allowed list, then wait to be released."""
         r = await orig()  # read the state WITH the address
         await release.wait()  # and got suspended
         return r
@@ -371,6 +400,7 @@ async def test_an_older_sync_does_not_revive_a_removed_address(stack, monkeypatc
 
 
 async def test_panel_shows_the_cimd_document_host_full_list_and_dismisses_all(stack):
+    """Show the metadata document host, flag a full list and dismiss all attempts at once."""
     from profile_mcp.redirects import MAX_ATTEMPTS
 
     prov, app = stack
@@ -388,6 +418,7 @@ async def test_panel_shows_the_cimd_document_host_full_list_and_dismisses_all(st
 
 
 async def test_preview_warns_when_there_is_a_query_and_that_it_applies_to_any_app(stack):
+    """Warn that a query string applies to any app, and only when the address has one."""
     prov, app = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -399,7 +430,7 @@ async def test_preview_warns_when_there_is_a_query_and_that_it_applies_to_any_ap
 
 
 async def test_allowed_app_still_goes_through_consent_and_gains_no_section(stack):
-    """Review gap (f): allowing the redirect grants nothing; without a grant no token is issued and no access exists."""
+    """Check that allowing the redirect grants nothing; without a grant no token is issued and no access exists."""
     prov, _ = stack
     await prov.redirects.allow(NEW)
     await prov.register_client(client())
@@ -439,6 +470,7 @@ async def test_http_authorize_of_a_registered_client_with_a_removed_redirect_is_
 
 
 async def test_dark_theme_on_the_redirect_page(stack):
+    """Serve the redirect page in a dark color scheme with no script."""
     _, app = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:

@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def sha256(path: Path) -> str:
+    """Return the SHA-256 of a file, read in 1 MiB chunks."""
     h = hashlib.sha256()
     with path.open("rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
@@ -27,6 +28,7 @@ def sha256(path: Path) -> str:
 
 
 def files() -> list[str]:
+    """Return the sorted repo-relative names of the tracked files and the build output in dist/."""
     tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
     names = [n for n in tracked.decode().split("\0") if n]
     built = [str(p.relative_to(ROOT)) for p in sorted((ROOT / "dist").glob("*")) if p.name != "SHA256SUMS"]
@@ -34,6 +36,7 @@ def files() -> list[str]:
 
 
 def write(out: Path) -> int:
+    """Write the checksum file in ``sha256sum`` format and return the exit code."""
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"{sha256(ROOT / n)}  {n}\n" for n in files() if (ROOT / n).is_file()]
     out.write_text("".join(lines), encoding="utf-8")
@@ -42,6 +45,7 @@ def write(out: Path) -> int:
 
 
 def verify(sums: Path) -> int:
+    """Check each listed file against its digest; return 1 if any differ or are missing, else 0."""
     bad = 0
     for line in sums.read_text(encoding="utf-8").splitlines():
         digest, _, name = line.partition("  ")
@@ -56,6 +60,7 @@ def verify(sums: Path) -> int:
 
 
 def main() -> int:
+    """Parse the command line and write or verify the checksum file."""
     ap = argparse.ArgumentParser(description=__doc__)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--out", type=Path)

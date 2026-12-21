@@ -11,12 +11,14 @@ from profile_mcp.server import build_server
 
 
 def test_server_without_auth_only_starts_in_test_mode(dirs):
+    """Refuse to build a server without auth outside test mode."""
     profile, proposals = dirs
     with pytest.raises(ValueError):
         build_server(ProfileStore(profile, proposals), auth=None)
 
 
 async def test_client_without_token_sees_and_calls_nothing(dirs):
+    """Expose no tools to a client that is not signed in."""
     profile, proposals = dirs
     srv = build_server(ProfileStore(profile, proposals), auth=None, owner_id="1", _insecure_test_mode=True)
     async with Client(srv) as c:
@@ -28,6 +30,7 @@ async def test_client_without_token_sees_and_calls_nothing(dirs):
 
 
 async def test_test_mode_with_check_released_exposes_tools(dirs):
+    """List the four tools once the check passes, yet serve nothing without a grant."""
     profile, proposals = dirs
     srv = build_server(
         ProfileStore(profile, proposals),
@@ -54,6 +57,7 @@ async def test_test_mode_with_check_released_exposes_tools(dirs):
 
 
 async def test_unknown_section_error_text_is_the_masked_one(dirs):
+    """Use the masked error text for a section the caller cannot read."""
     profile, proposals = dirs
     srv = build_server(
         ProfileStore(profile, proposals),
@@ -68,6 +72,7 @@ async def test_unknown_section_error_text_is_the_masked_one(dirs):
 
 
 async def test_proposals_off_do_not_register_the_tool(dirs):
+    """Leave propose_fact unregistered when proposals are disabled."""
     profile, proposals = dirs
     srv = build_server(
         ProfileStore(profile, proposals),

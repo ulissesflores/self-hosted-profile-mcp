@@ -77,16 +77,21 @@ def clean_name(name: str) -> str:
 
 
 def attempt_id(uri: str) -> str:
+    """Return the short stable id of a blocked attempt, derived from its address."""
     return hashlib.sha256(uri.encode()).hexdigest()[:16]
 
 
 class Allowed(BaseModel):
+    """A return address the owner released, with its host and when it was released."""
+
     uri: str
     host: str
     created: float
 
 
 class Attempt(BaseModel):
+    """A blocked connection attempt: the address, what the client declared about itself, and how often."""
+
     id: str
     uri: str
     host: str
@@ -97,12 +102,17 @@ class Attempt(BaseModel):
 
 
 class _State(BaseModel):
+    """Everything persisted under one key: released addresses and blocked attempts."""
+
     allowed: dict[str, Allowed] = Field(default_factory=dict)
     attempts: dict[str, Attempt] = Field(default_factory=dict)
 
 
 class RedirectStore:
+    """Persistent store of released return addresses and the blocked attempts waiting for review."""
+
     def __init__(self, storage):
+        """Wrap the given key-value storage in a typed collection and create the write lock."""
         self._state = PydanticAdapter[_State](
             key_value=storage,
             pydantic_model=_State,
@@ -112,21 +122,26 @@ class RedirectStore:
         self._lock = asyncio.Lock()
 
     async def _load(self) -> _State:
+        """Load the stored state, dropping attempts older than the expiry."""
         state = await self._state.get(key="state") or _State()
         cutoff = time.time() - ATTEMPT_TTL
         state.attempts = {k: t for k, t in state.attempts.items() if t.when >= cutoff}
         return state
 
     async def _save(self, state: _State) -> None:
+        """Write the whole state back to storage."""
         await self._state.put(key="state", value=state)
 
     async def allowed(self) -> list[Allowed]:
+        """Return the released addresses, oldest first."""
         return sorted((await self._load()).allowed.values(), key=lambda x: x.created)
 
     async def attempts(self) -> list[Attempt]:
+        """Return the blocked attempts, newest first."""
         return sorted((await self._load()).attempts.values(), key=lambda t: -t.when)
 
     async def attempt(self, tid: str) -> Attempt | None:
+        """Return one blocked attempt by id, or ``None``."""
         return (await self._load()).attempts.get(tid)
 
     async def record_attempt(self, uri: str, client_id: str, name: str) -> bool:
@@ -159,6 +174,10 @@ class RedirectStore:
         return True
 
     async def allow(self, uri: str) -> Allowed:
+        """Release a validated address and clear its blocked attempt.
+
+        Raise ``ValueError`` if the address is invalid or the limit of released addresses is reached.
+        """
         uri = validate_redirect(uri)
         async with self._lock:
             state = await self._load()
@@ -173,6 +192,7 @@ class RedirectStore:
         return item
 
     async def dismiss(self, tid: str) -> bool:
+        """Delete one blocked attempt; return whether it existed."""
         async with self._lock:
             state = await self._load()
             ok = state.attempts.pop(tid, None) is not None
@@ -180,6 +200,7 @@ class RedirectStore:
         return ok
 
     async def dismiss_all(self) -> int:
+        """Delete every blocked attempt and return how many there were."""
         async with self._lock:
             state = await self._load()
             n = len(state.attempts)
@@ -188,6 +209,7 @@ class RedirectStore:
         return n
 
     async def remove(self, uri: str) -> bool:
+        """Withdraw a released address; return whether it was on the list."""
         async with self._lock:
             state = await self._load()
             ok = state.allowed.pop(uri, None) is not None

@@ -13,6 +13,7 @@ SECTIONS = ["01-about-me", "02-contacts", "03-work", "04-infrastructure", "05-pr
 
 
 def test_example_file_covers_the_sections_with_sensitivity():
+    """Cover every example section with the expected sensitivity and attention flags."""
     d = load_descriptions(EXAMPLE)
     assert set(SECTIONS) <= set(d)
     assert d["04-infrastructure"]["sensitivity"] == "high" and d["04-infrastructure"]["attention"]
@@ -21,6 +22,7 @@ def test_example_file_covers_the_sections_with_sensitivity():
 
 
 def test_block_shows_description_under_each_box_and_warns_on_sensitive_ones():
+    """Show each description under its checkbox and warn on sensitive sections only."""
     html = consent_block("App", "app.example", SECTIONS, [], load_descriptions(EXAMPLE))
     assert html.count('name="sec"') == 5 and html.count("Sensitivity:") == 5
     assert "ATTENTION:" in html and html.count("ATTENTION:") == 2
@@ -31,12 +33,14 @@ def test_block_shows_description_under_each_box_and_warns_on_sensitive_ones():
 
 
 def test_section_without_description_shows_only_the_name():
+    """Show only the section name when it has no description."""
     html = consent_block("App", "app.example", ["99-new"], [], load_descriptions(EXAMPLE))
     assert "99-new" in html and "Sensitivity" not in html
     assert description_line({}, "01-about-me") == ""
 
 
 def test_broken_or_missing_file_does_not_crash(tmp_path):
+    """Return no descriptions for a missing or invalid file, and drop invalid entries."""
     assert load_descriptions(None) == {}
     assert load_descriptions(tmp_path / "does-not-exist.json") == {}
     bad = tmp_path / "x.json"
@@ -58,6 +62,7 @@ def test_broken_or_missing_file_does_not_crash(tmp_path):
 
 
 def test_file_that_is_not_an_object_is_ignored(tmp_path):
+    """Ignore a descriptions file whose top level is not an object."""
     f = tmp_path / "list.json"
     f.write_text(json.dumps([{"text": "t", "sensitivity": "low"}]))
     assert load_descriptions(f) == {}

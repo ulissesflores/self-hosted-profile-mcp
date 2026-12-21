@@ -47,12 +47,13 @@ DEFAULT_REDIRECT_URIS = (
 
 
 def owner_check(owner_id: str) -> Callable:
-    """Authorization check: the token must belong to the one GitHub account with this numeric id."""
+    """Build the authorization check that passes only for the GitHub account with this numeric id."""
     # The numeric id, never the login: a login can be renamed and then reused by someone else.
     if not (isinstance(owner_id, str) and owner_id.isdigit()):
         raise ValueError("owner id must be the numeric GitHub account id")
 
     def check(ctx) -> bool:
+        """Return whether the call's token belongs to the owner account."""
         if ctx.token is None:
             return False
         claims = ctx.token.claims or {}
@@ -62,8 +63,10 @@ def owner_check(owner_id: str) -> Callable:
 
 
 class OwnerGitHubProvider(GitHubProvider):
-    """GitHubProvider that only issues/accepts tokens for the account with the authorized numeric id,
-    and filters every call by the app's grant (the sections ticked on the consent screen).
+    """GitHub provider that serves only the owner account and filters each call by the app's grant.
+
+    Tokens are issued and accepted only for the account with the authorized numeric id, and every call is
+    limited to the sections ticked on the consent screen.
 
     Uses FastMCP private attributes (`_code_store`, `_token_validator`, `_jti_mapping_store`,
     `_transaction_store`, `_end_grant`, `_show_consent_page`, `_submit_consent`): that is why fastmcp is
@@ -78,6 +81,7 @@ class OwnerGitHubProvider(GitHubProvider):
         descriptions: dict[str, dict] | None = None,
         **kw,
     ):
+        """Validate the numeric owner id and build the grant and redirect stores; ``kw`` goes to the parent."""
         if not owner_id.isdigit():
             raise ValueError("owner_id must be the numeric GitHub account id")
         super().__init__(**kw)
@@ -93,8 +97,11 @@ class OwnerGitHubProvider(GitHubProvider):
 
     # ---- return addresses: fixed ones from the code + released by the owner in the panel (only add) ----
     async def sync_redirects(self) -> None:
-        """Put the fixed + released addresses in FastMCP's live list (the same reference it re-reads on each
-        connection). A storage failure never breaks login: it falls back to the fixed addresses only."""
+        """Put the fixed and released addresses in FastMCP's live list.
+
+        FastMCP re-reads the same list reference on each connection. A storage failure never breaks login: it
+        falls back to the fixed addresses only.
+        """
         live = self._allowed_client_redirect_uris
         if live is None:
             return
@@ -112,6 +119,7 @@ class OwnerGitHubProvider(GitHubProvider):
             live[:] = target
 
     async def _log_block(self, uris, client_id: str, name: str) -> None:
+        """Record, for the panel, each of the first few addresses the validation would refuse."""
         try:
             for u in list(uris)[:5]:
                 u = str(u)
@@ -121,6 +129,7 @@ class OwnerGitHubProvider(GitHubProvider):
             logging.getLogger(__name__).exception("failed to record the blocked attempt")
 
     async def register_client(self, client_info) -> None:
+        """Register a client after refreshing the allowed addresses; log the attempt if its address is refused."""
         await self.sync_redirects()
         try:
             return await super().register_client(client_info)
@@ -134,6 +143,7 @@ class OwnerGitHubProvider(GitHubProvider):
             raise
 
     async def get_client(self, client_id: str):
+        """Return a client after refreshing the allowed addresses; log its document if every address is refused."""
         await self.sync_redirects()
         client = await super().get_client(client_id)
         doc = getattr(client, "cimd_document", None)
@@ -148,11 +158,12 @@ class OwnerGitHubProvider(GitHubProvider):
     # (GitHub login confirmed the owner's numeric id). Anyone else sees the app name and the return domain
     # and a button to sign in; nothing about the profile.
     def _owner_in(self, request) -> bool:
+        """Return whether this browser holds an owner session."""
         return self.owner_gate is not None and self.owner_gate.has_session(request)
 
     @staticmethod
     def _private(resp):
-        """The consent screen has two versions chosen by cookie: no cache may keep either of them."""
+        """Mark the response as uncacheable: the consent screen has two versions chosen by cookie."""
         resp.headers["Cache-Control"] = "no-store"
         resp.headers["Vary"] = "Cookie"
         resp.headers["Referrer-Policy"] = "no-referrer"  # the URL carries the transaction id; one header, set here
@@ -160,10 +171,11 @@ class OwnerGitHubProvider(GitHubProvider):
 
     @staticmethod
     def _app_name(client, txn) -> str:
-        """The declared name without control/format characters; the client id if nothing readable is left."""
+        """Return the declared name without control/format characters, or the client id if nothing readable is left."""
         return clean_name(getattr(client, "client_name", None) or "") or clean_name(txn.client_id) or "app"
 
     async def _owner_login_page(self, request):
+        """Render the sign-in page shown instead of the section choice to a browser without an owner session."""
         txn_id = request.query_params.get("txn_id", "")
         txn = await self._transaction_store.get(key=txn_id) if txn_id else None
         if txn is None:
@@ -182,11 +194,13 @@ class OwnerGitHubProvider(GitHubProvider):
         )
 
     async def _show_consent_page(self, request):
+        """Serve the section choice to the owner and the sign-in page to anyone else."""
         if not self._owner_in(request):
             return self._private(await self._owner_login_page(request))
         return self._private(await self._owner_consent_page(request))
 
     async def _owner_consent_page(self, request):
+        """Render FastMCP's consent screen with the section checkboxes added; fail closed if its layout changed."""
         resp = await super()._show_consent_page(request)
         if not isinstance(resp, HTMLResponse) or resp.status_code != 200:
             return resp
@@ -212,6 +226,7 @@ class OwnerGitHubProvider(GitHubProvider):
         return resp
 
     async def _submit_consent(self, request):
+        """Handle the consent form: require an owner session and a ticked section, then hold the choice as pending."""
         form = await request.form()
         approved = str(form.get("action", "")) == "approve"
         if approved and not self._owner_in(request):  # defence in depth: the screen is only drawn for the owner
@@ -246,6 +261,7 @@ class OwnerGitHubProvider(GitHubProvider):
         return resp
 
     async def _handle_idp_callback(self, request):
+        """Handle the GitHub callback and move the pending choice from the transaction to the issued code."""
         # the pending choice bound to the transaction (the browser that consented) moves to the code issued
         # after the GitHub login; the parent requires the consent binding cookie here.
         txn_id = request.query_params.get("state", "")
@@ -260,6 +276,7 @@ class OwnerGitHubProvider(GitHubProvider):
 
     # ---- single login + token -> grant binding ----
     async def exchange_authorization_code(self, client, authorization_code):
+        """Exchange a code for tokens only for the owner and only with a pending consent; then create the grant."""
         code = await self._code_store.get(key=authorization_code.code)
         key = None
         if code is not None:  # absent: the parent refuses with the standard error
@@ -288,6 +305,7 @@ class OwnerGitHubProvider(GitHubProvider):
         return tok
 
     async def load_access_token(self, token):
+        """Validate a token and attach the app's current sections; return ``None`` without a live grant."""
         at = await super().load_access_token(token)
         if at is None or str((at.claims or {}).get("sub")) != self._owner_id:
             return None
@@ -319,6 +337,7 @@ class OwnerGitHubProvider(GitHubProvider):
 
 
 def _pending_cookie(txn_id: str) -> str:
+    """Return the name of the cookie that carries the consent binding for one transaction."""
     return "__Host-profile_pend_" + hashlib.sha256(txn_id.encode()).hexdigest()[:16]
 
 
@@ -342,6 +361,11 @@ def build_server(
     grants: GrantStore | None = None,
     panel=None,
 ) -> FastMCP:
+    """Build the profile MCP server with its read tools, the optional proposal tool and the optional panel.
+
+    Every tool requires the owner check, and each one sees only the sections granted to the calling app.
+    Raise ``ValueError`` if there is no ``auth`` (outside test mode) or the panel allows another account.
+    """
     if auth is None and not _insecure_test_mode:
         raise ValueError("auth is required (a server without login does not start)")
     check = _check_override or owner_check(owner_id)
@@ -406,6 +430,7 @@ def build_server(
 def make_provider(
     env, valid_sections: Callable[[], list[str]] = lambda: [], storage=None, descriptions: dict[str, dict] | None = None
 ):
+    """Build the GitHub provider from ``PROFILE_*`` settings; raise ``ValueError`` on a weak or reused signing key."""
     owner_check(env["PROFILE_OWNER_GITHUB_ID"])  # validate the id early
     key = env["PROFILE_JWT_SIGNING_KEY"]
     if len(key.encode()) < 32 or key == env["PROFILE_GITHUB_CLIENT_SECRET"]:
@@ -426,15 +451,18 @@ def make_provider(
 
 
 def proposals_enabled_from_env(env) -> bool:
+    """Return whether fact proposals are on; ``PROFILE_PROPOSALS=off`` turns them off."""
     return env.get("PROFILE_PROPOSALS", "on").strip().lower() != "off"
 
 
 def descriptions_from_env(env) -> dict[str, dict]:
+    """Load the section descriptions from ``PROFILE_DESCRIPTIONS_FILE``, or return none if it is not set."""
     path = env.get("PROFILE_DESCRIPTIONS_FILE")
     return load_descriptions(Path(path)) if path else {}
 
 
 def main() -> None:  # pragma: no cover - production wiring, exercised by the walkthrough in docs/self-hosting.md
+    """Wire the stores, provider and panel from the environment and serve over HTTP on the local port."""
     env = os.environ
     store = ProfileStore(Path(env["PROFILE_DIR"]), Path(env["PROFILE_PROPOSALS_DIR"]))
     descriptions = descriptions_from_env(env)

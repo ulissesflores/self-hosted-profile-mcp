@@ -28,12 +28,14 @@ CB = "https://app.example/cb"
 
 @pytest.fixture
 async def stack(dirs):
+    """Build a server with the panel mounted and one granted app; return the provider, the ASGI app and the mutable GitHub account id."""
     profile, proposals = dirs
     store = ProfileStore(profile, proposals)
     prov = make_provider(ENV, store.list_sections, storage=MemoryStore())
     who = {"id": "42"}
 
     async def exchange(cid, secret, code, redirect):
+        """Fake the GitHub code exchange: refuse the code ``bad``, else return the current test account id."""
         assert redirect == "https://example.com/auth/callback/panel"
         return None if code == "bad" else who["id"]
 
@@ -56,10 +58,12 @@ async def stack(dirs):
 
 
 def http(app):
+    """Return an HTTP client wired straight to the ASGI app."""
     return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://example.com")
 
 
 async def login(c, code="ok"):
+    """Start the panel login and finish it at the callback with the given code."""
     r = await c.get("/panel")
     assert r.status_code == 302 and r.headers["location"].startswith("https://github.com/login/oauth/authorize")
     q = parse_qs(urlparse(r.headers["location"]).query)
@@ -68,6 +72,7 @@ async def login(c, code="ok"):
 
 
 async def sign_in(c):
+    """Log in as the owner; return the panel page and its CSRF token."""
     r = await login(c)
     assert r.status_code == 302
     p = await c.get("/panel")
@@ -76,6 +81,7 @@ async def sign_in(c):
 
 
 async def test_no_session_goes_to_github_and_shows_nothing(stack):
+    """Send a visitor without a session to GitHub and show no app data."""
     _, app, _ = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -84,6 +90,7 @@ async def test_no_session_goes_to_github_and_shows_nothing(stack):
 
 
 async def test_different_account_refused(stack):
+    """Refuse a login from any account but the owner's."""
     _, app, who = stack
     who["id"] = "999"
     async with app.router.lifespan_context(app):
@@ -94,6 +101,7 @@ async def test_different_account_refused(stack):
 
 
 async def test_failed_exchange_refused_and_forged_state_refused(stack):
+    """Refuse a failed code exchange, a forged state and a callback without a state cookie."""
     _, app, _ = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -108,6 +116,7 @@ async def test_failed_exchange_refused_and_forged_state_refused(stack):
 
 
 async def test_page_lists_app_escapes_name_and_has_safe_headers(stack):
+    """List the app with its name HTML-escaped and send CSP and no-store headers."""
     _, app, _ = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -119,6 +128,7 @@ async def test_page_lists_app_escapes_name_and_has_safe_headers(stack):
 
 
 async def test_changing_sections_applies_immediately_and_ignores_invalid_names(stack):
+    """Apply a section change at once and ignore names outside the section list."""
     prov, app, _ = stack
     k = app_key("app1", CB)
     async with app.router.lifespan_context(app):
@@ -134,12 +144,14 @@ async def test_changing_sections_applies_immediately_and_ignores_invalid_names(s
 
 
 async def test_revoke_deletes_and_ends_grants(stack):
+    """Delete the grant on revoke and end the upstream token bound to it."""
     prov, app, _ = stack
     k = app_key("app1", CB)
     await prov.grants.bind("up1", k)
     ended = []
 
     async def end(u):
+        """Record the upstream token id instead of ending it."""
         ended.append(u)
 
     prov._end_grant = end
@@ -153,6 +165,7 @@ async def test_revoke_deletes_and_ends_grants(stack):
 
 @pytest.mark.parametrize("route", ["/panel/sections", "/panel/revoke", "/panel/logout"])
 async def test_post_without_session_or_csrf_or_wrong_origin_refused(stack, route):
+    """Refuse a panel POST with no session, a wrong CSRF token or a foreign Origin, and leave the grant intact."""
     prov, app, _ = stack
     k = app_key("app1", CB)
     async with app.router.lifespan_context(app):
@@ -170,6 +183,7 @@ async def test_post_without_session_or_csrf_or_wrong_origin_refused(stack, route
 
 
 async def test_tampered_or_expired_cookie_is_invalid(stack, monkeypatch):
+    """Treat a forged or expired session cookie as no session."""
     _, app, _ = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -182,6 +196,7 @@ async def test_tampered_or_expired_cookie_is_invalid(stack, monkeypatch):
 
 
 async def test_logout_ends_the_session(stack):
+    """End the session on logout."""
     _, app, _ = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:
@@ -191,6 +206,7 @@ async def test_logout_ends_the_session(stack):
 
 
 async def test_dark_theme_in_the_panel(stack):
+    """Serve the panel in a dark color scheme with no script."""
     _, app, _ = stack
     async with app.router.lifespan_context(app):
         async with http(app) as c:

@@ -13,6 +13,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "interrogate>=1.7.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
@@ -35,10 +36,20 @@ line-length = 120
 target-version = "py313"
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "UP", "B"]
+select = ["E", "F", "W", "I", "UP", "B", "D"]
+# D203/D213 contradict D211/D212; numpy convention is the house style.
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501"]
 "docs/assets/*.py" = ["E501"]
 "assets/brand/*.py" = ["E501", "E402"]
 "examples/*.py" = ["E501"]
+
+[tool.interrogate]
+fail-under = 100
+verbose = 1
+exclude = [".venv", "build", "dist"]

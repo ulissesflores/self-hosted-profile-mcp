@@ -10,6 +10,7 @@ ROOT = Path(__file__).parent.parent
 
 
 def test_demo_runs_and_shows_the_filter():
+    """Run the offline demo and check the filter hides sections from each app."""
     out = subprocess.run(
         [sys.executable, str(ROOT / "examples" / "demo.py")], capture_output=True, text=True, check=True, cwd=ROOT
     ).stdout

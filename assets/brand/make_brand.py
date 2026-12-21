@@ -124,6 +124,7 @@ def measure() -> dict:
 
 
 def wrap(s: str, width: int) -> list[str]:
+    """Split text into lines of at most ``width`` characters, breaking only between words."""
     lines, cur = [], ""
     for w in s.split():
         if cur and len(cur) + 1 + len(w) > width:
@@ -135,6 +136,7 @@ def wrap(s: str, width: int) -> list[str]:
 
 
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False):
+    """Return an SVG text element, with right-to-left direction when ``rtl`` is set."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
     if rtl and anchor == "end":  # in right-to-left text, SVG "start" is the right-hand end
         anchor = "start"
@@ -146,7 +148,7 @@ def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False)
 
 
 def logo(x, y, c):
-    """A profile card: three section rows, two ticked and one left empty."""
+    """Draw a profile card: three section rows, two ticked and one left empty."""
     g = [f'<rect x="{x}" y="{y}" width="150" height="150" rx="26" fill="{c["acc"]}"/>']
     for i, ticked in enumerate((True, True, False)):
         ry = y + 26 + i * 38
@@ -167,6 +169,7 @@ def logo(x, y, c):
 
 
 def banner(lang: str, theme: str) -> str:
+    """Return the README banner SVG for one language and theme."""
     c, T = THEMES[theme], TEXT[lang]
     w, h = 1280, 270
     body = [f'<rect width="{w}" height="{h}" rx="18" fill="{c["bg"]}"/>']
@@ -187,6 +190,7 @@ def banner(lang: str, theme: str) -> str:
 
 
 def cards(lang: str, theme: str, facts: dict) -> str:
+    """Return the SVG with the four finding cards for one language and theme."""
     c, T = THEMES[theme], TEXT[lang]
     nums = [facts["ticked_by_default"], facts["tools"], facts["builtin_redirects"], facts["tests"]]
     w, h, cw, gap = 1280, 200, 292, 20
@@ -213,6 +217,7 @@ def cards(lang: str, theme: str, facts: dict) -> str:
 
 
 def main() -> None:
+    """Measure the facts, then write ``facts.json`` and every banner and card."""
     facts = measure()
     (OUT / "facts.json").write_text(json.dumps(facts, indent=2) + "\n", encoding="utf-8")
     for lang in TEXT:
