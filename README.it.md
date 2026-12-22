@@ -129,6 +129,19 @@ examples/             un profilo di esempio generico, descrizioni, un file sensi
 assets/               banner, schede dei risultati e registrazioni della demo (generati da codice)
 ```
 
+## L'articolo
+
+Questo repository è il pacchetto di replica del Codex Hash Research Report 2026-12, *Consenso prima del login:
+quando il consenso granulare mostra agli estranei l'elenco che doveva custodire*, pubblicato in quattro edizioni,
+ciascuna con il proprio DOI:
+
+| Edizione | DOI |
+|---|---|
+| **Italiano** | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
+| English | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
+| Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
+| Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
+
 ## Come citare
 
 Cita il software a partire da [CITATION.cff](CITATION.cff); il pulsante "Cite this repository" di GitHub legge lo stesso file.

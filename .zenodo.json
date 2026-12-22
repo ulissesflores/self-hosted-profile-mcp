@@ -26,25 +26,21 @@
     {
       "identifier": "10.5281/zenodo.25531633",
       "relation": "isDocumentedBy",
-      "resource_type": "publication-report",
       "scheme": "doi"
     },
     {
       "identifier": "10.5281/zenodo.25531637",
       "relation": "isDocumentedBy",
-      "resource_type": "publication-report",
       "scheme": "doi"
     },
     {
       "identifier": "10.5281/zenodo.25531639",
       "relation": "isDocumentedBy",
-      "resource_type": "publication-report",
       "scheme": "doi"
     },
     {
       "identifier": "10.5281/zenodo.25531642",
       "relation": "isDocumentedBy",
-      "resource_type": "publication-report",
       "scheme": "doi"
     }
   ]
