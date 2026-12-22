@@ -551,9 +551,7 @@ async def test_consent_screens_cannot_be_framed(stack):
             after, _ = await open_consent(c)
     for r in (before, after):
         assert r.status_code == 200
-        assert r.headers.get("x-frame-options", "").upper() == "DENY" or "frame-ancestors" in r.headers.get(
-            "content-security-policy", ""
-        )
+        assert r.headers.get("x-frame-options", "").upper() == "DENY"
 
 
 async def test_a_token_this_server_did_not_issue_is_refused(stack):

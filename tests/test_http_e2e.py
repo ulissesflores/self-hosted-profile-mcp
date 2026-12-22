@@ -108,6 +108,6 @@ async def test_proposal_from_another_account_is_not_written(app, dirs):
     _, proposals = dirs
     async with a.router.lifespan_context(a):
         async with client(a, "tok-other") as c:
-            with pytest.raises(ToolError):
+            with pytest.raises(ToolError, match="not authorized"):
                 await c.call_tool("propose_fact", {"section": "01-about-me", "fact": "x", "source": "y"})
     assert list(proposals.glob("*.md")) == []

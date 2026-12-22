@@ -140,7 +140,9 @@ async def test_every_panel_form_works_with_the_origin_the_browser_sends(request,
             r = await c.post(
                 f"/panel/{route}", data={"csrf": csrf, "key": k, **data}, headers={"Origin": browser_origin(page)}
             )
-    assert r.status_code != 403, (which, route, browser_origin(page))
+    assert r.status_code == (200 if route == "redirects/preview" else 303), (which, route, r.status_code)
+    if route == "logout":  # it redirects even when it refuses: only the cookie tells the two apart
+        assert "__Host-profile_panel=" in r.headers.get("set-cookie", "")
     if route == "revoke":  # not only "not refused": the grant is really gone
         assert await prov.grants.get(k) is None
 

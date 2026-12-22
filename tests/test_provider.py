@@ -73,7 +73,7 @@ def test_make_provider_is_a_subclass_with_minimal_scope_and_ttl(prov):
 
 def test_short_jwt_key_refused():
     """Refuse a JWT signing key that is too short."""
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="at least 32 random bytes"):
         make_provider({**ENV, "PROFILE_JWT_SIGNING_KEY": "short"})
 
 
@@ -88,7 +88,7 @@ async def test_code_exchange_denies_another_account_before_issuing(prov):
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("999")
     ac = SimpleNamespace(code="abc")
-    with pytest.raises(TokenError) as e:
+    with pytest.raises(TokenError, match="account not authorized") as e:
         await prov.exchange_authorization_code(SimpleNamespace(), ac)
     assert e.value.error == "invalid_grant"
     assert prov._code_store.deleted == ["abc"]  # code burned, nothing issued
@@ -98,7 +98,7 @@ async def test_code_exchange_denies_invalid_token(prov):
     """Deny a code exchange whose GitHub token is invalid."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier(None)
-    with pytest.raises(TokenError):
+    with pytest.raises(TokenError, match="account not authorized"):
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
 
 
@@ -106,7 +106,7 @@ async def test_right_account_without_a_grant_gets_no_token(prov):
     """Issue no token to the owner when no consent choice is pending for the code."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("42")
-    with pytest.raises(TokenError) as e:
+    with pytest.raises(TokenError, match="app has no grant") as e:
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
     assert e.value.error == "invalid_grant"
     assert prov._code_store.deleted == ["abc"]
@@ -193,7 +193,7 @@ async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
         )
 
     prov._code_store.get = other
-    with pytest.raises(TokenError):
+    with pytest.raises(TokenError, match="app has no grant"):
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="x"))
     # token whose upstream was never bound
     tok2 = prov.jwt_issuer.issue_access_token(client_id="app1", scopes=[], jti="j9", expires_in=60)
@@ -255,7 +255,7 @@ async def test_only_becomes_a_grant_at_the_code_exchange_of_the_right_account(pr
     assert await prov.grants.get(k) is None
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("999")  # another account
-    with pytest.raises(TokenError):
+    with pytest.raises(TokenError, match="account not authorized"):
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
     assert await prov.grants.get(k) is None  # nothing was granted
     prov._token_validator = FakeVerifier("42")
@@ -263,7 +263,7 @@ async def test_only_becomes_a_grant_at_the_code_exchange_of_the_right_account(pr
     await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
     assert (await prov.grants.get(k)).sections == ["01-about-me"]
     prov._code_store = FakeCodes()
-    with pytest.raises(TokenError):  # pending is single-use
+    with pytest.raises(TokenError, match="app has no grant"):  # pending is single-use
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
 
 
@@ -272,7 +272,7 @@ async def test_pending_from_another_flow_does_not_apply_to_this_code(prov, monke
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("42")
     await prov.grants.hold_pending("code:other", "X", ["01-about-me"])
-    with pytest.raises(TokenError):
+    with pytest.raises(TokenError, match="app has no grant"):
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
 
 
@@ -332,6 +332,6 @@ async def test_parent_failure_leaves_no_orphan_grant(prov, monkeypatch):
         raise TokenError("invalid_grant", "already used")
 
     monkeypatch.setattr(OwnerGitHubProvider.__mro__[1], "exchange_authorization_code", fail)
-    with pytest.raises(TokenError):
+    with pytest.raises(TokenError, match="already used"):
         await prov.exchange_authorization_code(SimpleNamespace(), SimpleNamespace(code="abc"))
     assert await prov.grants.get(app_key("app1", CB)) is None
