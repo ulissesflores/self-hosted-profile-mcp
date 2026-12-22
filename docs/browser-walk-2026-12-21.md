@@ -34,6 +34,13 @@ repeated stages 4 to 6, the ones the fix touches.
 Tally, walk 1: three stages clean (1, 2, 5), two with a deviation (3, 4), one failure (6). Walk 2: stages 4, 5 and 6
 clean; stages 1 to 3 not repeated.
 
+> **Note added on 2026-12-22 (row 6, walk 1).** The record above is left as first published. Row 6 does not say under
+> which configuration the revocation was refused: the framework's host and origin protection was still switched off, by
+> the environment variable row 4 mentions. The page showed "Refused", which is the answer of the panel's own check. With
+> the protection on, the framework's guard answers first, with "Forbidden Origin", as it did for `POST /panel/logout` in
+> the proof below. Row 5 of walk 1 belongs to the same run. This was worked out afterwards from the screen capture, the
+> client's log and the code; the configuration of these two stages was not written down during the walk.
+
 ## Cause and fix
 
 Both 403 answers have one cause. The consent and panel pages were served with `Referrer-Policy: no-referrer`.
