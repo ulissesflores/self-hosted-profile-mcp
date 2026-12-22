@@ -132,7 +132,8 @@ assets/               banner, schede dei risultati e registrazioni della demo (g
 ## L'articolo
 
 Questo repository è il pacchetto di replica del Codex Hash Research Report 2026-12, *Consenso prima del login:
-quando il consenso granulare mostra agli estranei l'elenco che doveva custodire*, pubblicato in quattro edizioni,
+quando il consenso granulare mostra agli estranei l'elenco che doveva custodire. Un'ablazione su un server MCP
+personale*, pubblicato in quattro edizioni,
 ciascuna con il proprio DOI:
 
 | Edizione | DOI |

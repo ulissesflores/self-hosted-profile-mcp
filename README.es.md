@@ -132,8 +132,8 @@ assets/               banner, tarjetas de hallazgos y grabaciones de la demo (ge
 ## El artículo
 
 Este repositorio es el paquete de replicación del Codex Hash Research Report 2026-12, *Consentimiento antes del
-inicio de sesión: cuando el consentimiento granular muestra a extraños la lista que debía proteger*, publicado en
-cuatro ediciones, cada una con su propio DOI:
+inicio de sesión: cuando el consentimiento granular muestra a extraños la lista que debía proteger. Una ablación en un servidor MCP
+personal*, publicado en cuatro ediciones, cada una con su propio DOI:
 
 | Edición | DOI |
 |---|---|
