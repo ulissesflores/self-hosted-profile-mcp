@@ -30,9 +30,12 @@ Some facts cannot be re-derived, only checked against a record made at the time:
 ## Two ways to check
 
 - **Track 1 (light, minutes):** `uv sync --frozen && uv run python run_all.py`, or open `colab/replication.ipynb` in Google
-  Colab, which clones the tag or commit named by `REF` in its parameter cell (`v1.0.0` by default) and recomputes
-  the seal by itself. The seal check needs a git checkout: it lists files with `git ls-files`.
-- **Track 2 (full):** Track 1, then the seal-2 checks above on the commit and the build files you downloaded.
+  Colab, which clones the tag or commit named by `REF` in its parameter cell (`v1.0.0` by default, which works once that tag exists;
+  before it, set `REF` to the release-candidate tag `v1.0.0-rc1` or to a commit SHA) and recomputes the seal by
+  itself. The seal check needs a git checkout: it lists files with `git ls-files`.
+- **Track 2 (full):** Track 1, then the seal-2 checks above: verify the signed tag, then verify the attestation of
+  each build file and compare the source commit it reports with the tag's commit, as
+  [docs/verifying.md](docs/verifying.md#build-attestation) explains.
 
 ## What cannot be re-run
 
