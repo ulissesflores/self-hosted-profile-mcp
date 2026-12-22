@@ -117,20 +117,28 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
     ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value
-    that contains the archive's DOI prefix ``10.5281/`` anywhere, after percent-decoding and in any case (so behind any
-    resolver, host spelling or wrapper), must be ``10.5281/zenodo.<digits>`` from there to its end, or the test
-    fails instead of skipping it; a landing-page URL is not a DOI.
+    is percent-decoded (at most 20 times, or the test fails) and read in any case. It is a DOI when written bare,
+    with ``doi:``, or as the path of a ``doi.org`` or ``dx.doi.org`` URL with no query or fragment; an archive DOI
+    must then be ``10.5281/zenodo.<digits>``. Any other value that contains the archive prefix ``10.5281/`` fails the
+    test instead of being skipped; a landing-page URL without that prefix is not a DOI.
     """
 
     def bare(value: str) -> str:
-        """Return the value from the archive's DOI prefix on, after percent-decoding; any resolver or wrapper goes."""
-        for _ in range(5):  # undo nested percent-encoding
+        """Return a DOI written bare, with ``doi:`` or behind a DOI resolver; refuse the archive prefix in any other form."""
+        for _ in range(20):  # undo nested percent-encoding
             value, previous = urllib.parse.unquote(value), value
             if value == previous:
                 break
+        else:
+            raise AssertionError(f"identifier still percent-encoded after 20 decodings: {value!r}")
         value = value.strip().lower()
-        start = value.find("10.5281/")  # the prefix is not matched by host, so no resolver spelling can hide it
-        return value[start:].strip() if start >= 0 else value
+        url = urllib.parse.urlsplit(value)
+        resolver = (url.hostname or "").rstrip(".") in ("doi.org", "dx.doi.org")
+        if url.scheme in ("http", "https") and resolver and not url.query and not url.fragment:
+            value = url.path.lstrip("/")
+        value = value.removeprefix("doi:").strip()
+        assert value.startswith("10.5281/") or "10.5281/" not in value, f"archive DOI in a non-DOI form: {value!r}"
+        return value
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""
