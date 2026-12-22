@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `df33adde90776a3d8c79422ebe884b0bee3d042afbc8b89ab415e1f14664fc42`
+`chain_hash`: `e7ce7111f70ad37efe7110ef045d166bd1b601e82c9faf0d09b76de391a0928b`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (88 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -46,7 +46,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
-- `4f081fa7a3d17b9a5d093c4017169ffc53678ea40dd2bd883654f44b3cc216f0`  scripts/make_figures.py
+- `27d2a35cdac63667a377a415f1e0b9479d60de2dbdd70ef3feba6a0f0f29be2d`  scripts/make_figures.py
 - `b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48`  scripts/measure_fuzz.py
 - `33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598`  scripts/measure_surface.py
 - `55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390`  scripts/measure_threats.py

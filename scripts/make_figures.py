@@ -9,8 +9,8 @@ Claim map ("no figure without a claim"; every number drawn is read from ``data/`
   (declared ablation) the same visitor reads every section name and description token, and the page grows with
   the profile.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``), ``data/paper_numbers.json``.
 - ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, two are covered
-  by tests, three partly, two are left to the framework, four belong to clients or to deployments or features this
-  project does not have.* Source:
+  by tests, four partly, two are left to the framework, three belong to clients or to deployments or features this
+  project does not have; the counts are read from the data, never typed.* Source:
   ``data/threat-matrix.json`` and ``data/threats.json``.
 
 Inputs: the JSON files above. Outputs: ``assets/figures/*.svg`` (outside the integrity seal; the script is inside
