@@ -65,6 +65,7 @@ OUTSIDE = (
     "CITATION.cff",
     "codemeta.json",
     ".zenodo.json",
+    ".bestpractices.json",
     ".gitignore",
     "REUSE.toml",
     "NOTICE",

@@ -9,6 +9,7 @@
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
 ![testes: 425](https://img.shields.io/badge/tests-425-0f766e)
@@ -109,7 +110,8 @@ que você roda, as mensagens JSON e o login acima, passo a passo. O desenho est�
 Versões e builds devem poder ser conferidos por qualquer pessoa: veja [docs/verifying.md](docs/verifying.md)
 para o arquivo de checksums, commits assinados, atestação de build e a checagem de licença REUSE. Os commits
 e as tags de versão do mantenedor são assinados com uma chave SSH; os commits de squash que o GitHub cria ao
-mesclar um pull request levam a assinatura do próprio GitHub.
+mesclar um pull request levam a assinatura do próprio GitHub. Cada versão é arquivada no Zenodo sob o DOI conceito
+[10.5281/zenodo.25531596](https://doi.org/10.5281/zenodo.25531596), que leva sempre à versão mais recente.
 
 ```bash
 uv run pytest -q                 # a suíte, com as guardas de privacidade e de números
@@ -127,6 +129,19 @@ examples/             um perfil de exemplo genérico, descrições, um arquivo s
 assets/               banner, cartões de achados e gravações da demo (gerados por código)
 ```
 
+## O artigo
+
+Este repositório é o pacote de replicação do Codex Hash Research Report 2026-12, *Consentimento antes do
+login: quando o consentimento granular mostra a estranhos a lista que deveria guardar. Uma ablação em um servidor
+MCP pessoal*, publicado em quatro edições, cada uma com o seu DOI:
+
+| Edição | DOI |
+|---|---|
+| **Português (Brasil)** | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
+| English | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
+| Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
+| Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
+
 ## Como citar
 
 Cite o software a partir do [CITATION.cff](CITATION.cff); o botão "Cite this repository" do GitHub lê o mesmo arquivo.
@@ -137,6 +152,7 @@ Cite o software a partir do [CITATION.cff](CITATION.cff); o botão "Cite this re
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
   version = {1.0.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
 }
 ```

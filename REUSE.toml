@@ -2,7 +2,8 @@ version = 1
 
 [[annotations]]
 path = ["**.md", "**.json", "**.toml", "**.yml", "**.yaml", "**.svg", "**.gif", "**.tape", "**.html", "**.conf",
-        "**.service", "**.example", "**.lock", "**.in", "**.txt", "**.cff", "**.ipynb", "**.patch", "NOTICE", "LICENSE", ".gitignore", ".python-version"]
+        "**.service", "**.example", "**.lock", "**.in", "**.txt", "**.cff", "**.ipynb", "**.patch", "NOTICE", "LICENSE", ".gitignore", ".python-version",
+        ".bestpractices.json"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 self-hosted-profile-mcp contributors"
 SPDX-License-Identifier = "MIT"
