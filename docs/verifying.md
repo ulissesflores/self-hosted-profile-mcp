@@ -8,7 +8,7 @@ run is what is published, using standard tools and no trust in this document.
 | Tests | The behaviour the README claims | `uv run pytest -q` |
 | Checksums | Every file listed in `REPO-SHA256SUMS` is byte-for-byte the recorded one in a checkout; a downloaded wheel and sdist match the digests in the `SHA256SUMS` file built with them | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
-| Paper numbers | Every number registered in `data/paper_numbers.json` matches its source (a committed measurement, or a count taken at run time), and `--rerun` recomputes the measurements | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
+| Paper numbers | Every number registered in `data/paper_numbers.json` matches its source: a value in a committed data file, or the live test count from `pytest --collect-only`; `--rerun` reruns the measurement scripts | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
 | Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo>` |
 | Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag <tag>` |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
@@ -37,6 +37,10 @@ to the workflow run and commit that produced it.
 ```bash
 gh attestation verify dist/self_hosted_profile_mcp-<version>-py3-none-any.whl --repo <owner>/<repo>
 ```
+
+The command accepts an attestation from any commit of the repository. Take the wheel, the source archive and
+`SHA256SUMS` from the `dist` artifact of the successful CI run on the commit you mean to check, and compare the
+source commit the verification prints with that commit (for a release, the commit of its signed tag).
 
 ## Signed commits and tags
 

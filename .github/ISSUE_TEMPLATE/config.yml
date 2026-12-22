@@ -5,7 +5,7 @@ contact_links:
   - name: Report a vulnerability or a privacy problem (private)
     url: https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new
     about: Do not open a public issue for these. A report there is visible to you, to the repository's administrators and to anyone they add to it.
-  - name: Report a conduct problem (private)
+  - name: Report a conduct problem to the maintainer (private)
     url: https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new
     about: Write "Conduct report" in the title, so the maintainer tells it apart from a vulnerability report. See CODE_OF_CONDUCT.md.
   - name: Report a conduct problem about the maintainer (to GitHub)

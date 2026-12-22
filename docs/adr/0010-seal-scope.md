@@ -20,8 +20,9 @@ It does not cover what *describes or certifies*: `docs/` (including the paper an
 `assets/`, `timestamps/`, `output/`, every `README*`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`,
 `.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `REPRODUCIBILITY.md`.
 
-A few files outside the seal are read by tests: the example under `docs/mcp-in-8-lines/`, `assets/brand/facts.json`
-and `REUSE.toml`. A change to them shows up as a test result, not as a new `chain_hash`.
+A few files outside the seal are read by checks: the tests run the example under `docs/mcp-in-8-lines/` and read
+`assets/brand/facts.json`, and the CI step `reuse lint` reads `REUSE.toml`. A change to them can change the result of
+those checks, not the `chain_hash`.
 
 `make_provenance.py --verify` recomputes the `chain_hash` and the digest of every sealed file and compares them with
 `output/provenance.json`. It does not check the list of outside files in that JSON, nor `output/hash-chain.md`, a

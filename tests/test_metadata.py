@@ -90,7 +90,11 @@ def test_an_open_archive_record_carries_exactly_the_licence_note():
         "(CODE_OF_CONDUCT.md and its translations in docs/community/), which is the Contributor Covenant text under "
         "CC-BY-4.0"
     ) in notice
-    assert "Documents and figures of the technical note, when published, are released under CC-BY-4.0" in notice
+    assert (
+        "Documents and figures of the technical note, when published, are released under CC-BY-4.0 "
+        "(see docs/adr/0011-licenses-mit-code-cc-by-documents.md)."
+    ) in notice
+    assert " OR " not in notice and " AND " not in notice
 
 
 def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
@@ -104,20 +108,20 @@ def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads()
     assert "publisher" not in ZENODO
 
 
-ARCHIVE_DOI = re.compile(r"^10\.5281/zenodo\.\d+$")
+ARCHIVE_DOI = re.compile(r"^10\.5281/zenodo\.[0-9]+$")
 
 
 def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     """Return the archive DOIs declared in the identifier fields of ``CITATION.cff`` and ``codemeta.json``.
 
-    CITATION.cff: ``doi`` and ``identifiers`` of ``type: doi``, at the top and in ``preferred-citation``.
+    CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object, or a list of either. A value that looks
-    like an archive DOI but is malformed fails the test instead of being skipped.
+    like an archive DOI (any case) but is malformed fails the test instead of being skipped.
     """
 
     def bare(value: str) -> str:
         """Strip the resolver prefix from a DOI."""
-        return value.removeprefix("https://doi.org/").strip()
+        return value.strip().lower().removeprefix("https://doi.org/")
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""
@@ -127,12 +131,11 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         return found
 
     cff = set()
-    for holder in (CFF, CFF.get("preferred-citation", {})):
-        if holder.get("doi"):
-            cff.add(bare(str(holder["doi"])))
-        for ident in holder.get("identifiers", []):
-            if ident.get("type") == "doi":
-                cff.add(bare(str(ident["value"])))
+    if CFF.get("doi"):
+        cff.add(bare(str(CFF["doi"])))
+    for ident in CFF.get("identifiers", []):
+        if ident.get("type") == "doi":
+            cff.add(bare(str(ident["value"])))
     raw = CODEMETA.get("identifier", [])
     items = raw if isinstance(raw, list) else [raw]
     codemeta = {bare(str(item.get("value", "")) if isinstance(item, dict) else str(item)) for item in items}
@@ -144,9 +147,12 @@ def test_the_release_candidate_version_is_dropped_once_the_citation_carries_a_do
 
     The release candidate is archived first, which creates the record's concept DOI. The final release declares
     that DOI in the identifier fields of both ``CITATION.cff`` and ``codemeta.json``: once either declares one, both
-    must declare the same archive DOIs and the archive record must carry the package version itself.
+    must declare the same archive DOIs and the archive record must carry the package version itself; and an open
+    record with the package version must have them.
     """
     cff, codemeta = _archive_dois_in_citation_files()
     if cff or codemeta:
         assert cff == codemeta
         assert ZENODO["version"] == VERSION
+    if ZENODO["access_right"] == "open" and ZENODO["version"] == VERSION:
+        assert cff and cff == codemeta, "the final release cites the archive DOI in both citation files"

@@ -1,13 +1,13 @@
 # Hash chain
 
-`chain_hash`: `ac1edb449e8947ced51f60eedfd109fb032fb3ae6964f013c53ad6f8e9649e30`
+`chain_hash`: `523caa35b61cd5723c821be158147c5c91781d895903c904f9166bdf1e505d3b`
 
 SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
-- `eb52ecfe95c3a4eb59ec981e1db2f8cbe5599106244cc6cc14b4c327911a26b5`  .github/ISSUE_TEMPLATE/bug_report.yml
-- `0cd4703fdcf3637bad6c4bf6e56845c975b604bf97698f24359c5412caefe6e9`  .github/ISSUE_TEMPLATE/config.yml
+- `350bec3572f1eb6c6a82d398cf4bc35707eb680ab83730a00c54689b871e1db5`  .github/ISSUE_TEMPLATE/bug_report.yml
+- `5f55c536d5624e20620923957283895d7143a7e14a1c7e4cca3604ec290f1257`  .github/ISSUE_TEMPLATE/config.yml
 - `48b713f2f1e6d408da710a70552a538080225b9e2a6d85067d4b056d0e30e42d`  .github/ISSUE_TEMPLATE/result_mismatch.yml
 - `b29c9c26b3e972d314f806b84dc1203d6799f60efc3a7a03a276bf3a695d4024`  .github/PULL_REQUEST_TEMPLATE.md
 - `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
@@ -79,7 +79,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `b1a8cdbc4cd68fbd582e12156f8f4003e3d4b20a7c0b2dfa2932d7063236af89`  tests/test_metadata.py
+- `a2184d0c2c7d0a646d437bf565251529e7cfec169ef7d28b60982d24c0c5c394`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
