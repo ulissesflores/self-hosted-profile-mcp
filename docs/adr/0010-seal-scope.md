@@ -13,7 +13,7 @@ inside the seal, every citation would change the hash it cites.
 ## Decision
 
 The seal covers what *runs or decides behavior*: `src/`, `tests/`, `scripts/`, `fuzz/`, `examples/`,
-`deploy/`, `.github/`, `colab/`, `LICENSES/`, `pyproject.toml`, `uv.lock`, `.python-version`, `LICENSE`,
+`ablation/`, `data/`, `deploy/`, `.github/`, `colab/`, `LICENSES/`, `pyproject.toml`, `uv.lock`, `.python-version`, `LICENSE`,
 `run_all.py` and `make_provenance.py`.
 
 It does not cover what *describes or certifies*: `docs/` (including the paper and the research trail),

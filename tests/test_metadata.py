@@ -129,15 +129,19 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     ``referencePublication``, ``citation`` and ``relatedLink`` in codemeta.json).
     """
 
+    def decoded(value: str) -> str:
+        """Undo nested percent-encoding, at most 20 passes, and lower the case."""
+        for _ in range(20):
+            once = urllib.parse.unquote(value)
+            if once == value:
+                break
+            value = once
+        assert urllib.parse.unquote(value) == value, f"identifier still percent-encoded after 20 decodings: {value!r}"
+        return value.lower()
+
     def bare(value: str) -> str:
         """Return the archive DOI a value names in one of the accepted forms; refuse the archive prefix in any other."""
-        for _ in range(20):  # undo nested percent-encoding, at most 20 passes
-            decoded = urllib.parse.unquote(value)
-            if decoded == value:
-                break
-            value = decoded
-        assert urllib.parse.unquote(value) == value, f"identifier still percent-encoded after 20 decodings: {value!r}"
-        value = value.strip().lower()
+        value = decoded(value).strip()
         accepted = ARCHIVE_REF.fullmatch(value)
         assert accepted or "10.5281/" not in value, f"archive DOI outside the accepted forms: {value!r}"
         return accepted.group(1) if accepted else value
@@ -150,20 +154,33 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
             return [x for i, v in enumerate(node) for x in strings(v, (*path, i))]
         return [(path, node)] if isinstance(node, str) else []
 
-    # An archive DOI anywhere else in the files (outside the fields that cite other works) fails the test.
-    for data, designated, others in (
-        (CFF, {"doi", "identifiers"}, {"preferred-citation", "references"}),
-        (CODEMETA, {"identifier"}, {"referencePublication", "citation", "relatedLink"}),
+    def read_by_the_identifier_reader(data: object, path: tuple) -> bool:
+        """Whether the reader below consumes the string at ``path``: the exact value paths, never a sibling."""
+        if data is CFF:
+            if path == ("doi",):
+                return True
+            return (
+                len(path) == 3
+                and path[0] == "identifiers"
+                and path[2] == "value"
+                and CFF["identifiers"][path[1]].get("type") == "doi"
+            )
+        rest = path[1:] if path and path[0] == "identifier" else None
+        if rest is None:
+            return False
+        if rest and isinstance(rest[0], int) and isinstance(CODEMETA["identifier"], list):
+            rest = rest[1:]
+        return rest in ((), ("value",), ("value", "@value"))
+
+    # An archive DOI in any string the reader does not consume fails the test, except where the files cite other works.
+    for data, others in (
+        (CFF, {"preferred-citation", "references"}),
+        (CODEMETA, {"referencePublication", "citation", "relatedLink"}),
     ):
         for path, text in strings(data):
-            where = path[0] if path else None
-            if (
-                data is CFF
-                and where == "identifiers"
-                and not (len(path) == 3 and path[2] == "value" and CFF["identifiers"][path[1]].get("type") == "doi")
-            ):
-                where = None  # in CITATION.cff, only the value of an identifier of type doi
-            if where not in designated | others and "10.5281/" in urllib.parse.unquote(text).lower():
+            if path and path[0] in others or read_by_the_identifier_reader(data, path):
+                continue
+            if "10.5281/" in decoded(text):
                 raise AssertionError(f"archive DOI outside the identifier fields: {path} = {text!r}")
 
     def archive(values: set[str]) -> set[str]:
