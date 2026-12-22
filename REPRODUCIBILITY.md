@@ -40,4 +40,8 @@ Some facts cannot be re-derived, only checked against a record made at the time:
   verify the record; you do not repeat the event.
 - The real sign-in with GitHub and with an AI app needs your own accounts and a live server. The test suite
   exercises the same code paths with a stub identity provider; it does not call GitHub.
+- Two manual walk-throughs in a real browser (the second with a simulated sign-in) found and then confirmed the
+  fix for a consent and revocation defect. They are observations kept in
+  [docs/browser-walk-2026-12-21.md](docs/browser-walk-2026-12-21.md), with what they do not prove; the
+  automated trace of that fix is `tests/test_browser_origin.py`.
 - The seal says the files are the ones that were tested, not that the documentation around them is right.

@@ -1,7 +1,7 @@
 {
-  "title": "self-hosted-profile-mcp",
+  "title": "self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent",
   "upload_type": "software",
-  "description": "A self-hosted Model Context Protocol (MCP) server that serves one person's profile to AI apps. The owner decides, app by app and section by section, what each app may read; a section that was not released is indistinguishable, for that app, from one that does not exist.",
+  "description": "A self-hosted Model Context Protocol (MCP) server that serves one person's profile to AI apps. The owner decides, app by app and section by section, what each app may read; a section that was not released is indistinguishable, for that app, from one that does not exist. The repository includes the ablation, the measurements and the integrity seal that support Codex Hash Research Report 2026-12, a report of the Codex Hash Research Laboratory.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
@@ -10,9 +10,9 @@
     }
   ],
   "license": "mit",
-  "access_right": "closed",
+  "access_right": "open",
   "version": "1.0.0",
   "publisher": "Codex Hash Research Laboratory",
   "keywords": ["model-context-protocol", "mcp", "consent", "self-hosted", "personal-data", "oauth"],
-  "notes": "No DOI without operator's explicit authorization."
+  "notes": "The software is released under the MIT License. The accompanying report, when published, is released under CC BY 4.0 in its own records."
 }

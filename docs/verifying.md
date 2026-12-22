@@ -63,6 +63,12 @@ There are no tags yet. When the first release is cut, its tag will be a signed a
 hooks into it ([ADR 0007](adr/0007-pinned-fastmcp-private-attributes.md)). `uv sync --frozen` installs exactly
 what was tested.
 
+## Manual browser walk-through
+
+The sign-in and consent chain was also walked by hand in a real browser, before and after a fix. The record,
+with each stage's result and what it does not prove, is [browser-walk-2026-12-21.md](browser-walk-2026-12-21.md).
+It is an observation: the suite and the seal do not depend on it.
+
 ## What this does not give you
 
 There is no external timestamp of the release hashes and no third-party audit. If you need that for your own

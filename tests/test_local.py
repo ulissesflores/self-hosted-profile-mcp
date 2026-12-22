@@ -214,3 +214,25 @@ def test_store_from_env_requires_the_file_variable():
     """Require the file variable."""
     with pytest.raises(KeyError):
         store_from_env({})
+
+
+def test_the_local_server_runs_only_over_stdio():
+    """Start the local server over ``stdio`` and no other transport.
+
+    The guidance asks authors of local servers to use ``stdio``, which only the client that launched the process
+    can reach, instead of a network port that other local processes could call.
+    """
+    import ast
+
+    import profile_mcp.local as local
+
+    tree = ast.parse(Path(local.__file__).read_text(encoding="utf-8"))
+    runs = [
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call)
+        and getattr(n.func, "attr", "") == "run"
+        and getattr(n.func.value, "id", "") != "subprocess"  # the decrypt command, not the server
+    ]
+    transports = [kw.value.value for call in runs for kw in call.keywords if kw.arg == "transport"]
+    assert runs and transports == ["stdio"] * len(runs)

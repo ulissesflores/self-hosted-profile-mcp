@@ -216,9 +216,9 @@
       "value": 11,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "threats_total"
     },
     {
@@ -227,53 +227,53 @@
       "value": 2,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "covered"
     },
     {
       "id": "threats.partial",
       "claim": "threats partly covered, gaps listed",
-      "value": 3,
+      "value": 4,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "partial"
     },
     {
       "id": "threats.inherited",
-      "claim": "threats handled by the framework, not tested here",
+      "claim": "threats the project relies on the framework for, not tested here",
       "value": 2,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "inherited"
     },
     {
       "id": "threats.out_of_scope",
       "claim": "threats the page puts on clients or other deployments",
-      "value": 4,
+      "value": 3,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "out_of_scope"
     },
     {
       "id": "threats.tests_cited",
       "claim": "distinct tests cited as evidence",
-      "value": 21,
+      "value": 26,
       "unit": "tests",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "distinct_tests_cited"
     },
     {
@@ -282,9 +282,9 @@
       "value": "2026-07-28",
       "unit": "revision",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "protocol_revision"
     },
     {
@@ -293,9 +293,9 @@
       "value": "2026-12-21",
       "unit": "date",
       "script": "scripts/measure_threats.py",
-      "script_sha256": "9c24df05060b06fdf470ea0ac65952072c238d9bcd9ab2fe0caa40299fc9d9ea",
+      "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "d53152657e89820c9ef4d308fa8ec28f409d2dfa954fa9e95aaf49fdeac30bfb",
+      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
       "key": "consulted"
     },
     {
@@ -370,7 +370,7 @@
       "value": 6,
       "unit": "rows",
       "script": "scripts/verify_paper_numbers.py",
-      "script_sha256": "347933ca8fb2891f6044a54078d951dfcd5664e6ef3b8199709c55fa77748f86",
+      "script_sha256": "54aaf169c26a3e9357dbcd4024e40f147935a971e7672798a01eef69ae5d004f",
       "output": "data/prior-art.json",
       "output_sha256": "c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937",
       "key": "rows#len"
@@ -378,10 +378,10 @@
     {
       "id": "tests.collected",
       "claim": "tests pytest collects (parametrised cases counted one by one)",
-      "value": 413,
+      "value": 420,
       "unit": "tests",
       "script": "scripts/verify_paper_numbers.py",
-      "script_sha256": "347933ca8fb2891f6044a54078d951dfcd5664e6ef3b8199709c55fa77748f86",
+      "script_sha256": "54aaf169c26a3e9357dbcd4024e40f147935a971e7672798a01eef69ae5d004f",
       "output": "(computed by `pytest --collect-only`)",
       "output_sha256": "",
       "key": ""

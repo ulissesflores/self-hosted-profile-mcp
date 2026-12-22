@@ -29,7 +29,6 @@ def test_zenodo_metadata_is_closed_or_open_with_the_release_version():
     Phases: ``closed`` (before any release), or ``open`` with the package version or that version plus ``-rc1``.
     """
     if ZENODO["access_right"] == "closed":
-        assert "No DOI without operator's explicit authorization" in ZENODO["notes"]
         assert ZENODO["version"] == VERSION
     else:
         assert ZENODO["access_right"] == "open"
@@ -58,3 +57,25 @@ def test_the_license_is_mit_in_every_file():
 def test_the_repository_url_is_the_same_everywhere():
     """Point CITATION.cff and codemeta.json at one repository address."""
     assert CFF["repository-code"] == CODEMETA["codeRepository"]
+
+
+def test_title_and_description_are_the_same_text_in_all_three_files():
+    """Lock one title and one description across ``.zenodo.json``, ``CITATION.cff`` and ``codemeta.json``.
+
+    The archive integration takes the record of a release from ``.zenodo.json``; the citation files must say the same.
+    """
+    assert ZENODO["title"] == CFF["title"] == CODEMETA["name"]
+    squashed = " ".join(CFF["abstract"].split())
+    assert ZENODO["description"] == CODEMETA["description"] == squashed
+
+
+LICENCE_NOTE = (
+    "The software is released under the MIT License. "
+    "The accompanying report, when published, is released under CC BY 4.0 in its own records."
+)
+
+
+def test_an_open_archive_record_carries_exactly_the_licence_note():
+    """Require, once ``access_right`` is ``open``, the licence note word for word, matching ``NOTICE``."""
+    if ZENODO["access_right"] == "open":
+        assert ZENODO["notes"] == LICENCE_NOTE

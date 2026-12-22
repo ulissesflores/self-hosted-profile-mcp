@@ -5,18 +5,21 @@
     "protocol_revision": "2026-07-28",
     "consulted": "2026-12-21",
     "markdown_sha256": "db5b5c8a9dc6b5f6893cbce0acd114e2fe120732cde1f131609e9bfccea09742",
-    "note": "The page text is not redistributed here; the digest is that of the .md rendering read on the consultation date."
+    "note": "The page text is not redistributed here; the digest is that of the .md rendering read on the consultation date, which the site serves at the url above with .md appended.",
+    "lines": "guidance_lines of a threat is the 1-based range of lines, in that rendering, of the section named in guidance_section; the rendering has 1001 newline-terminated lines and a last line without a newline that carries the hosting site's footer, outside every range."
   },
   "statuses": {
-    "covered": "every requirement the page states for a server like this one is asserted by at least one test listed in evidence",
+    "covered": "each requirement the page states for a server like this one, as this project reads it, is asserted by at least one test listed in evidence; a listed test shows the requirement is checked, not that the defence is complete",
     "partial": "some requirements are asserted by tests listed in evidence; gaps lists what no test here asserts",
-    "inherited": "the behaviour comes from the pinned FastMCP framework (ADR 0007); no test in this repository asserts it",
+    "inherited": "the project relies on the pinned FastMCP framework for the behaviour (ADR 0007); no test in this repository asserts it, so the row is not evidence that the framework provides it",
     "out_of_scope": "the page puts the requirement on MCP clients, or on a deployment or feature this project does not have"
   },
   "threats": [
     {
       "id": "confused-deputy",
       "title": "Confused Deputy Problem",
+      "guidance_section": "Confused Deputy Problem",
+      "guidance_lines": "38-292",
       "status": "partial",
       "adr": ["0002-consent-per-app-and-section", "0004-closed-redirect-list", "0009-sections-only-after-owner-login"],
       "evidence": [
@@ -28,16 +31,23 @@
         "test_consent.py::test_approving_without_the_owner_session_is_refused",
         "test_consent.py::test_reapproval_by_another_browser_does_not_touch_the_owners_pending",
         "test_consent.py::test_consent_screens_cannot_be_framed",
-        "test_redirect_flow.py::test_http_authorize_of_a_registered_client_with_a_removed_redirect_is_refused"
+        "test_redirect_flow.py::test_http_authorize_of_a_registered_client_with_a_removed_redirect_is_refused",
+        "test_browser_origin.py::test_the_consent_form_works_with_the_origin_the_browser_sends",
+        "test_browser_origin.py::test_the_consent_form_refuses_any_other_origin",
+        "test_browser_origin.py::test_every_panel_form_works_with_the_origin_the_browser_sends",
+        "test_browser_origin.py::test_every_panel_form_refuses_any_other_origin"
       ],
       "gaps": [
-        "the order in which the state cookie is set relative to the approval is FastMCP's behaviour and no test here asserts it",
-        "the page does not list third-party API scopes; it lists the sections the owner may grant"
+        "FastMCP stores the transaction whose id it sends upstream as state when /authorize is called, before the approval, and binds the callback to the browser with a cookie set after it; the page asks that state be stored only after approval, and no test here asserts the order",
+        "the consent screen is FastMCP's: it lists the requested scopes in its details, and this project adds the sections the owner may grant",
+        "no test cited here asserts what FastMCP's own consent details show, the exact match of the registered return address, or the expiry and single use of the state"
       ]
     },
     {
       "id": "token-passthrough",
       "title": "Token Passthrough",
+      "guidance_section": "Token Passthrough",
+      "guidance_lines": "293-363",
       "status": "covered",
       "adr": ["0001-single-account-by-numeric-id"],
       "evidence": [
@@ -51,6 +61,8 @@
     {
       "id": "ssrf",
       "title": "Server-Side Request Forgery (SSRF)",
+      "guidance_section": "Server-Side Request Forgery (SSRF)",
+      "guidance_lines": "364-530",
       "status": "inherited",
       "adr": ["0007-pinned-fastmcp-private-attributes"],
       "evidence": [],
@@ -61,6 +73,8 @@
     {
       "id": "state-handle-hijacking",
       "title": "State Handle Hijacking",
+      "guidance_section": "State Handle Hijacking",
+      "guidance_lines": "531-573",
       "status": "out_of_scope",
       "adr": ["0002-consent-per-app-and-section"],
       "evidence": [],
@@ -72,14 +86,19 @@
     {
       "id": "local-server-compromise",
       "title": "Local MCP Server Compromise",
-      "status": "out_of_scope",
+      "guidance_section": "Local MCP Server Compromise",
+      "guidance_lines": "574-667",
+      "status": "covered",
       "adr": ["0006-sensitive-data-local-mcp-only"],
-      "evidence": [],
-      "gaps": ["the requirement is on clients that offer one-click configuration of local servers"]
+      "evidence": ["test_local.py::test_the_local_server_runs_only_over_stdio", "test_http_e2e.py::test_no_token_is_401"],
+      "gaps": [],
+      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport behind an authorization token. The local variant speaks only stdio and the HTTP server answers 401 without a token."
     },
     {
       "id": "authorization-url-validation",
       "title": "OAuth Authorization URL Validation",
+      "guidance_section": "OAuth Authorization URL Validation",
+      "guidance_lines": "668-761",
       "status": "out_of_scope",
       "adr": [],
       "evidence": [],
@@ -88,6 +107,8 @@
     {
       "id": "stdio-proxy",
       "title": "stdio Transport Security in Proxy Scenarios",
+      "guidance_section": "stdio Transport Security in Proxy Scenarios",
+      "guidance_lines": "762-811",
       "status": "out_of_scope",
       "adr": [],
       "evidence": [],
@@ -96,6 +117,8 @@
     {
       "id": "mix-up",
       "title": "Mix-Up Attacks",
+      "guidance_section": "Mix-Up Attacks",
+      "guidance_lines": "812-835",
       "status": "inherited",
       "adr": ["0007-pinned-fastmcp-private-attributes"],
       "evidence": [],
@@ -106,6 +129,8 @@
     {
       "id": "localhost-redirect-impersonation",
       "title": "Localhost Redirect URI Impersonation",
+      "guidance_section": "Localhost Redirect URI Impersonation",
+      "guidance_lines": "836-866",
       "status": "partial",
       "adr": ["0004-closed-redirect-list"],
       "evidence": [
@@ -120,6 +145,8 @@
     {
       "id": "cimd-trust-policies",
       "title": "CIMD Trust Policies",
+      "guidance_section": "CIMD Trust Policies",
+      "guidance_lines": "867-888",
       "status": "partial",
       "adr": ["0004-closed-redirect-list"],
       "evidence": [
@@ -128,20 +155,26 @@
         "test_redirect_flow.py::test_panel_shows_the_cimd_document_host_full_list_and_dismisses_all"
       ],
       "gaps": [
-        "the allowlist is of return addresses, not of client_id domains; any HTTPS client_id may start a connection that the owner then sees"
+        "the allowlist is of return addresses, not of client_id domains; any HTTPS client_id whose metadata document passes FastMCP's validation may start a connection that the owner then sees",
+        "no test here asserts that the consent page highlights the host of an accepted client_id metadata document"
       ]
     },
     {
       "id": "scope-minimization",
       "title": "Scope Minimization",
-      "status": "covered",
+      "guidance_section": "Scope Minimization",
+      "guidance_lines": "889-1001",
+      "status": "partial",
       "adr": ["0002-consent-per-app-and-section"],
       "evidence": [
         "test_provider.py::test_make_provider_is_a_subclass_with_minimal_scope_and_ttl",
         "test_provider.py::test_token_carries_only_the_granted_sections_and_follows_changes",
         "test_provider.py::test_section_missing_from_the_grant_is_dropped"
       ],
-      "gaps": []
+      "gaps": [
+        "propose_fact, the one tool that writes (to the owner's review queue, never to the profile), is allowed by the same per-section grant as the reads: there is no separate scope, no WWW-Authenticate scope challenge before it and no elevation log",
+        "no test here asserts that a token carrying fewer scopes than requested is accepted (down-scoping tolerance)"
+      ]
     }
   ]
 }
