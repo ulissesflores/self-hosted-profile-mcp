@@ -143,6 +143,12 @@ ciascuna con il proprio DOI:
 | Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 
+> [!IMPORTANT]
+> La versione 1.0.0 dell'articolo contiene errori, elencati nell'errata del 22/12/2026 ([English](docs/ERRATA.md) ·
+> [Português (Brasil)](docs/pt-BR/ERRATA.md)): il protocollo non richiede il consenso prima del login del
+> proprietario, come invece afferma l'articolo, e alcune affermazioni vanno oltre le prove. Il risultato misurato
+> resta valido (153 e 459 senza la barriera, 0 e 0 con essa). Seguirà una versione corretta, la 1.1.0.
+
 ## Come citare
 
 Cita il software a partire da [CITATION.cff](CITATION.cff); il pulsante "Cite this repository" di GitHub legge lo stesso file.

@@ -97,6 +97,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 
 ## Informational (NOT hashed)
 
+- .bestpractices.json
 - .gitignore
 - .zenodo.json
 - CITATION.cff
@@ -162,6 +163,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - assets/figures/threats-pt-BR-light.svg
 - assets/figures/threats-pt-BR-paper.svg
 - codemeta.json
+- docs/ERRATA.md
 - docs/adr/0001-single-account-by-numeric-id.md
 - docs/adr/0002-consent-per-app-and-section.md
 - docs/adr/0003-denied-section-looks-nonexistent.md
@@ -199,6 +201,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - docs/mcp-in-8-lines/tiny_server.py
 - docs/measurements.md
 - docs/pain-points.md
+- docs/pt-BR/ERRATA.md
 - docs/self-hosting.md
 - docs/verifying.md
 - output/hash-chain.md

@@ -142,6 +142,12 @@ MCP pessoal*, publicado em quatro edições, cada uma com o seu DOI:
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
+> [!IMPORTANT]
+> A versão 1.0.0 do relatório tem erros, listados na errata de 22/12/2026 ([Português
+> (Brasil)](docs/pt-BR/ERRATA.md) · [English](docs/ERRATA.md)): o protocolo não exige o consentimento antes do login
+> do dono, ao contrário do que o relatório afirma, e algumas afirmações vão além da prova. O resultado medido continua valendo (153
+> e 459 sem o portão, 0 e 0 com ele). Uma versão corrigida, a 1.1.0, virá depois.
+
 ## Como citar
 
 Cite o software a partir do [CITATION.cff](CITATION.cff); o botão "Cite this repository" do GitHub lê o mesmo arquivo.
