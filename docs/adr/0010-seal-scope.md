@@ -18,7 +18,7 @@ The seal covers what *runs or decides behavior*: `src/`, `tests/`, `scripts/`, `
 
 It does not cover what *describes or certifies*: `docs/` (including the paper and the research trail),
 `assets/`, `timestamps/`, `output/`, every `README*`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`,
-`.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md` and `REPRODUCIBILITY.md`.
+`.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `REPRODUCIBILITY.md`.
 
 The two lists live in `make_provenance.py` (`INSIDE`, `OUTSIDE`). A test walks `git ls-files` and fails if any
 path is in neither list or in both, so a new file cannot silently escape the decision. Another test pins the

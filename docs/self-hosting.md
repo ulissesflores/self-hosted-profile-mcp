@@ -52,7 +52,7 @@ sudo useradd --system --home-dir /var/lib/profile-mcp --shell /usr/sbin/nologin 
 
 # The code (read-only for the service) and its dependencies. The server needs Python 3.13, which Ubuntu 24.04
 # and Debian 12 do not ship, so let uv download one into a folder the service user can read (NOT root's home).
-sudo git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git /opt/profile-mcp    # your fork or clone URL
+sudo git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git /opt/profile-mcp    # or your fork
 cd /opt/profile-mcp && sudo env UV_PYTHON_INSTALL_DIR=/opt/uv-python "$(command -v uv)" sync --frozen --no-dev
 sudo chmod -R a+rX /opt/uv-python /opt/profile-mcp
 sudo -u profile-mcp /opt/profile-mcp/.venv/bin/python -V     # must print Python 3.13.x, not "permission denied"

@@ -11,8 +11,8 @@
   ],
   "license": "mit",
   "access_right": "open",
-  "version": "1.0.0",
-  "publisher": "Codex Hash Research Laboratory",
+  "version": "1.0.0-rc1",
+  "imprint_publisher": "Codex Hash Research Laboratory",
   "keywords": ["model-context-protocol", "mcp", "consent", "self-hosted", "personal-data", "oauth"],
   "notes": "The software is released under the MIT License. The accompanying report, when published, is released under CC BY 4.0 in its own records."
 }

@@ -1,11 +1,15 @@
 # Hash chain
 
-`chain_hash`: `0149af28e0f55ead39b8c51b1500335118a3658a2e237841cb71e813b3dc9664`
+`chain_hash`: `0cff9e86c767f17260e23ebee9d4b8b1e38d2ef274198d4628b95ac23aa596be`
 
-SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 files). Recompute with `python3 make_provenance.py --verify`.
+SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
+- `3a931e048947c57d54c58b9e52661abe5031d6ac3e89a26dcab23aa43b3a63e8`  .github/ISSUE_TEMPLATE/bug_report.yml
+- `02ef2ea6124baaa3c3c3f79646335b39094ab72123c8b5f41d64372e3c7ac786`  .github/ISSUE_TEMPLATE/config.yml
+- `3748f0564c46a01744a69c4abfea691c7e54856d5f869ff3120e522cd346fd32`  .github/ISSUE_TEMPLATE/result_mismatch.yml
+- `0ae936bf2d965ca9452e154b9c0380f484597d9715db84a9135440bd97fc0b8c`  .github/PULL_REQUEST_TEMPLATE.md
 - `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
 - `d82e7756d95ad0488ce1a46c6af2e6122113f10d3b1949bbdb113092267462fd`  .github/requirements/fuzz.in
 - `159c09d0720cca8881fa02fd501011cbe58b8025a917c0e92f6c1df8cc91a18d`  .github/requirements/fuzz.txt
@@ -14,11 +18,12 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - `f48da076aa0e6aa89c10f7dfa885c3d084f61f788de6f723ba69979ab96b727f`  .github/workflows/scorecard.yml
 - `02e735b3dfe1c32833eb550b7ff8ffa17f5f2bc3fa1e7bae61a8f5a3883ce398`  .python-version
 - `f8fd78c9667c8a71a48a4f2e3c3f1b55c1585834c8f50e60300ea2c0b69c000a`  LICENSE
+- `d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744`  LICENSES/CC-BY-4.0.txt
 - `f8fd78c9667c8a71a48a4f2e3c3f1b55c1585834c8f50e60300ea2c0b69c000a`  LICENSES/MIT.txt
 - `892907fcbd44af2a06a95337ee2c4d4b8bf6de71dde3d49ceb4c48b2b6f1824b`  ablation/no-owner-gate.patch
 - `c6416e22c711b1f602d644d5f8e89109b5347d0ab69f05b82aa3984cf00b7cd2`  colab/replication.ipynb
 - `6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7`  data/fuzz.json
-- `0778e586e23e5947af385c2367ef0ca49b594d221398094040e05b469a1bd189`  data/paper_numbers.json
+- `c3eaab331c0b195e8a5c2d3a4abe5663aeffc0ec7fb209816fba98edbfb14b8c`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
 - `06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404`  data/surface.json
 - `05c213b77585f5410e844ed80e8df2d639ed512cb9783cf6c7bb8929df3acf90`  data/threat-matrix.json
@@ -36,7 +41,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - `c36cdf0c7e5563976b9f5b39e9e8fd8d2529444ac9c594051da1da58c41c92b2`  examples/profile/05-preferences.md
 - `82a8d03e938a68a7b993c4b097477aa6c565f97c4b288639b68c2d1e7e4bef28`  fuzz/run.py
 - `4179e10b609d045d33beb2dc9b9f2649da8e2915e7611dc0b51136f8b269bde7`  fuzz/targets.py
-- `4e45c6bd7bf108b9530c2fbd2138bbdcd985725fdd25af7d967badea00f7636b`  make_provenance.py
+- `23f47e3bde2c687eb120d4cafe1bd9953a36e6e42a119b15051095c8a6aa07ec`  make_provenance.py
 - `552c7abfbb101fa653645f487a0fa518eab631e75477a97091b020b00dec4c42`  pyproject.toml
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
@@ -74,7 +79,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `22c8d0b8b89776db87628bd7f81beec930b2912cbe1a478d4b27cd845f02cd61`  tests/test_metadata.py
+- `a68674448fd7926849cbc8cca6e150092fc98f747d65b14522316e082eb94012`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
@@ -85,7 +90,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - `4e7caed49627e463936651c881a81d9fec4daa376db82cf5209c44ea7e87e97e`  tests/test_redirect_flow.py
 - `0bb69adf0fd2b6360cd368a4218f312a7183c6e35a619cf33f9d1f81d48d5244`  tests/test_redirects.py
 - `7517e05fb1d5e0e59fc746023b330c479fed4fea781cecda7e37c037877bb588`  tests/test_routes.py
-- `3a5381f1626e16a99f68c65d89caf437adf214549bf9871322a5b57337141465`  tests/test_seal.py
+- `a011458a807df1bca045ffb562a8b1403de41d3c5e66604b35a331d3b9ae3d8d`  tests/test_seal.py
 - `b9dd1c74d7c7c66c2a9af5c254c50d280518ab40d8f79ee21e3484f9538698c8`  tests/test_server.py
 - `2a28015bf158ef20f72366f6541747be0b385067434a373c177d06911dc37b76`  tests/test_version.py
 - `90dd06de1fc2c2226153f17e0071e87e9d24fc1553be2e34b88c382a91da97a4`  uv.lock
@@ -95,6 +100,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - .gitignore
 - .zenodo.json
 - CITATION.cff
+- CODE_OF_CONDUCT.md
 - CONTRIBUTING.md
 - NOTICE
 - README.es.md
@@ -169,6 +175,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - docs/adr/0011-licenses-mit-code-cc-by-documents.md
 - docs/adr/0012-scorecard-limits-of-a-solo-project.md
 - docs/adr/0013-paper-numbers-and-declared-ablation.md
+- docs/adr/0014-community-health-files-and-a-private-conduct-channel.md
 - docs/adr/README.md
 - docs/architecture.md
 - docs/assets/architecture-dark.svg
@@ -179,6 +186,14 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (83 fi
 - docs/assets/mcp-layers-dark.svg
 - docs/assets/mcp-layers-light.svg
 - docs/browser-walk-2026-12-21.md
+- docs/community/CODE_OF_CONDUCT.es.md
+- docs/community/CODE_OF_CONDUCT.he.md
+- docs/community/CODE_OF_CONDUCT.it.md
+- docs/community/CODE_OF_CONDUCT.pt-BR.md
+- docs/community/CONTRIBUTING.es.md
+- docs/community/CONTRIBUTING.he.md
+- docs/community/CONTRIBUTING.it.md
+- docs/community/CONTRIBUTING.pt-BR.md
 - docs/how-mcp-works.html
 - docs/how-mcp-works.md
 - docs/mcp-in-8-lines/tiny_server.py

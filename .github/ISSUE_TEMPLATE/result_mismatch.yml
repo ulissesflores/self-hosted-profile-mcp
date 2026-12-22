@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
+# SPDX-License-Identifier: MIT
+name: A number or a reading does not match
+description: A figure, a sentence or a table disagrees with the data, a source or another part of the repository.
+title: "[claim] "
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The file and line, or the edition and section of the paper.
+    validations:
+      required: true
+  - type: textarea
+    id: says
+    attributes:
+      label: What it says
+    validations:
+      required: true
+  - type: textarea
+    id: should
+    attributes:
+      label: What the data or the source support
+      description: Give the file that produced the number, or the source with its date. Every number the report cites is listed in `data/paper_numbers.json` and checked by `scripts/verify_paper_numbers.py`.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How you checked
+      description: A command and its output is best.
+      render: shell
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Checks
+      options:
+        - label: I did not paste any secret, token or personal data
+          required: true

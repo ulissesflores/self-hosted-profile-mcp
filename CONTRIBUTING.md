@@ -1,12 +1,14 @@
 # Contributing
 
+**English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
+
 Thanks for looking. This is a small project with a narrow goal: one person's profile, served safely to AI apps.
 Changes that keep it small and keep the guarantees in the README true are the easiest to accept.
 
 ## Set up
 
 ```bash
-git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git && cd self-hosted-profile-mcp
+git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git && cd self-hosted-profile-mcp
 uv sync
 uv run pytest -q
 uv run ruff check .
@@ -48,3 +50,5 @@ you can (see [docs/verifying.md](docs/verifying.md)).
 ## Security
 
 Do not open public issues for vulnerabilities; see [SECURITY.md](SECURITY.md).
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).

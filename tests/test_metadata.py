@@ -79,3 +79,24 @@ def test_an_open_archive_record_carries_exactly_the_licence_note():
     """Require, once ``access_right`` is ``open``, the licence note word for word, matching ``NOTICE``."""
     if ZENODO["access_right"] == "open":
         assert ZENODO["notes"] == LICENCE_NOTE
+
+
+def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
+    """Name the publisher under ``imprint_publisher``, the key the archive maps to the record's publisher.
+
+    The archive ignores a top-level ``publisher`` key in ``.zenodo.json``, so a record built from it would carry
+    the archive's default publisher instead of the laboratory.
+    """
+    assert ZENODO.get("imprint_publisher") == "Codex Hash Research Laboratory"
+    assert "publisher" not in ZENODO
+
+
+def test_the_release_candidate_version_is_dropped_once_the_citation_carries_a_doi():
+    """Allow ``-rc1`` in ``.zenodo.json`` only before the citation files carry a DOI.
+
+    The release candidate is archived first to obtain the DOI; the final release adds that DOI to the citation
+    files, and from then on the archive record must carry the package version itself.
+    """
+    citation_text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    if "10.5281/zenodo." in citation_text or CFF.get("identifiers") or CFF.get("doi"):
+        assert ZENODO["version"] == VERSION

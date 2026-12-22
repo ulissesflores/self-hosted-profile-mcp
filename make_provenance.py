@@ -70,6 +70,7 @@ OUTSIDE = (
     "NOTICE",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
     "REPRODUCIBILITY.md",
 )
 

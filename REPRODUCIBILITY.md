@@ -24,20 +24,18 @@ Some facts cannot be re-derived, only checked against a record made at the time:
 
 | Evidence | What it proves | How to check |
 |---|---|---|
-| OpenTimestamps and RFC 3161 stamps in `timestamps/` | The `chain_hash` existed no later than the stamp | `ots verify`, `openssl ts -verify` (see [docs/verifying.md](docs/verifying.md)) |
-| Signed tag and signed commits | The maintainer made them | `git verify-tag`, `git log --show-signature` |
-| Release assets with a build attestation | The wheel and sdist were built by this repository's CI from the tagged commit | `gh attestation verify` |
+| Signed commits and tags | The maintainer made them | `git log --show-signature`, `git verify-tag` (see [docs/verifying.md](docs/verifying.md)) |
+| Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; the CI records one on every push to `main` | `gh attestation verify` |
 
 ## Two ways to check
 
 - **Track 1 (light, minutes):** `uv sync --frozen && uv run pytest -q`, or open `colab/replication.ipynb` in Google
-  Colab, which clones the tagged version and recomputes the seal by itself.
-- **Track 2 (full):** Track 1, then the seal-2 checks above on a downloaded release.
+  Colab, which clones the reference set in its first cell (a tag or a commit) and recomputes the seal by itself.
+- **Track 2 (full):** Track 1, then the seal-2 checks above on the commit and the build files you downloaded.
 
 ## What cannot be re-run
 
-- The timestamps and attestations depend on external services (Bitcoin, a timestamping authority, GitHub). You
-  verify the record; you do not repeat the event.
+- The build attestations depend on GitHub's attestation service. You verify the record; you do not repeat the event.
 - The real sign-in with GitHub and with an AI app needs your own accounts and a live server. The test suite
   exercises the same code paths with a stub identity provider; it does not call GitHub.
 - Two manual walk-throughs in a real browser (the second with a simulated sign-in) found and then confirmed the

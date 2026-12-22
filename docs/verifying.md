@@ -9,8 +9,8 @@ run is what is published, using standard tools and no trust in this document.
 | Checksums | The files of a checkout are byte-for-byte the recorded ones; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
 | Paper numbers | Every number the technical note cites is read from a committed measurement, and the scripts reproduce it | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
-| Build attestation | A release file was built by this repository's CI from a given commit | `gh attestation verify <file> --repo <owner>/<repo>` |
-| Signed commits | The maintainer made them (tags will be signed too once a release exists) | `git log --show-signature` |
+| Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded on every push to `main`) | `gh attestation verify <file> --repo <owner>/<repo>` |
+| Signed commits and tags | The maintainer made them | `git log --show-signature`, `git verify-tag <tag>` |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
 | Repository hygiene | Pinned actions, minimal permissions, dependency updates | the [OpenSSF Scorecard](https://securityscorecards.dev/) of the repository |
 
@@ -38,7 +38,7 @@ to the workflow run and commit that produced it.
 gh attestation verify dist/self_hosted_profile_mcp-<version>-py3-none-any.whl --repo <owner>/<repo>
 ```
 
-## Signed commits (and tags, later)
+## Signed commits and tags
 
 Commits are signed with an SSH key. GitHub marks them "Verified" when the matching public key is registered as
 a signing key on the maintainer's account, and lists those keys at
@@ -54,8 +54,7 @@ git config gpg.ssh.allowedSignersFile ./allowed_signers
 git log --show-signature -1
 ```
 
-There are no tags yet. When the first release is cut, its tag will be a signed annotated tag and
-`git verify-tag <tag>` will check it the same way.
+Release tags are signed annotated tags, made with the same key; `git verify-tag <tag>` checks one the same way.
 
 ## Reproducible tests, pinned dependencies
 
