@@ -134,7 +134,7 @@ def test_denied_is_indistinguishable_from_nonexistent(granted: list[str], names:
     )
 )
 def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
-    """Whatever files sit in the folder, only ``NN-slug.md`` regular files are ever listed."""
+    """Whatever files sit in the folder, only ``NN-slug.md`` regular files are listed, and no other name appears."""
     import re
 
     rule = re.compile(r"[0-9]{2}-[a-z0-9][a-z0-9-]*")
@@ -150,4 +150,5 @@ def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
         for name in store.list_sections():
             assert rule.fullmatch(name), name
         for name in SECTIONS:
-            assert name not in store.list_sections()
+            if name not in files:  # a section is listed only when its file was written
+                assert name not in store.list_sections()

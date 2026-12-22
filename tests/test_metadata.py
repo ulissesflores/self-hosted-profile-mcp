@@ -123,10 +123,12 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
 
     def bare(value: str) -> str:
         """Strip the resolver prefix from a DOI, after decoding a percent-encoded resolver path."""
-        value = urllib.parse.unquote(value.strip()).lower()
-        for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:"):
-            value = value.removeprefix(prefix)
-        return value.strip()
+        value = value.strip()
+        url = urllib.parse.urlsplit(value)
+        if url.scheme in ("http", "https") and (url.hostname or "") in ("doi.org", "dx.doi.org"):
+            value = url.path.lstrip("/")  # any port, any case of the host
+        value = urllib.parse.unquote(value).lower()
+        return value.removeprefix("doi:").strip()
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""

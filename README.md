@@ -143,7 +143,7 @@ Cite the software from [CITATION.cff](CITATION.cff); GitHub's "Cite this reposit
 ## How to contribute
 
 Start with the contributing guide ([English](CONTRIBUTING.md) · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)): set up, tests first, the guarantees a change must keep, and the
-checks a pull request runs. Issues and pull requests use the forms in `.github/`. Participation follows the
+checks a pull request runs. Issue reports use the forms in `.github/ISSUE_TEMPLATE/`, and pull requests the template in `.github/`. Participation follows the
 Code of Conduct ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [Español](docs/community/CODE_OF_CONDUCT.es.md) · [Italiano](docs/community/CODE_OF_CONDUCT.it.md) · [עברית](docs/community/CODE_OF_CONDUCT.he.md)). Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) explains.
 
 ## License

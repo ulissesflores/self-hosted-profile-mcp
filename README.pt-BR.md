@@ -144,7 +144,7 @@ Cite o software a partir do [CITATION.cff](CITATION.cff); o botão "Cite this re
 ## Como contribuir
 
 Comece pelo guia de contribuição ([English](CONTRIBUTING.md) · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)): preparação, testes primeiro, as garantias que uma mudança precisa
-manter e as checagens que um pull request roda. Issues e pull requests usam os formulários de `.github/`. A
+manter e as checagens que um pull request roda. Issues usam os formulários de `.github/ISSUE_TEMPLATE/`, e pull requests o modelo de `.github/`. A
 participação segue o Código de Conduta ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [Español](docs/community/CODE_OF_CONDUCT.es.md) · [Italiano](docs/community/CODE_OF_CONDUCT.it.md) · [עברית](docs/community/CODE_OF_CONDUCT.he.md)). Vulnerabilidades se
 reportam em privado, como explica o [SECURITY.md](SECURITY.md).
 

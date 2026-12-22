@@ -144,7 +144,7 @@ Cita il software a partire da [CITATION.cff](CITATION.cff); il pulsante "Cite th
 ## Come contribuire
 
 Parti dalla guida per contribuire ([English](CONTRIBUTING.md) · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)): preparazione, prima i test, le garanzie che una modifica deve
-mantenere e i controlli che una pull request esegue. Issue e pull request usano i moduli in `.github/`. La
+mantenere e i controlli che una pull request esegue. Le issue usano i moduli in `.github/ISSUE_TEMPLATE/`, e le pull request il modello in `.github/`. La
 partecipazione segue il Codice di Condotta ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [Español](docs/community/CODE_OF_CONDUCT.es.md) · [Italiano](docs/community/CODE_OF_CONDUCT.it.md) · [עברית](docs/community/CODE_OF_CONDUCT.he.md)). Le vulnerabilità si
 segnalano in privato, come spiega [SECURITY.md](SECURITY.md).
 

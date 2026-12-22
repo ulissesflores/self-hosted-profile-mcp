@@ -144,8 +144,8 @@ Cita el software a partir de [CITATION.cff](CITATION.cff); el botón "Cite this 
 ## Cómo contribuir
 
 Empieza por la guía de contribución ([English](CONTRIBUTING.md) · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)): preparación, pruebas primero, las garantías que un cambio debe
-mantener y las comprobaciones que ejecuta un pull request. Las issues y los pull requests usan los formularios
-de `.github/`. La participación sigue el Código de Conducta ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [Español](docs/community/CODE_OF_CONDUCT.es.md) · [Italiano](docs/community/CODE_OF_CONDUCT.it.md) · [עברית](docs/community/CODE_OF_CONDUCT.he.md)). Las
+mantener y las comprobaciones que ejecuta un pull request. Las issues usan los formularios de
+`.github/ISSUE_TEMPLATE/`, y los pull requests la plantilla de `.github/`. La participación sigue el Código de Conducta ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [Español](docs/community/CODE_OF_CONDUCT.es.md) · [Italiano](docs/community/CODE_OF_CONDUCT.it.md) · [עברית](docs/community/CODE_OF_CONDUCT.he.md)). Las
 vulnerabilidades se informan en privado, como explica [SECURITY.md](SECURITY.md).
 
 ## Licencia

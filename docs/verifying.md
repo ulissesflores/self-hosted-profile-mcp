@@ -10,7 +10,7 @@ run is what is published, using standard tools and no trust in this document.
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
 | Paper numbers | Every number registered in `data/paper_numbers.json` matches its source: a value in a committed data file, or the live test count from `pytest --collect-only`; `--rerun` reruns the measurement scripts | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
 | Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo> --source-digest <commit> --signer-workflow <owner>/<repo>/.github/workflows/ci.yml` ([how](#build-attestation)) |
-| Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag <tag>` |
+| Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag <tag>` ([for a release](#build-attestation)) |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
 | Repository hygiene | Pinned actions, minimal permissions, dependency updates | the [OpenSSF Scorecard](https://securityscorecards.dev/) of the repository |
 
@@ -46,8 +46,8 @@ accepts the tag only if the maintainer's SSH key signed it, with the `allowed_si
 
 ```bash
 set -e                                   # stop at the first check that fails
-git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag <tag> 2>&1 \
-  | grep 'Good "git" signature for repo-signer with'
+git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag <tag> > verify-tag.log 2>&1
+grep 'Good "git" signature for repo-signer with' verify-tag.log   # the key listed as repo-signer
 COMMIT=$(git rev-parse '<tag>^{commit}')
 WHEEL=(dist/*.whl); SDIST=(dist/*.tar.gz)
 if ! { [ ${#WHEEL[@]} -eq 1 ] && [ -f "${WHEEL[0]}" ] && [ ${#SDIST[@]} -eq 1 ] && [ -f "${SDIST[0]}" ]; }; then
