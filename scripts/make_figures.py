@@ -63,8 +63,8 @@ TEXT = {
         "Description tokens read: {c} of {t}, {d} of {t}.",
         "profiles": "{k} random profiles, fixed seeds. Page checked without any cookie.",
         "threats_title": "The eleven threats of the MCP security page, against this project",
-        "threats_sub": "{c} covered by tests, {p} partly, {i} left to the framework, {o} for clients or other setups. "
-        "Revision {rev}, read {date}.",
+        "threats_sub": "{c} covered by tests, {p} partly, {i} left to the framework, {o} for clients or other setups.",
+        "threats_rev": "Revision {rev}, read {date}.",
         "status": {
             "covered": "covered",
             "partial": "partial",
@@ -92,7 +92,8 @@ TEXT = {
         "profiles": "{k} perfis aleatórios, sementes fixas. Página conferida sem nenhum cookie.",
         "threats_title": "As onze ameaças do guia de segurança do MCP, diante deste projeto",
         "threats_sub": "{c} cobertas por testes, {p} em parte, {i} do arcabouço, {o} de clientes ou de outros "
-        "cenários. Revisão {rev}, lida em {date}.",
+        "cenários.",
+        "threats_rev": "Revisão {rev}, lida em {date}.",
         "status": {
             "covered": "coberta",
             "partial": "parcial",
@@ -133,7 +134,8 @@ TEXT = {
         "profiles": "{k} perfiles aleatorios, semillas fijas. Página comprobada sin ninguna cookie.",
         "threats_title": "Las once amenazas de la guía de seguridad de MCP, frente a este proyecto",
         "threats_sub": "{c} cubiertas por pruebas, {p} en parte, {i} del framework, {o} de clientes u otros "
-        "escenarios. Revisión {rev}, leída el {date}.",
+        "escenarios.",
+        "threats_rev": "Revisión {rev}, leída el {date}.",
         "status": {
             "covered": "cubierta",
             "partial": "parcial",
@@ -174,7 +176,8 @@ TEXT = {
         "profiles": "{k} profili casuali, semi fissi. Pagina controllata senza alcun cookie.",
         "threats_title": "Le undici minacce della guida di sicurezza di MCP, rispetto a questo progetto",
         "threats_sub": "{c} coperte da test, {p} in parte, {i} del framework, {o} dei client o di altre "
-        "configurazioni. Revisione {rev}, letta il {date}.",
+        "configurazioni.",
+        "threats_rev": "Revisione {rev}, letta il {date}.",
         "status": {
             "covered": "coperta",
             "partial": "parziale",
@@ -224,6 +227,15 @@ def _text(x: float, y: float, s: str, fill: str, size: int = 14, anchor: str = "
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" fill="{fill}" font-size="{size}" text-anchor="{anchor}" '
         f'font-weight="{weight}">{escape(s)}</text>'
+    )
+
+
+def _text_lines(x: float, y: float, lines: list[str], fill: str, size: int = 13, leading: int = 19) -> str:
+    """Return one ``<text>`` element whose ``lines`` are stacked ``leading`` pixels apart, each its own ``<tspan>``."""
+    spans = " ".join(f'<tspan x="{x:.1f}" y="{y + leading * k:.1f}">{escape(s)}</tspan>' for k, s in enumerate(lines))
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}" fill="{fill}" font-size="{size}" text-anchor="start" '
+        f'font-weight="400">{spans}</text>'
     )
 
 
@@ -306,22 +318,16 @@ def threats(lang: str, theme: str) -> str:
     rows = matrix["threats"]
     w, h = 800, 130 + 30 * len(rows)
     body = [] if theme == "paper" else [_text(30, 38, T["threats_title"], c["ink"], 18, weight="600")]
-    body += [
-        _text(
-            30,
-            62,
-            T["threats_sub"].format(
-                c=n["covered"],
-                p=n["partial"],
-                i=n["inherited"],
-                o=n["out_of_scope"],
-                rev=n["protocol_revision"],
-                date=n["consulted"],
-            ),
-            c["mute"],
-            13,
-        ),
-    ]
+    fields = dict(
+        c=n["covered"],
+        p=n["partial"],
+        i=n["inherited"],
+        o=n["out_of_scope"],
+        rev=n["protocol_revision"],
+        date=n["consulted"],
+    )
+    sub = [T["threats_sub"].format(**fields), T["threats_rev"].format(**fields)]
+    body.append(_text_lines(30, 54, sub, c["mute"]))
     for i, t in enumerate(rows):
         y = 100 + 30 * i
         col = STATUS_COLOR[theme][t["status"]]
@@ -332,21 +338,7 @@ def threats(lang: str, theme: str) -> str:
         k = len(t["evidence"])
         if k:
             body.append(_text(w - 30, y, T["tests"].format(n=k), c["mute"], 13, "end"))
-    return _svg(
-        w,
-        h,
-        c,
-        T["threats_title"],
-        T["threats_sub"].format(
-            c=n["covered"],
-            p=n["partial"],
-            i=n["inherited"],
-            o=n["out_of_scope"],
-            rev=n["protocol_revision"],
-            date=n["consulted"],
-        ),
-        body,
-    )
+    return _svg(w, h, c, T["threats_title"], " ".join(sub), body)
 
 
 def render_all() -> dict[str, str]:

@@ -3,7 +3,7 @@
 <desc id="d">2 coperte da test, 4 in parte, 2 del framework, 3 dei client o di altre configurazioni. Revisione 2026-07-28, letta il 2026-12-21.</desc>
 <rect width="800" height="460" rx="14" fill="#ffffff"/>
 <text x="30.0" y="38.0" fill="#1b1f27" font-size="18" text-anchor="start" font-weight="600">Le undici minacce della guida di sicurezza di MCP, rispetto a questo progetto</text>
-<text x="30.0" y="62.0" fill="#4d5766" font-size="13" text-anchor="start" font-weight="400">2 coperte da test, 4 in parte, 2 del framework, 3 dei client o di altre configurazioni. Revisione 2026-07-28, letta il 2026-12-21.</text>
+<text x="30.0" y="54.0" fill="#4d5766" font-size="13" text-anchor="start" font-weight="400"><tspan x="30.0" y="54.0">2 coperte da test, 4 in parte, 2 del framework, 3 dei client o di altre configurazioni.</tspan> <tspan x="30.0" y="73.0">Revisione 2026-07-28, letta il 2026-12-21.</tspan></text>
 <line x1="30" y1="110" x2="770" y2="110" stroke="#c6ccd6"/>
 <circle cx="42" cy="95" r="6" fill="#b45309"/>
 <text x="60.0" y="100.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Confused deputy</text>
