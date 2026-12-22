@@ -1,8 +1,10 @@
 # Measurements behind the technical note
 
-Every number the note quotes is produced by a script in [`scripts/`](../scripts), written to a file in
-[`data/`](../data), and listed in [`data/paper_numbers.json`](../data/paper_numbers.json). Nothing is typed by
-hand. The reasoning is in [ADR 0013](adr/0013-paper-numbers-and-declared-ablation.md).
+Every number listed in [`data/paper_numbers.json`](../data/paper_numbers.json), with two exceptions, is produced by
+a script in [`scripts/`](../scripts) and written to a file in [`data/`](../data). The exceptions are the test count,
+which pytest's collection gives, and the number of related projects and documents: their list,
+[`data/prior-art.json`](../data/prior-art.json), was compiled by hand, and the verifier only counts its rows.
+The reasoning is in [ADR 0013](adr/0013-paper-numbers-and-declared-ablation.md).
 
 | Question | Script | Output | What it does |
 |---|---|---|---|
