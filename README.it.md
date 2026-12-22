@@ -9,6 +9,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
 ![test: 425](https://img.shields.io/badge/tests-425-0f766e)
@@ -109,7 +110,8 @@ puoi eseguire, i messaggi JSON e il login qui sopra, passo dopo passo. Il proget
 Le versioni e le build devono poter essere verificate da chiunque: vedi [docs/verifying.md](docs/verifying.md)
 per il file dei checksum, commit firmati, l'attestazione di build e il controllo di licenza REUSE. I commit e i tag
 di versione del maintainer sono firmati con una chiave SSH; i commit di squash che GitHub crea quando unisce una
-pull request portano la firma di GitHub.
+pull request portano la firma di GitHub. Ogni versione è archiviata su Zenodo con il DOI concetto
+[10.5281/zenodo.25531596](https://doi.org/10.5281/zenodo.25531596), che porta sempre alla versione più recente.
 
 ```bash
 uv run pytest -q                 # la suite, con le guardie di privacy e dei numeri
@@ -137,6 +139,7 @@ Cita il software a partire da [CITATION.cff](CITATION.cff); il pulsante "Cite th
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
   version = {1.0.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
 }
 ```

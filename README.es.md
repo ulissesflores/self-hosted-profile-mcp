@@ -9,6 +9,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
 ![pruebas: 425](https://img.shields.io/badge/tests-425-0f766e)
@@ -109,7 +110,8 @@ que puedes ejecutar, los mensajes JSON y el inicio de sesión de arriba, paso a 
 Las versiones y los builds deben poder ser comprobados por cualquiera: consulta [docs/verifying.md](docs/verifying.md)
 para el archivo de checksums, commits firmados, atestación de build y la comprobación de licencias REUSE. Los
 commits y las etiquetas de versión del mantenedor se firman con una clave SSH; los commits de squash que GitHub
-crea al fusionar un pull request llevan la firma del propio GitHub.
+crea al fusionar un pull request llevan la firma del propio GitHub. Cada versión se archiva en Zenodo bajo el DOI concepto
+[10.5281/zenodo.25531596](https://doi.org/10.5281/zenodo.25531596), que lleva siempre a la versión más reciente.
 
 ```bash
 uv run pytest -q                 # la suite, con las guardas de privacidad y de números
@@ -137,6 +139,7 @@ Cita el software a partir de [CITATION.cff](CITATION.cff); el botón "Cite this 
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
   version = {1.0.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
 }
 ```

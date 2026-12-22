@@ -9,6 +9,7 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![License: MIT](https://img.shields.io/badge/license-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
 ![tests: 425](https://img.shields.io/badge/tests-425-0f766e)
@@ -108,7 +109,8 @@ run, the JSON messages, and the login above step by step. The design is in
 Releases and builds are meant to be checkable by anyone: see [docs/verifying.md](docs/verifying.md) for the
 checksums file, signed commits, build attestations and the REUSE license check. The maintainer's commits and release
 tags are signed with an SSH key; the squash commits GitHub creates when it merges a pull request carry GitHub's
-own signature.
+own signature. Each release is archived on Zenodo under the concept DOI
+[10.5281/zenodo.25531596](https://doi.org/10.5281/zenodo.25531596), which resolves to the latest version.
 
 ```bash
 uv run pytest -q                 # the suite, including the privacy and brand-number guards
@@ -136,6 +138,7 @@ Cite the software from [CITATION.cff](CITATION.cff); GitHub's "Cite this reposit
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
   version = {1.0.0},
   year    = {2026},
+  doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
 }
 ```

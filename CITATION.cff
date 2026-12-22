@@ -10,6 +10,14 @@ abstract: >-
   Codex Hash Research Report 2026-12,
   a report of the Codex Hash Research Laboratory.
 version: 1.0.0
+doi: 10.5281/zenodo.25531596
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25531596
+    description: "Concept DOI: all versions; resolves to the latest one."
+  - type: doi
+    value: 10.5281/zenodo.25531597
+    description: "Version DOI of the release candidate v1.0.0-rc1."
 license: MIT
 repository-code: "https://github.com/ulissesflores/self-hosted-profile-mcp"
 url: "https://github.com/ulissesflores/self-hosted-profile-mcp"
