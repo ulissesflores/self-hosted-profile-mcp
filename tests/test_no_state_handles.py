@@ -7,9 +7,9 @@ tool result, and takes it back as a tool argument. These tests pin the premise t
 call that threat out of scope for this server: every argument of every tool is data the caller already has (a
 section name, a section and a fact to propose), and the server keeps nothing between two calls to look a handle up.
 
-Argument names and descriptions are only labels, so two more tests follow the values. Every value a tool returns is
-sent back in every argument of every tool and must be treated exactly as a made-up value of the same shape; the last
-test plants a pair of tools that do exchange a handle and shows that the probe catches it.
+Argument names and descriptions are only labels, so two more tests follow the values. Every string of
+four or more characters in the text a tool returns, section names aside, is sent back in every argument of every tool
+and must be treated exactly as a made-up value of the same shape; shorter strings are not tried. The last test plants a pair of tools that do exchange a handle and shows that the probe catches it.
 """
 
 import asyncio
@@ -121,7 +121,7 @@ async def _values_taken_back(srv) -> set[tuple[str, str]]:
 
 
 async def test_no_tool_takes_back_a_value_another_tool_returned(dirs):
-    """Send every returned value to every argument: none opens anything a made-up value would not."""
+    """Send each string of four or more characters found in a result to every argument: none opens anything new."""
     assert await _values_taken_back(_server(dirs)) == set()
 
 

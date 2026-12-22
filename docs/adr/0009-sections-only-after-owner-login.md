@@ -59,7 +59,8 @@ at the code exchange, where the numeric id is checked again.
   silently when GitHub already trusts the app, as a link to `/consent?txn_id=<id>` did before; the same-origin
   rule above is what stops a foreign site from starting that login. What protects the profile is that nothing is drawn or granted without the owner's session, and that the numeric id is checked
   again at the code exchange.
-- Only one sign-in can be in flight per browser (one signed state cookie): opening a second connection while the
-  first is waiting at GitHub makes the first callback fail; start the connection again from the app.
+- Only one owner sign-in to the panel can be pending per browser (one signed state cookie): starting a second one
+  while the first is waiting at GitHub makes the first callback fail; start the connection again from the app. The
+  app's own login, after the approval, is not limited this way: FastMCP keeps one cookie per transaction.
 - The panel session (20 minutes) now also gates the consent screen. It does not grant any access to the
   profile by itself.

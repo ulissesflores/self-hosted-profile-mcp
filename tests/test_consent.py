@@ -192,6 +192,31 @@ async def test_unexpected_framework_page_fails_closed(stack, monkeypatch):
     assert r.status_code == 500 and "Approve" not in r.text and "Consent screen unavailable" in r.text
 
 
+async def test_a_request_that_expires_while_the_page_is_built_fails_closed(stack, monkeypatch):
+    """If the pending request is gone once FastMCP has drawn its page, answer an error, not that page without boxes."""
+    from fastmcp.server.auth.providers.github import GitHubProvider
+
+    real = GitHubProvider._show_consent_page
+    drawn = []
+
+    async def expires(self, request):
+        """Draw the framework's real page and then lose the pending request, as an expiry at that instant would."""
+        resp = await real(self, request)
+        drawn.append(resp.body.decode())
+        await self._transaction_store.delete(key="t1")
+        return resp
+
+    prov, app = stack
+    await new_txn(prov)
+    monkeypatch.setattr(GitHubProvider, "_show_consent_page", expires)
+    async with app.router.lifespan_context(app):
+        async with http(app) as c:
+            await owner_login(c)
+            r = await c.get("/consent", params={"txn_id": "t1"})
+    assert 'value="approve"' in drawn[0]  # the page that must not get out was really there
+    assert r.status_code == 400 and 'value="approve"' not in r.text and "expired" in r.text
+
+
 async def test_page_has_unticked_boxes_and_domain(stack):
     """Draw every section box unticked and show the return domain."""
     prov, app = stack

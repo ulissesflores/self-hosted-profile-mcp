@@ -53,5 +53,5 @@
 <circle cx="42" cy="395" r="6" fill="#fbbf24"/>
 <text x="60.0" y="400.0" fill="#e6e8ec" font-size="14" text-anchor="start" font-weight="400">Minimizzazione dell&#x27;ambito</text>
 <text x="560.0" y="400.0" fill="#fbbf24" font-size="14" text-anchor="start" font-weight="600">parziale</text>
-<text x="770.0" y="400.0" fill="#a3acb9" font-size="13" text-anchor="end" font-weight="400">3 test</text>
+<text x="770.0" y="400.0" fill="#a3acb9" font-size="13" text-anchor="end" font-weight="400">4 test</text>
 </svg>

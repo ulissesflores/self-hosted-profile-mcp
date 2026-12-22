@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![test: 429](https://img.shields.io/badge/tests-429-0f766e)
+![test: 432](https://img.shields.io/badge/tests-432-0f766e)
 ![server MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18493/badge)](https://www.bestpractices.dev/projects/18493)
@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0 sezioni spuntate di default; 4 strumenti, tutti filtrati dal permesso dell'app; 4 indirizzi di ritorno integrati; 429 test" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0 sezioni spuntate di default; 4 strumenti, tutti filtrati dal permesso dell'app; 4 indirizzi di ritorno integrati; 432 test" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 ## Perché esiste: sei problemi, e il pezzo che risolve ciascuno
@@ -62,7 +62,7 @@ che l'app non ha ricevuto risponde esattamente come una sezione che non esiste.
 ```bash
 git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 429 passed
+uv run pytest -q          # 432 passed
 uv run python examples/demo.py
 ```
 
@@ -122,7 +122,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # ogni file dichiara la lice
 
 ```text
 src/profile_mcp/      il server (nucleo, permessi, ritorni, pannello, schermata di consenso, MCP locale)
-tests/                429 test, inclusi quelli che bloccano gli agganci di FastMCP e gli esempi della documentazione
+tests/                432 test, inclusi quelli che bloccano gli agganci di FastMCP e gli esempi della documentazione
 docs/                 problemi, come funziona MCP, architettura, self-hosting, verifica, adr/
 deploy/               unit di systemd, frammenti nginx, modello del file di ambiente
 examples/             un profilo di esempio generico, descrizioni, un file sensibile locale, una demo offline

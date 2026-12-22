@@ -173,6 +173,9 @@ mudança de classificação se mantém.
 ### O que a versão 1.1.0 do software muda
 
 Os dois testes que os itens 6 e 7 anunciam estão em `tests/test_token_audience.py` e `tests/test_no_state_handles.py`.
+Item 18, Seção 3.2: se o pedido expira enquanto a página é montada, o servidor agora responde com um erro, e não com
+aquela página. Aprovar a página não concedia nada, porque uma aprovação sem seção marcada é recusada. Item 18, Tabela 2:
+`tests/test_grant_per_call.py` segue um token numa ferramenta enquanto a concessão dele é reduzida e depois revogada.
 
 ## Fontes
 

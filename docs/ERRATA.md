@@ -170,6 +170,10 @@ so the reason given for the change of status stands.
 ### What version 1.1.0 of the software changes
 
 The two tests that items 6 and 7 announce are in `tests/test_token_audience.py` and `tests/test_no_state_handles.py`.
+For item 18, Section 3.2: if the request expires while the page is being built, the server now answers with an error
+instead of that page. Approving the page granted nothing, because an approval without a ticked section is refused. For
+item 18, Table 2: `tests/test_grant_per_call.py` follows one token through one tool while its grant is narrowed and then
+revoked.
 
 ## Sources
 

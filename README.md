@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![License: MIT](https://img.shields.io/badge/license-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![tests: 429](https://img.shields.io/badge/tests-429-0f766e)
+![tests: 432](https://img.shields.io/badge/tests-432-0f766e)
 ![MCP server](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18493/badge)](https://www.bestpractices.dev/projects/18493)
@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0 sections ticked by default; 4 tools, each filtered by the app's grant; 4 built-in return addresses; 429 tests" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="0 sections ticked by default; 4 tools, each filtered by the app's grant; 4 built-in return addresses; 432 tests" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## Why this exists: six pains, and the piece that solves each
@@ -61,7 +61,7 @@ section an app was not given answers exactly like a section that does not exist.
 ```bash
 git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 429 passed
+uv run pytest -q          # 432 passed
 uv run python examples/demo.py
 ```
 
@@ -121,7 +121,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # every file carries a licen
 
 ```text
 src/profile_mcp/      the server (core, grants, redirects, panel, consent screen, local MCP)
-tests/                429 tests, including the ones that pin FastMCP's hooks and the doc examples
+tests/                432 tests, including the ones that pin FastMCP's hooks and the doc examples
 docs/                 pain points, how MCP works, architecture, self-hosting, verifying, adr/
 deploy/               systemd unit, nginx snippets, environment file template
 examples/             a generic example profile, descriptions, a local sensitive file, an offline demo

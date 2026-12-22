@@ -80,7 +80,7 @@
       "adr": ["0002-consent-per-app-and-section"],
       "evidence": [],
       "gaps": [
-        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server takes one back: propose_fact returns the name of the queued proposal and no tool accepts it (tests/test_no_state_handles.py pins the arguments and sends every returned value back to every argument), and the grant is read again on every call",
+        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server takes one back: propose_fact returns the name of the queued proposal and no tool accepts it (tests/test_no_state_handles.py pins the arguments, takes the strings of four or more characters out of the text each tool returns, section names aside, and sends each one back to every argument), and the grant is read again on every call",
         "the consent choice that waits for the owner's login is bound to the approving browser by a cookie (ADR 0002); that is OAuth transaction state, not the handle the page describes, and its tests are cited under confused-deputy"
       ]
     },
@@ -170,7 +170,8 @@
       "evidence": [
         "test_provider.py::test_make_provider_is_a_subclass_with_minimal_scope_and_ttl",
         "test_provider.py::test_token_carries_only_the_granted_sections_and_follows_changes",
-        "test_provider.py::test_section_missing_from_the_grant_is_dropped"
+        "test_provider.py::test_section_missing_from_the_grant_is_dropped",
+        "test_grant_per_call.py::test_the_same_call_follows_the_grant_until_it_is_revoked"
       ],
       "gaps": [
         "propose_fact, the one tool that writes (to the owner's review queue, never to the profile), is allowed by the same per-section grant as the reads: there is no separate scope, no WWW-Authenticate scope challenge before it and no elevation log",
