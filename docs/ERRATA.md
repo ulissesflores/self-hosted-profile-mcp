@@ -2,7 +2,7 @@
 
 **English** · [Português (Brasil)](pt-BR/ERRATA.md)
 
-Published on 2026-12-22. It applies to version 1.0.0 of the report in its four editions:
+Published on 2026-12-22; a second batch, items 11 to 18, was added on the same day. It applies to version 1.0.0 of the report in its four editions:
 [English](https://doi.org/10.5281/zenodo.25531633), [Português (Brasil)](https://doi.org/10.5281/zenodo.25531637),
 [Español](https://doi.org/10.5281/zenodo.25531639) and [Italiano](https://doi.org/10.5281/zenodo.25531642).
 
@@ -97,6 +97,75 @@ nothing has been disclosed.
 **10. Dynamic client registration is deprecated** (Section 1). The report calls the pattern "one common deployment" and
 does not say that revision 2026-07-28 of MCP deprecates dynamic client registration, keeping it for backwards
 compatibility. The guidance adds that the attack still applies to proxy servers that support it.
+
+## Second batch, added on 2026-12-22
+
+Items 11 to 14 come from checking the cited sources one by one. Items 15 to 18 come from two more critical readings by
+an AI model with the repository at hand, made on the draft of version 1.1.0; only points that also apply to version
+1.0.0 are listed, each checked against the text and the code. The measured result does not change.
+
+### How the report describes other works
+
+After the first batch we opened the works the report cites and compared each sentence about them with the source, one by
+one. The four editions cite the same 33 references; 32 are works by others. One could not be opened (item 14). Item 11 is
+an error of fact about other authors; items 12 and 13 are inaccurate descriptions.
+
+**11. Fett et al. (2016)** (Section 2.2). The report cites this paper, with Sun and Beznosov (2012), for "how OAuth
+implementations fail in practice". That is wrong. Fett, Küsters and Schmitz carry out a formal analysis of the OAuth 2.0
+standard itself, and contrast it with earlier work that looked for errors in specific implementations
+([arXiv:1601.01229](https://arxiv.org/abs/1601.01229), PDF pages 1 and 5).
+*Read instead:* one line of work analyses the standard formally (Fett et al., 2016) and another examines deployed sign-in
+systems (Sun & Beznosov, 2012).
+
+**12. Two descriptions that do not match the source**
+
+| Section | Sentence in version 1.0.0 | What the source says | Read instead |
+|---|---|---|---|
+| 5.4 | Saltzer and Schroeder (1975) on psychological acceptability: "protection that the user finds burdensome will be bypassed" | the interface should be easy to use, "so that users routinely and automatically apply the protection mechanisms correctly"; bypassing is not mentioned there (Section I.A.3, principle h) | the interface should be easy to use, so that people apply the protection routinely and correctly |
+| 2.4 | Jing et al. (2025): "a protocol extension that checks the flows of an agent's tool calls against contextual norms" | a safer version of MCP that adds tracking tools and a guard model, and describes each case as a trajectory of information flows ([arXiv:2505.14590](https://arxiv.org/abs/2505.14590), PDF pages 2 and 3) | a proposed variant of the protocol that describes an agent's interactions as information flows |
+
+**13. Microsoft Threat Intelligence (2021)** (Section 5.3). The report writes that consent phishing "does not depend on
+the order of consent and login" and cites this post. The post describes the attack but says nothing about that order.
+*Read instead:* this is a form of consent phishing, an attack known from other OAuth deployments; that it does not depend
+on the order is our own reasoning.
+
+**14. Nissenbaum (2010), not opened** (Section 2.4). The report cites this book together with Nissenbaum (2004) for one
+sentence: information flows are appropriate when they match the norms of the context, and those norms differ by recipient
+and by kind of information. We checked the sentence against the 2004 article, which supports it. We could not open the
+book, so we do not confirm it as a source. No sentence of the report rests on the book alone.
+
+### Errors of fact about our own tests and code
+
+**15. The measurement client, "without cookies"** (Section 3.4). The client starts with no cookies and never holds an
+owner session, but it keeps the cookies it receives. In the build without the gate, the framework's form sets one, and
+the client sends it back with the approval. We repeated the measurement clearing the cookies before each consent
+request: every number in `data/surface.json` came out the same.
+*Read instead:* an anonymous test client that starts without cookies and never holds an owner session.
+
+**16. "Only one sign-in can be in flight per browser"** (Section 4.3). This holds for the owner's sign-in to the panel,
+which keeps its state in one cookie: a second one started before the first returns makes the first fail with HTTP 400.
+It does not hold for the second round at GitHub, after the approval, where the framework uses one cookie per
+transaction. In our check, two approvals from the same browser were both sent on to GitHub, each with its own cookie.
+*Read instead:* only one owner sign-in to the panel can be pending per browser.
+
+**17. The tests once cited for state handles** (Section 6.1). The report says they were about "the pending consent of the
+OAuth flow". Three of the four were. The fourth, `test_orphan_binding_does_not_revive_after_reconsent`, checks that a
+token stays refused after its grant is revoked and a new one is made. None of the four follows a handle between tools,
+so the reason given for the change of status stands.
+
+### More statements that go beyond the evidence
+
+**18. Further sentences that are too broad**
+
+| Section | Sentence in version 1.0.0 | What the evidence supports |
+|---|---|---|
+| 2.3 | a server that answers "access denied" for a section that was not granted "reveals that the section exists" | only if it answers differently for a section that does not exist |
+| 3.2 | if the framework's page loses the marker, the owner gets an error, "never a page without the checkboxes" | tested for a pending request that is still stored; if it expires while the page is being built, the code returns the framework's page as it is |
+| 4.3 | "on first use, or with a separate OAuth App for the panel, GitHub asks" | an expectation, not a measurement; whether GitHub asks depends on GitHub and on earlier authorizations |
+| 5.2 | choosing sections inside the framework's callback "means holding an authorization code that the framework has already made valid" | true if that callback is reused unchanged; another implementation could draw the choice before issuing the code |
+| 5.4 | consent per application without sections "gives every application the whole profile" | true of all-or-nothing consent, the alternative meant there; fixed subsets are also possible |
+| 6.1, Table 2 | each call is answered only for the current grant, "read again on every call, by test" | one test checks that the grant is read again when a token is loaded, and others check the filtering in the tools; no cited test covers both together |
+| 6.4 | "The cause was then proven in Chrome" | seen in Chrome on the consent form and on the panel's sign-out; for the revocation it is inferred from the code and the reply page, and the automated tests support it |
 
 ## Sources
 
