@@ -118,12 +118,15 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
 
     CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
-    ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value
-    is percent-decoded (at most 20 passes, or the test fails) and read in any case. An archive DOI counts only in
-    one of the forms of ``ARCHIVE_REF``: ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after
-    ``https://doi.org/`` or ``https://dx.doi.org/``, with nothing else around it. Any other value that contains the
-    archive prefix ``10.5281/`` fails the test instead of being skipped, so an unusual spelling must be rewritten in
-    a plain form; a landing-page URL without that prefix is not a DOI.
+    ``{"@value": ...}`` object), or a list of either; any other shape fails the test.
+
+    A value is percent-decoded (at most 20 passes, or the test fails) and read in any case. An archive DOI counts
+    only in one of the forms of ``ARCHIVE_REF``: ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after
+    ``http(s)://doi.org/`` or ``http(s)://dx.doi.org/``, with nothing but whitespace around it; a landing-page URL
+    without the archive prefix ``10.5281/`` is not a DOI. The test fails instead of skipping a value that holds that
+    prefix in any other form, in a CITATION.cff identifier of another type, or in any other field of either file,
+    except the fields that cite other works (``preferred-citation`` and ``references`` in CITATION.cff;
+    ``referencePublication``, ``citation`` and ``relatedLink`` in codemeta.json).
     """
 
     def bare(value: str) -> str:
@@ -138,6 +141,30 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         accepted = ARCHIVE_REF.fullmatch(value)
         assert accepted or "10.5281/" not in value, f"archive DOI outside the accepted forms: {value!r}"
         return accepted.group(1) if accepted else value
+
+    def strings(node: object, path: tuple = ()) -> list[tuple[tuple, str]]:
+        """Every string in a parsed file, with the keys and indices that lead to it."""
+        if isinstance(node, dict):
+            return [x for k, v in node.items() for x in strings(v, (*path, k))]
+        if isinstance(node, list):
+            return [x for i, v in enumerate(node) for x in strings(v, (*path, i))]
+        return [(path, node)] if isinstance(node, str) else []
+
+    # An archive DOI anywhere else in the files (outside the fields that cite other works) fails the test.
+    for data, designated, others in (
+        (CFF, {"doi", "identifiers"}, {"preferred-citation", "references"}),
+        (CODEMETA, {"identifier"}, {"referencePublication", "citation", "relatedLink"}),
+    ):
+        for path, text in strings(data):
+            where = path[0] if path else None
+            if (
+                data is CFF
+                and where == "identifiers"
+                and not (len(path) == 3 and path[2] == "value" and CFF["identifiers"][path[1]].get("type") == "doi")
+            ):
+                where = None  # in CITATION.cff, only the value of an identifier of type doi
+            if where not in designated | others and "10.5281/" in urllib.parse.unquote(text).lower():
+                raise AssertionError(f"archive DOI outside the identifier fields: {path} = {text!r}")
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""
