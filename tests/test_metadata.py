@@ -84,7 +84,7 @@ NOTICE_LICENSING = (
     "Code and documentation are released under the MIT License (see LICENSE), except the code of conduct "
     "(CODE_OF_CONDUCT.md and its translations in docs/community/), which is the Contributor Covenant text under "
     "CC-BY-4.0 (see LICENSES/CC-BY-4.0.txt and REUSE.toml). Documents and figures of the technical note, when "
-    "published, are released under CC-BY-4.0 (see docs/adr/0011-licenses-mit-code-cc-by-documents.md). The name"
+    "published, are released under CC-BY-4.0 (see docs/adr/0011-licenses-mit-code-cc-by-documents.md)."
 )
 
 
@@ -92,8 +92,8 @@ def test_an_open_archive_record_carries_exactly_the_licence_note():
     """Require, once ``access_right`` is ``open``, the licence note word for word, and NOTICE's licensing paragraph."""
     if ZENODO["access_right"] == "open":
         assert ZENODO["notes"] == LICENCE_NOTE
-    notice = " ".join((ROOT / "NOTICE").read_text(encoding="utf-8").split())
-    assert NOTICE_LICENSING in notice
+    paragraphs = [" ".join(p.split()) for p in (ROOT / "NOTICE").read_text(encoding="utf-8").split("\n\n")]
+    assert NOTICE_LICENSING in paragraphs
 
 
 def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
@@ -122,7 +122,7 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     def bare(value: str) -> str:
         """Strip the resolver prefix from a DOI."""
         value = value.strip().lower()
-        for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "doi:"):
+        for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:"):
             value = value.removeprefix(prefix)
         return value
 

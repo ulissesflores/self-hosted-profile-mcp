@@ -1,6 +1,6 @@
 {
   "algorithm": "sha256 over the sorted 'digest  path' lines of the files inside the seal",
-  "chain_hash": "20b18e5e15259f830a3378107f48a01ef6baef3c351a49105cebe22e9cad4fbd",
+  "chain_hash": "38151ac9fd93600545e5addda95f4fba7dad8a1da9252da1775e3c89b54c87aa",
   "inside": {
     ".github/ISSUE_TEMPLATE/bug_report.yml": "350bec3572f1eb6c6a82d398cf4bc35707eb680ab83730a00c54689b871e1db5",
     ".github/ISSUE_TEMPLATE/config.yml": "5f55c536d5624e20620923957283895d7143a7e14a1c7e4cca3604ec290f1257",
@@ -75,7 +75,7 @@
     "tests/test_hardening.py": "50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a",
     "tests/test_http_e2e.py": "6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698",
     "tests/test_local.py": "f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27",
-    "tests/test_metadata.py": "66c0755ab56312233104bad79b6cc1090746a8d31b303356ed245d443137c851",
+    "tests/test_metadata.py": "1c6b44c65ec15f8fac413e4a59c3306ab53ad98b13668b867eccf4683b40ff33",
     "tests/test_no_state_handles.py": "9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28",
     "tests/test_notebook.py": "05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f",
     "tests/test_panel.py": "67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98",

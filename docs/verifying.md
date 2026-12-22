@@ -38,9 +38,17 @@ to the workflow run and commit that produced it.
 gh attestation verify dist/self_hosted_profile_mcp-<version>-py3-none-any.whl --repo <owner>/<repo>
 ```
 
-The command accepts an attestation from any commit of the repository. Take the wheel, the source archive and
-`SHA256SUMS` from the `dist` artifact of the successful CI run on the commit you mean to check, and compare the
-source commit the verification prints with that commit (for a release, the commit of its signed tag).
+Without more options the command accepts an attestation from any commit of the repository. Take the wheel, the
+source archive and `SHA256SUMS` from the `dist` artifact of the successful CI run on the commit you mean to check,
+and make the verification demand that commit (for a release, the commit of its signed tag, checked first with
+`git verify-tag`):
+
+```bash
+COMMIT=$(git rev-parse '<tag>^{commit}')
+for f in dist/*.whl dist/*.tar.gz; do
+  gh attestation verify "$f" --repo <owner>/<repo> --source-digest "$COMMIT"
+done
+```
 
 ## Signed commits and tags
 
