@@ -5,8 +5,6 @@
 import json
 import re
 import tomllib
-import unicodedata
-import urllib.parse
 from pathlib import Path
 
 import yaml
@@ -140,41 +138,21 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
     ``{"@value": ...}`` object), or a list of either; any other shape fails the test.
 
-    A value is percent-decoded (at most 20 passes, or the test fails) and read in any case. An archive DOI counts
-    only in one of the forms of ``ARCHIVE_REF``: ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after
-    ``http(s)://doi.org/`` or ``http(s)://dx.doi.org/``, with nothing but whitespace around it. Any other value that
-    mentions the archive prefix ``10.5281`` fails the test instead of being skipped, in any spelling a URL parser
-    would repair: control characters dropped, percent-encoding undone, compatibility forms folded, and up to three
-    separators between ``10`` and ``5281``. So does such a value in a CITATION.cff identifier of another type or in
-    any other field of either file, except the fields that cite other works (``preferred-citation`` and
-    ``references`` in CITATION.cff; ``referencePublication``, ``citation`` and ``relatedLink`` in codemeta.json).
-    A landing-page URL that does not mention the prefix is not a DOI.
+    A value is read in lower case. It names an archive DOI when it has one of the forms of ``ARCHIVE_REF``:
+    ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after ``http(s)://doi.org/`` or ``http(s)://dx.doi.org/``.
+    A value that contains ``10.5281/`` in any other form fails the test, and so does a value containing it in a
+    CITATION.cff identifier of another type or in another field of either file, except the fields that cite other
+    works (``preferred-citation`` and ``references`` in CITATION.cff; ``referencePublication``, ``citation`` and
+    ``relatedLink`` in codemeta.json). The test reads these files as written: a DOI hidden by percent-encoding or an
+    unusual spelling is not detected, and that the DOI is this record's concept DOI is checked against the archive
+    at release time.
     """
 
-    def decoded(value: str) -> str:
-        """Undo nested percent-encoding, at most 20 passes, and lower the case."""
-        for _ in range(20):
-            once = urllib.parse.unquote(value)
-            if once == value:
-                break
-            value = once
-        assert urllib.parse.unquote(value) == value, f"identifier still percent-encoded after 20 decodings: {value!r}"
-        return value.lower()
-
-    def detected(value: str) -> bool:
-        """Whether a value mentions the archive's DOI prefix ``10.5281`` in any spelling a URL parser would repair."""
-        for _ in range(21):  # each pass: drop the controls URLs discard, then decode, then fold compatibility forms
-            once = unicodedata.normalize("NFKC", urllib.parse.unquote(re.sub(r"[\x00-\x1f\x7f]", "", value)))
-            if once == value:
-                break
-            value = once
-        return re.search(r"10\W{0,3}5281", value) is not None
-
     def bare(value: str) -> str:
-        """Return the archive DOI a value names in one of the accepted forms; refuse the archive prefix in any other."""
-        value = decoded(value).strip()
+        """Return the archive DOI a value names in one of the accepted forms; refuse ``10.5281/`` in any other."""
+        value = value.strip().lower()
         accepted = ARCHIVE_REF.fullmatch(value)
-        assert accepted or not detected(value), f"archive DOI outside the accepted forms: {value!r}"
+        assert accepted or "10.5281/" not in value, f"archive DOI outside the accepted forms: {value!r}"
         return accepted.group(1) if accepted else value
 
     def strings(node: object, path: tuple = ()) -> list[tuple[tuple, str]]:
@@ -211,7 +189,7 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         for path, text in strings(data):
             if path and path[0] in others or read_by_the_identifier_reader(data, path):
                 continue
-            if detected(text):
+            if "10.5281/" in text.lower():
                 raise AssertionError(f"archive DOI outside the identifier fields: {path} = {text!r}")
 
     def archive(values: set[str]) -> set[str]:

@@ -47,8 +47,8 @@ and nothing else, built as [Signed commits and tags](#signed-commits-and-tags) d
 
 ```bash
 set -e                                   # stop at the first check that fails
-TAG=v1.0.0                               # the release you check
-REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)   # the clone's GitHub repository
+TAG="<tag>"                              # the release you check, e.g. v1.0.0
+REPO="<owner>/<repo>"                    # the canonical repository, never a fork
 git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag "$TAG" > verify-tag.log 2>&1
 grep 'Good "git" signature for repo-signer with' verify-tag.log   # the key listed as repo-signer
 COMMIT=$(git rev-parse "$TAG^{commit}")

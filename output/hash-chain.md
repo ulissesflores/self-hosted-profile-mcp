@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `c1bc2f56cbb98919053e63fb4e1fc9685a0966f9d1adaf8eb5d5ce512fc681d6`
+`chain_hash`: `df33adde90776a3d8c79422ebe884b0bee3d042afbc8b89ab415e1f14664fc42`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (88 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -79,7 +79,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `bd129c1abdd485b4b14c76efeba10bcbe24643a5b7c17cba0c7f78767d67d4d0`  tests/test_metadata.py
+- `d083538569edc6c38248beeffcb9c7b1a5ecc21c0115c210ab841f9404c77be5`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
