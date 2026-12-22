@@ -25,7 +25,7 @@ Some facts cannot be re-derived, only checked against a record made at the time:
 | Evidence | What it proves | How to check |
 |---|---|---|
 | Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag` (see [docs/verifying.md](docs/verifying.md)) |
-| Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; every successful CI run on `main` records one | `gh attestation verify` |
+| Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; every successful CI run on `main` records one | `gh attestation verify` with the commit and workflow pinned ([docs/verifying.md](docs/verifying.md#build-attestation)) |
 
 ## Two ways to check
 

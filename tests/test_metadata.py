@@ -144,10 +144,14 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     items = raw if isinstance(raw, list) else [raw]
     codemeta = set()
     for item in items:
-        value = item.get("value", "") if isinstance(item, dict) else item
-        if isinstance(value, dict):  # JSON-LD value object: {"@value": "..."}
-            value = value.get("@value", "")
-        assert isinstance(value, str), f"unsupported identifier shape in codemeta.json: {item!r}"
+        value = item
+        if isinstance(item, dict):
+            assert item.get("@type") == "PropertyValue", f"unsupported identifier in codemeta.json: {item!r}"
+            value = item.get("value")
+            if isinstance(value, dict):  # JSON-LD value object: {"@value": "..."}
+                assert set(value) == {"@value"}, f"unsupported identifier value in codemeta.json: {item!r}"
+                value = value["@value"]
+        assert isinstance(value, str) and value.strip(), f"unsupported identifier in codemeta.json: {item!r}"
         codemeta.add(bare(value))
     return archive(cff), archive(codemeta)
 
