@@ -40,12 +40,14 @@ gh attestation verify dist/self_hosted_profile_mcp-<version>-py3-none-any.whl --
 
 Without more options the command accepts an attestation from any commit of the repository. Take the wheel, the
 source archive and `SHA256SUMS` from the `dist` artifact of the successful CI run on the commit you mean to check,
-and make the verification demand that commit (for a release, the commit of its signed tag, checked first with
-`git verify-tag`):
+and make the verification demand that commit (for a release, the commit of its signed tag). The first check
+accepts the tag only if the maintainer's SSH key signed it, with the `allowed_signers` file described in
+[Signed commits and tags](#signed-commits-and-tags); a tag signed by any other key you trust stops the script:
 
 ```bash
 set -e                                   # stop at the first check that fails
-git verify-tag <tag>
+git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag <tag> 2>&1 \
+  | grep 'Good "git" signature for repo-signer with'
 COMMIT=$(git rev-parse '<tag>^{commit}')
 WHEEL=(dist/*.whl); SDIST=(dist/*.tar.gz)
 if ! { [ ${#WHEEL[@]} -eq 1 ] && [ -f "${WHEEL[0]}" ] && [ ${#SDIST[@]} -eq 1 ] && [ -f "${SDIST[0]}" ]; }; then

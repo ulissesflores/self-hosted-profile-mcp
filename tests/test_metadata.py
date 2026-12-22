@@ -5,6 +5,7 @@
 import json
 import re
 import tomllib
+import urllib.parse
 from pathlib import Path
 
 import yaml
@@ -115,17 +116,17 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
 
     CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
-    ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value that looks
+    ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value
     with the archive's DOI prefix ``10.5281/`` (any case, with or without a resolver) but not of the form
     ``10.5281/zenodo.<digits>`` fails the test instead of being skipped; a landing-page URL is not a DOI.
     """
 
     def bare(value: str) -> str:
-        """Strip the resolver prefix from a DOI."""
-        value = value.strip().lower()
+        """Strip the resolver prefix from a DOI, after decoding a percent-encoded resolver path."""
+        value = urllib.parse.unquote(value.strip()).lower()
         for prefix in ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:"):
             value = value.removeprefix(prefix)
-        return value
+        return value.strip()
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""
