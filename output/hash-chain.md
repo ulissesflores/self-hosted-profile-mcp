@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `1e3335f56af290bb59fb28164090ee701820c1fb8b452cc67d1933849e385623`
+`chain_hash`: `ddde6d56febac88f3dfff3901849c6a678ee72e4323a96a63b1cf2a745d457a3`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (90 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -66,7 +66,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `0331779fb1a259ac2a9d62d140b85af7034dd237c4eee4e3e38574c302cf0aca`  tests/test_brand_numbers.py
 - `9a2b91a492755d7881a21c63a0d37631a34cdca5263ee8d91f95ed89bbd86d30`  tests/test_browser_origin.py
 - `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
-- `7c678fbe20a4a61226ffd415da6caff039651cef92a9f4a80bbf807ae9fbe45e`  tests/test_consent.py
+- `1fe0735a24fc8e06f98bae0b19ae5bbdbcb4fc5d807720381f71217357175933`  tests/test_consent.py
 - `82f7d733b8da5ff65d9bceee67c39de82262dfc34652059f2b62c6795ece350d`  tests/test_core.py
 - `fc659c460873fb3fe34c39aaece2a99c2588d92cc566194dd9ad0914861991e4`  tests/test_core_review.py
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
@@ -87,7 +87,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `571b41cb42522ab44a2528271a80229f616010801b6c986928b0feadae71d524`  tests/test_paper_numbers.py
 - `795ac938afc2ca8c01fce441ea19b931d8aad87fc923cd884f31ec040f112a32`  tests/test_privacy.py
 - `f79ddcc31504c5cfe1dd868a1ce42789a5b98b1842c12626a09588806e578401`  tests/test_property_denial.py
-- `7140413cc46be4f950a975d443f964783ff90e42cea857c8b215788aed5bc2b8`  tests/test_provider.py
+- `051b6ed85a4e7b2f54567f83a978f601fe92ed065511f26e35a7d953b7d300b3`  tests/test_provider.py
 - `4e7caed49627e463936651c881a81d9fec4daa376db82cf5209c44ea7e87e97e`  tests/test_redirect_flow.py
 - `0bb69adf0fd2b6360cd368a4218f312a7183c6e35a619cf33f9d1f81d48d5244`  tests/test_redirects.py
 - `7517e05fb1d5e0e59fc746023b330c479fed4fea781cecda7e37c037877bb588`  tests/test_routes.py

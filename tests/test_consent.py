@@ -226,7 +226,8 @@ async def test_page_has_unticked_boxes_and_domain(stack):
             r, _ = await open_consent(c)
     assert r.text.count('type="checkbox"') == 3
     assert "checked" not in re.sub(r"<style.*?</style>", "", r.text, flags=re.S).split("fieldset")[1]
-    assert "app.example" in r.text and "01-about-me" in r.text
+    # inside this project's own block: the framework's page also prints the return address
+    assert "Return domain: <strong>app.example</strong>" in r.text.split("<fieldset")[1] and "01-about-me" in r.text
 
 
 async def test_approve_only_leaves_pending_without_granting(stack):

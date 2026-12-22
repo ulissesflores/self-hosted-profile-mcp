@@ -205,14 +205,22 @@ async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
 
 @pytest.mark.parametrize("sub", ["43", None])
 async def test_load_access_token_only_for_the_right_account(prov, monkeypatch, sub):
-    """Return no access token when the account is not the owner's or the token is invalid."""
+    """Return no access token when the account is not the owner's or the parent refuses the token.
+
+    The token is well formed, bound and granted, and the owner is served with it first: only the account differs,
+    so the refusal comes from the account check.
+    """
+    tok = await issue(prov, monkeypatch, ["01-about-me"])
+    assert await prov.load_access_token(tok) is not None
 
     async def parent(self, token):
-        """Return claims for the parametrized account id, or ``None``."""
-        return None if sub is None else SimpleNamespace(claims={"sub": sub})
+        """Return the same token for the parametrized account id, or ``None``."""
+        if sub is None:
+            return None
+        return AccessToken(token=token, client_id="app1", scopes=["read:user"], claims={"sub": sub})
 
     monkeypatch.setattr(OwnerGitHubProvider.__mro__[1], "load_access_token", parent)
-    assert await prov.load_access_token("t") is None
+    assert await prov.load_access_token(tok) is None
 
 
 def test_consent_never_turned_off(prov):
