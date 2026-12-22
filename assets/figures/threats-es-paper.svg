@@ -6,7 +6,7 @@
 <circle cx="42" cy="95" r="6" fill="#b45309"/>
 <text x="60.0" y="100.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Confused deputy</text>
 <text x="560.0" y="100.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
-<text x="770.0" y="100.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">13 pruebas</text>
+<text x="770.0" y="100.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">14 pruebas</text>
 <line x1="30" y1="140" x2="770" y2="140" stroke="#c6ccd6"/>
 <circle cx="42" cy="125" r="6" fill="#0f766e"/>
 <text x="60.0" y="130.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Reenvío de token</text>
@@ -41,7 +41,7 @@
 <circle cx="42" cy="335" r="6" fill="#b45309"/>
 <text x="60.0" y="340.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Suplantación de retorno a localhost</text>
 <text x="560.0" y="340.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
-<text x="770.0" y="340.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">3 pruebas</text>
+<text x="770.0" y="340.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">5 pruebas</text>
 <line x1="30" y1="380" x2="770" y2="380" stroke="#c6ccd6"/>
 <circle cx="42" cy="365" r="6" fill="#b45309"/>
 <text x="60.0" y="370.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Confianza en metadatos de cliente</text>

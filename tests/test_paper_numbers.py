@@ -58,6 +58,9 @@ def test_the_claims_the_paper_makes_hold_in_the_numbers():
     assert v["surface.without_gate.body_distinct"] == v["surface.profiles"]
     # the ablation removes the display gate only: approving without a session is refused either way
     assert v["surface.with_gate.post_approve_status"] == v["surface.without_gate.post_approve_status"] == 403
+    # every one of the anonymous approvals, not only the first listed
+    surface = json.loads((ROOT / "data" / "surface.json").read_text(encoding="utf-8"))
+    assert all(surface[build]["post_approve_status"] == [403] for build in ("with_gate", "without_gate"))
     # the threat matrix accounts for every threat exactly once
     parts = ("covered", "partial", "inherited", "out_of_scope")
     assert sum(v[f"threats.{p}"] for p in parts) == v["threats.total"] == 11

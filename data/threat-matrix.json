@@ -23,6 +23,7 @@
       "status": "partial",
       "adr": ["0002-consent-per-app-and-section", "0004-closed-redirect-list", "0009-sections-only-after-owner-login"],
       "evidence": [
+        "test_grants.py::test_key_depends_on_client_and_host_not_on_the_path",
         "test_consent.py::test_new_domain_is_a_new_app_and_comes_back_unticked",
         "test_consent.py::test_page_has_unticked_boxes_and_domain",
         "test_consent.py::test_zero_boxes_does_not_connect",
@@ -40,6 +41,7 @@
       "gaps": [
         "FastMCP stores the transaction whose id it sends upstream as state when /authorize is called, before the approval, and binds the callback to the browser with a cookie set after it; the page asks that state be stored only after approval, and no test here asserts the order",
         "the consent screen is FastMCP's: it lists the requested scopes in its details, and this project adds the sections the owner may grant",
+        "the page asks for a registry of approved clients per user, checked before the third-party flow; this server leaves FastMCP's consent in the mode that asks on every connection, and no test cited here asserts it",
         "no test cited here asserts what FastMCP's own consent details show, the exact match of the registered return address, or the expiry and single use of the state"
       ]
     },
@@ -93,7 +95,7 @@
       "adr": ["0006-sensitive-data-local-mcp-only"],
       "evidence": ["test_local.py::test_the_local_server_runs_only_over_stdio", "test_http_e2e.py::test_no_token_is_401"],
       "gaps": [],
-      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport behind an authorization token. The local variant speaks only stdio and the HTTP server answers 401 without a token."
+      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport with restricted access, such as by an authorization token. The local variant speaks only stdio and the HTTP server answers 401 without a token."
     },
     {
       "id": "authorization-url-validation",
@@ -135,6 +137,8 @@
       "status": "partial",
       "adr": ["0004-closed-redirect-list"],
       "evidence": [
+        "test_hardening.py::test_redirects_closed_list_without_open_wildcard",
+        "test_redirect_flow.py::test_http_authorize_of_a_registered_client_with_a_removed_redirect_is_refused",
         "test_redirects.py::test_valid_addresses",
         "test_redirects.py::test_refused_addresses",
         "test_consent.py::test_page_has_unticked_boxes_and_domain"
@@ -157,6 +161,7 @@
       ],
       "gaps": [
         "the allowlist is of return addresses, not of client_id domains; any HTTPS client_id whose metadata document passes FastMCP's validation may start a connection that the owner then sees",
+        "the page lists options, not requirements; of those, the tests cover only the display of the document's host, in the panel and for a blocked attempt, and which return addresses are recorded as blocked",
         "no test here asserts that the consent page highlights the host of an accepted client_id metadata document"
       ]
     },

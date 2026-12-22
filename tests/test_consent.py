@@ -552,6 +552,9 @@ async def test_consent_screens_cannot_be_framed(stack):
     for r in (before, after):
         assert r.status_code == 200
         assert r.headers.get("x-frame-options", "").upper() == "DENY"
+        # a browser that knows ``frame-ancestors`` ignores the older header, so a loose one would undo it
+        csp = r.headers.get("content-security-policy", "")
+        assert "frame-ancestors" not in csp or "frame-ancestors 'none'" in csp
 
 
 async def test_a_token_this_server_did_not_issue_is_refused(stack):

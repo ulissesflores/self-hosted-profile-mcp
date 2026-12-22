@@ -218,7 +218,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "threats_total"
     },
     {
@@ -229,7 +229,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "covered"
     },
     {
@@ -240,7 +240,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "partial"
     },
     {
@@ -251,7 +251,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "inherited"
     },
     {
@@ -262,18 +262,18 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "out_of_scope"
     },
     {
       "id": "threats.tests_cited",
       "claim": "distinct tests cited as evidence",
-      "value": 28,
+      "value": 30,
       "unit": "tests",
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "distinct_tests_cited"
     },
     {
@@ -284,7 +284,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "protocol_revision"
     },
     {
@@ -295,7 +295,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "67b456f98c59fc15305273a7f9269b0f25abf29ee85f62778c71adf3984034b0",
+      "output_sha256": "cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e",
       "key": "consulted"
     },
     {
@@ -304,20 +304,20 @@
       "value": 4,
       "unit": "targets",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "target_count"
     },
     {
       "id": "fuzz.property_tests",
       "claim": "Hypothesis property tests",
-      "value": 2,
+      "value": 3,
       "unit": "tests",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "property_tests"
     },
     {
@@ -326,9 +326,9 @@
       "value": 100000,
       "unit": "executions",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "ci_runs_per_target"
     },
     {
@@ -337,9 +337,9 @@
       "value": 400000,
       "unit": "executions",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "ci_runs_total_configured"
     },
     {
@@ -348,9 +348,9 @@
       "value": 20000,
       "unit": "executions",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "local_replay_executions_total"
     },
     {
@@ -359,9 +359,9 @@
       "value": 0,
       "unit": "failures",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "local_replay_failures_total"
     },
     {

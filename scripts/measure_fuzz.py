@@ -9,7 +9,7 @@ What it reports, and how each number is obtained:
   number: the Atheris job runs only on Linux in CI and is not executed by this script.
 - ``local_replay``: every target is fed ``LOCAL_RUNS`` pseudo-random inputs from a fixed seed, in this process;
   the number of inputs and of failures is counted. This is a smoke test, not coverage-guided fuzzing.
-- ``property_tests``: functions decorated with Hypothesis ``@given`` in ``tests/test_property_denial.py``.
+- ``property_tests``: functions decorated with Hypothesis ``@given`` in any file of ``tests/``.
 
 Outputs: ``data/fuzz.json`` (``--write``) or a comparison with it (``--check``). Run::
 
@@ -33,7 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "fuzz.json"
 CI = ROOT / ".github" / "workflows" / "ci.yml"
-PROPERTIES = ROOT / "tests" / "test_property_denial.py"
+TESTS = ROOT / "tests"
 LOCAL_RUNS = 5000
 LOCAL_SEED = 20261221
 MAX_INPUT = 400  # bytes
@@ -50,10 +50,10 @@ def ci_fuzz_step() -> tuple[list[str], int]:
 
 
 def property_tests() -> int:
-    """Return how many functions in the property test file carry a Hypothesis ``@given`` decorator."""
-    tree = ast.parse(PROPERTIES.read_text(encoding="utf-8"))
+    """Return how many functions in the test files carry a Hypothesis ``@given`` decorator."""
+    trees = [ast.parse(p.read_text(encoding="utf-8")) for p in sorted(TESTS.glob("test_*.py"))]
     count = 0
-    for node in ast.walk(tree):
+    for node in (n for tree in trees for n in ast.walk(tree)):
         if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
             for dec in node.decorator_list:
                 call = dec.func if isinstance(dec, ast.Call) else dec

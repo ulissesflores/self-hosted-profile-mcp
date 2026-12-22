@@ -217,7 +217,7 @@ async def test_load_access_token_only_for_the_right_account(prov, monkeypatch, s
         """Return the same token for the parametrized account id, or ``None``."""
         if sub is None:
             return None
-        return AccessToken(token=token, client_id="app1", scopes=["read:user"], claims={"sub": sub})
+        return AccessToken(token=token, client_id="app1", scopes=["read:user"], claims={"sub": sub, "login": "u"})
 
     monkeypatch.setattr(OwnerGitHubProvider.__mro__[1], "load_access_token", parent)
     assert await prov.load_access_token(tok) is None

@@ -23,7 +23,7 @@
   "local_replay_executions_total": 20000,
   "local_replay_failures_total": 0,
   "local_replay_seed": 20261221,
-  "property_tests": 2,
+  "property_tests": 3,
   "target_count": 4,
   "targets": [
     "descriptions",

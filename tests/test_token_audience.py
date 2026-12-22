@@ -11,6 +11,7 @@ and shows that the same request then gets in; without that, a refusal for some o
 
 import base64
 import copy
+import hmac
 import json
 import time
 from types import SimpleNamespace
@@ -35,7 +36,8 @@ ENV = {
 }
 CB = "https://app.example/cb"
 OWN = "https://example.com/mcp"
-FOREIGN = ("https://other.example/mcp", "https://example.com/other", None)
+ABSENT = "no aud claim"
+FOREIGN = ("https://other.example/mcp", "https://example.com/other", None, ABSENT)
 INITIALIZE = {
     "jsonrpc": "2.0",
     "id": 1,
@@ -77,11 +79,26 @@ async def stack(dirs):
     return prov, app
 
 
+def _b64(data):
+    """Return base64url without padding, as in a JWT."""
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
 def mint(prov, audience):
-    """Return a token from this server's own issuer that differs from a good one in the audience only."""
+    """Return a token from this server's own issuer that differs from a good one in the audience only.
+
+    ``None`` writes an empty ``aud``; ``ABSENT`` leaves the claim out and signs again with the server's key.
+    """
     issuer = copy.copy(prov.jwt_issuer)
     issuer.audience = audience
-    return issuer.issue_access_token(client_id="app1", scopes=["read:user"], jti="j1", expires_in=600)
+    token = issuer.issue_access_token(client_id="app1", scopes=["read:user"], jti="j1", expires_in=600)
+    if audience != ABSENT:
+        return token
+    head, body, _ = token.split(".")
+    claims = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+    del claims["aud"]
+    signed = f"{head}.{_b64(json.dumps(claims).encode())}"
+    return f"{signed}.{_b64(hmac.new(issuer._signing_key, signed.encode(), 'sha256').digest())}"
 
 
 async def statuses(app, tokens):
@@ -99,7 +116,7 @@ async def test_a_well_signed_token_for_another_audience_is_refused(stack):
     """Accept the token issued for this server; refuse the same token with another audience or with none."""
     prov, app = stack
     assert prov.jwt_issuer.audience == OWN
-    assert await statuses(app, [mint(prov, a) for a in (OWN, *FOREIGN)]) == [200, 401, 401, 401]
+    assert await statuses(app, [mint(prov, a) for a in (OWN, *FOREIGN)]) == [200, 401, 401, 401, 401]
 
 
 async def test_without_the_audience_check_the_same_tokens_get_in(stack, monkeypatch):
@@ -115,4 +132,4 @@ async def test_without_the_audience_check_the_same_tokens_get_in(stack, monkeypa
         return verify(loose, token, *args, **kwargs)
 
     monkeypatch.setattr(JWTIssuer, "verify_token", blind)
-    assert await statuses(app, [mint(prov, a) for a in FOREIGN]) == [200, 200, 200]
+    assert await statuses(app, [mint(prov, a) for a in FOREIGN]) == [200, 200, 200, 200]

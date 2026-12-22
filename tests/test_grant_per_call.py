@@ -47,8 +47,9 @@ async def read(app, token, section):
 
 
 async def sequence(prov, app):
-    """Read with one token under the first grant, after the grant is narrowed, and after it is revoked."""
+    """Read two sections with one token under a grant of both, after one is taken away, and after the revocation."""
     token, key = mint(prov, OWN), app_key("app1", CB)
+    await prov.grants.update_sections(key, [SECTION, OTHER])
     async with app.router.lifespan_context(app):
         seen = [await read(app, token, SECTION), await read(app, token, OTHER)]
         await prov.grants.update_sections(key, [OTHER])
@@ -59,7 +60,7 @@ async def sequence(prov, app):
 
 async def test_the_same_call_follows_the_grant_until_it_is_revoked(stack):
     """Answer a call, refuse the same call once its section is taken away, and refuse the token once revoked."""
-    assert await sequence(*stack) == ["answered", "denied", "denied", "answered", 401, 401]
+    assert await sequence(*stack) == ["answered", "answered", "denied", "answered", 401, 401]
 
 
 async def test_without_reading_the_grant_again_the_revoked_call_is_answered(stack, monkeypatch):
@@ -74,4 +75,4 @@ async def test_without_reading_the_grant_again_the_revoked_call_is_answered(stac
         return kept[token]
 
     monkeypatch.setattr(type(prov), "load_access_token", once)
-    assert await sequence(prov, app) == ["answered", "denied", "answered", "denied", "answered", "denied"]
+    assert await sequence(prov, app) == ["answered"] * 6
