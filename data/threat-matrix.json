@@ -52,6 +52,7 @@
       "adr": ["0001-single-account-by-numeric-id"],
       "evidence": [
         "test_consent.py::test_a_token_this_server_did_not_issue_is_refused",
+        "test_token_audience.py::test_a_well_signed_token_for_another_audience_is_refused",
         "test_provider.py::test_load_access_token_only_for_the_right_account",
         "test_provider.py::test_unbound_token_or_other_host_has_no_access",
         "test_http_e2e.py::test_no_token_is_401"
@@ -79,7 +80,7 @@
       "adr": ["0002-consent-per-app-and-section"],
       "evidence": [],
       "gaps": [
-        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server does either (tests/test_no_state_handles.py pins the arguments), and the grant is read again on every call",
+        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server takes one back: propose_fact returns the name of the queued proposal and no tool accepts it (tests/test_no_state_handles.py pins the arguments and sends every returned value back to every argument), and the grant is read again on every call",
         "the consent choice that waits for the owner's login is bound to the approving browser by a cookie (ADR 0002); that is OAuth transaction state, not the handle the page describes, and its tests are cited under confused-deputy"
       ]
     },

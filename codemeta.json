@@ -3,7 +3,7 @@
   "@type": "SoftwareSourceCode",
   "name": "self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent",
   "description": "A self-hosted Model Context Protocol (MCP) server that serves one person's profile to AI apps. The owner decides, app by app and section by section, what each app may read; a section that was not released is indistinguishable, for that app, from one that does not exist. The repository includes the ablation, the measurements and the integrity seal that support Codex Hash Research Report 2026-12, a report of the Codex Hash Research Laboratory.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "identifier": ["https://doi.org/10.5281/zenodo.25531596", "https://doi.org/10.5281/zenodo.25531597"],
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/ulissesflores/self-hosted-profile-mcp",

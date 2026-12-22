@@ -51,10 +51,12 @@ def client(app, token):
     return Client(t)
 
 
-async def test_every_tool_has_auth(app):
-    """Require authorization on every registered tool."""
-    srv, _ = app
-    for t in await srv.list_tools():
+async def test_every_tool_has_auth(dirs):
+    """Require authorization on every registered tool; listed without a login, so that none is filtered out first."""
+    srv = build_server(ProfileStore(*dirs), None, "42", _insecure_test_mode=True, _check_override=lambda ctx: True)
+    tools = await srv.list_tools()
+    assert len(tools) == 4
+    for t in tools:
         assert t.auth is not None, t.name
 
 

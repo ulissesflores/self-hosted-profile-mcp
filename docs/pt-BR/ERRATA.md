@@ -170,6 +170,10 @@ mudança de classificação se mantém.
 | 6.1, Tabela 2 | cada chamada é atendida só para a concessão vigente, "lida de novo a cada chamada, por teste" | um teste confere que a concessão é relida quando um token é carregado, e outros conferem o filtro nas ferramentas; nenhum teste citado cobre os dois juntos |
 | 6.4 | "A causa foi então provada no Chrome" | vista no Chrome no formulário de consentimento e na saída do painel; para a revogação, é deduzida do código e da página de resposta, e os testes automáticos a apoiam |
 
+### O que a versão 1.1.0 do software muda
+
+Os dois testes que os itens 6 e 7 anunciam estão em `tests/test_token_audience.py` e `tests/test_no_state_handles.py`.
+
 ## Fontes
 
 - Model Context Protocol, revisão 2026-07-28: [considerações de segurança](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations),

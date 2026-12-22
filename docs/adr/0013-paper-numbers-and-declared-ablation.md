@@ -63,3 +63,13 @@ fix" cannot be measured from history.
 The first point of the decision has two exceptions in `data/paper_numbers.json`. `tests.collected` comes from
 pytest's collection, and `prior_art.rows` counts the rows of `data/prior-art.json`, a list compiled by hand;
 `scripts/verify_paper_numbers.py` checks both, but no measurement script produces them.
+
+## Second note added on 2026-12-22 (version 1.1.0)
+
+Two rows of the threat matrix rested on less than they seemed to. Token passthrough is "covered", but no test isolated
+the audience of a token; state handles are "out of scope", but the tests pinned only the names of the arguments.
+`tests/test_token_audience.py` and `tests/test_no_state_handles.py` now test both properties, and each has a companion
+test that takes the protection away and expects the breach to show. The four counts do not change. An older test,
+`test_every_tool_has_auth`, looped over an empty list and could not fail; it now lists the four tools. A search for
+others of the same kind found one: the three unguarded cases of `test_the_consent_form_refuses_any_other_origin` asserted
+nothing. They are now the control of the guarded cases. The privacy scan now also has to report planted examples.

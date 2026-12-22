@@ -97,10 +97,23 @@ PATTERNS = {
 }
 
 
-def test_the_scan_sees_the_repository():
-    """Confirm the scan finds the repository's own files."""
+def test_the_scan_sees_the_repository(tmp_path, monkeypatch):
+    """Confirm the scan covers the repository's own files and reports each kind of finding when it is planted."""
     names = {p.name for p in FILES}
     assert {"README.md", "server.py", "SECURITY.md"} <= names
+    planted = {
+        "home path": "/ho" + "me/someone/notes",
+        "private key": "-----BEGIN " + "PRIVATE KEY-----",
+        "token": "gh" + "p_" + "a" * 24,
+        "work note": "STATE" + ".md",
+        "e-mail": "someone" + "@" + "mail.test",
+        "IP address": "8.8." + "4.4",
+    }
+    monkeypatch.setitem(globals(), "ROOT", tmp_path)
+    for kind, text in planted.items():
+        (tmp_path / "x.md").write_text(text, encoding="utf-8")
+        found = _findings(tmp_path / "x.md")
+        assert len(found) == 1 and found[0].startswith(kind), (kind, found)
 
 
 def _findings(path: Path) -> list[str]:

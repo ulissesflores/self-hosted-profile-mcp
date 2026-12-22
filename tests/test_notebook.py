@@ -24,7 +24,7 @@ def _cell_with(marker: str) -> str:
 def test_the_notebook_names_the_reference_it_checks_and_says_it_may_be_a_tag_or_a_sha():
     """Define ``REF`` in a parameter cell that tells the reader a tag or a commit SHA is accepted."""
     cell = _cell_with("REF =")
-    assert 'REF = "v1.0.0"' in cell
+    assert 'REF = "v1.1.0"' in cell
     assert "tag or a commit SHA" in cell
 
 

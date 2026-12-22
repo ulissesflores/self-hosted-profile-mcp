@@ -41,8 +41,8 @@ def test_the_package_reports_the_version_the_project_declares():
 
 
 def test_the_release_version_has_no_pre_release_suffix():
-    """Keep ``1.0.0`` plain: the ``rc1`` suffix belongs only to the tag name and the archive record of the candidate."""
-    assert VERSION == "1.0.0"
+    """Keep ``1.1.0`` plain: a suffix such as ``rc1`` belongs only to the tag and archive record of a candidate."""
+    assert VERSION == "1.1.0"
 
 
 def test_metadata_files_declare_the_same_version():

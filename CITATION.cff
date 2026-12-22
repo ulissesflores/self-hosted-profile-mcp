@@ -9,7 +9,7 @@ abstract: >-
   measurements and the integrity seal that support
   Codex Hash Research Report 2026-12,
   a report of the Codex Hash Research Laboratory.
-version: 1.0.0
+version: 1.1.0
 doi: 10.5281/zenodo.25531596
 identifiers:
   - type: doi

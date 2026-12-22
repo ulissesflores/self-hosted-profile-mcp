@@ -106,7 +106,10 @@ async def test_the_consent_form_works_with_the_origin_the_browser_sends(guarded)
 @pytest.mark.parametrize("origin", ["null", "https://evil.example", "http://example.com"])
 @pytest.mark.parametrize("which", ["guarded", "bare"])
 async def test_the_consent_form_refuses_any_other_origin(request, which, origin):
-    """Refuse the consent POST from a null, foreign or downgraded origin, with a valid CSRF token, and store nothing."""
+    """Refuse the consent POST from a null, foreign or downgraded origin, with a valid CSRF token, and store nothing.
+
+    The unguarded build is the control: it accepts the same request, so the refusal comes from the guard.
+    """
     prov, app = request.getfixturevalue(which)
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -117,9 +120,11 @@ async def test_the_consent_form_refuses_any_other_origin(request, which, origin)
                 data={"txn_id": "t1", "csrf_token": csrf, "action": "approve", "sec": ["01-about-me"]},
                 headers={"Origin": origin},
             )
-    if which == "guarded":  # the guard answers; unguarded, FastMCP's own CSRF check accepts it, so only guarded holds
-        assert r.status_code == 403
-    assert not [k for k in r.cookies if k.startswith("__Host-profile_pend_")] or which == "bare"
+    pending = [k for k in r.cookies if k.startswith("__Host-profile_pend_")]
+    if which == "guarded":
+        assert r.status_code == 403 and not pending
+    else:  # without the guard the same request goes through: the guard is what refuses it above
+        assert r.status_code == 302 and len(pending) == 1
 
 
 @pytest.mark.parametrize("route,data", FORMS)

@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![pruebas: 425](https://img.shields.io/badge/tests-425-0f766e)
+![pruebas: 429](https://img.shields.io/badge/tests-429-0f766e)
 ![servidor MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18493/badge)](https://www.bestpractices.dev/projects/18493)
@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="0 secciones marcadas por defecto; 4 herramientas, todas filtradas por el permiso de la app; 4 direcciones de retorno integradas; 425 pruebas" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="0 secciones marcadas por defecto; 4 herramientas, todas filtradas por el permiso de la app; 4 direcciones de retorno integradas; 429 pruebas" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## Por qué existe: seis dolores, y la pieza que resuelve cada uno
@@ -62,7 +62,7 @@ la app no recibió responde exactamente igual que una sección que no existe.
 ```bash
 git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 425 passed
+uv run pytest -q          # 429 passed
 uv run python examples/demo.py
 ```
 
@@ -122,7 +122,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # cada archivo declara su li
 
 ```text
 src/profile_mcp/      el servidor (núcleo, permisos, retornos, panel, pantalla de consentimiento, MCP local)
-tests/                425 pruebas, incluidas las que fijan los ganchos de FastMCP y los ejemplos de la documentación
+tests/                429 pruebas, incluidas las que fijan los ganchos de FastMCP y los ejemplos de la documentación
 docs/                 dolores, cómo funciona MCP, arquitectura, autoalojamiento, verificación, adr/
 deploy/               unidad de systemd, fragmentos de nginx, plantilla del archivo de entorno
 examples/             un perfil de ejemplo genérico, descripciones, un archivo sensible local, una demo sin conexión
@@ -156,7 +156,7 @@ Cita el software a partir de [CITATION.cff](CITATION.cff); el botón "Cite this 
 @software{self_hosted_profile_mcp,
   author  = {Flores, Carlos Ulisses},
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
-  version = {1.0.0},
+  version = {1.1.0},
   year    = {2026},
   doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}

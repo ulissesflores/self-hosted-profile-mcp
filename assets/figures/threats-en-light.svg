@@ -13,7 +13,7 @@
 <circle cx="42" cy="125" r="6" fill="#0f766e"/>
 <text x="60.0" y="130.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Token Passthrough</text>
 <text x="560.0" y="130.0" fill="#0f766e" font-size="14" text-anchor="start" font-weight="600">covered</text>
-<text x="770.0" y="130.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">4 tests</text>
+<text x="770.0" y="130.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">5 tests</text>
 <line x1="30" y1="170" x2="770" y2="170" stroke="#c6ccd6"/>
 <circle cx="42" cy="155" r="6" fill="#1d4ed8"/>
 <text x="60.0" y="160.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Server-Side Request Forgery (SSRF)</text>
