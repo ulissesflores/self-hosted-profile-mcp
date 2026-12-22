@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `e7ce7111f70ad37efe7110ef045d166bd1b601e82c9faf0d09b76de391a0928b`
+`chain_hash`: `b4af35b6bc1f6505883a7e07146aa69f5a5591e152b3e70e5de0a7187471d7e0`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (88 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -41,7 +41,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `c36cdf0c7e5563976b9f5b39e9e8fd8d2529444ac9c594051da1da58c41c92b2`  examples/profile/05-preferences.md
 - `82a8d03e938a68a7b993c4b097477aa6c565f97c4b288639b68c2d1e7e4bef28`  fuzz/run.py
 - `4179e10b609d045d33beb2dc9b9f2649da8e2915e7611dc0b51136f8b269bde7`  fuzz/targets.py
-- `157a3731896135e6dc379662141748bb57ec36c26024a1cdec88e3d90c93e5ab`  make_provenance.py
+- `f5839ff040dcb56f402f1a6a6f6cc381a0ce3b2cc1ae1d107fad3257556b79a2`  make_provenance.py
 - `eae0a21009cf950b6610c991f2576db552e50a733f1229fc3419824d73f95844`  pyproject.toml
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
@@ -72,7 +72,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
 - `67e71209add7c41724e95b65ed78695122774225eb7b0951997b644c7b0144f1`  tests/test_descriptions.py
 - `1acf92fa505f65e89c406e251f9fcf5dce9ca63e017d27a5a35ab03b2c907863`  tests/test_docs_example.py
-- `f8141769ce00b0d4504eb0809516be3972b7a46fb90b84b079f8ec856e37f053`  tests/test_figures.py
+- `98423b1dcdf0ecad4df20020e08bbc64b2e8ec0b0ea0d0e8124082fa45e40385`  tests/test_figures.py
 - `064e5bc3b60f9ef50ea82b1f678d9b368f1c5c9735b36ee53c04abd7eb6bc9fc`  tests/test_filter.py
 - `e642971582b4a9cdbbbb84f860a6e9311eb36b66a59ebfa2c81201abfe739c58`  tests/test_fuzz_targets.py
 - `5af45fb7df64b4526c3472ec64a422c21188fb7b7cc1b65d4c021ec825979432`  tests/test_grants.py

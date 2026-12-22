@@ -17,7 +17,7 @@ The seal covers what *runs or decides behavior*: `src/`, `tests/`, `scripts/`, `
 `run_all.py` and `make_provenance.py`.
 
 It does not cover what *describes or certifies*: `docs/` (including the paper and the research trail),
-`assets/`, `timestamps/`, `output/`, every `README*`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`,
+`assets/`, `timestamps/`, `output/`, every `README*`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`, `.bestpractices.json`,
 `.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `REPRODUCIBILITY.md`.
 
 A few files outside the seal are read by checks: the tests run the example under `docs/mcp-in-8-lines/` and read

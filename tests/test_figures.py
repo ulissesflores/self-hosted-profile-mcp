@@ -33,3 +33,17 @@ def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
             assert "<rect width=" not in svg
             assert make_figures.TEXT[lang][f"{name}_title"] not in svg.split("</desc>", 1)[1]
         assert f"{hi:,}".replace(",", make_figures.TEXT[lang]["thousands"]) in drawn[f"surface-{lang}-paper.svg"]
+    # the claim map is prose: its counts must be the matrix's (an earlier matrix left them stale)
+    words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
+    claim = " ".join(make_figures.__doc__.split("threats-<lang>-<theme>.svg", 1)[1].split("Source:", 1)[0].split())
+    stated = {
+        k: words[w]
+        for w, k in [
+            (claim.split(" are covered", 1)[0].rsplit(" ", 1)[1], "covered"),
+            (claim.split(" partly", 1)[0].rsplit(" ", 1)[1], "partial"),
+            (claim.split(" are left to the framework", 1)[0].rsplit(" ", 1)[1], "inherited"),
+            (claim.split(" belong to clients", 1)[0].rsplit(" ", 1)[1], "out_of_scope"),
+        ]
+    }
+    threats = json.loads((ROOT / "data" / "threat-matrix.json").read_text())["threats"]
+    assert stated == {k: sum(t["status"] == k for t in threats) for k in stated}
