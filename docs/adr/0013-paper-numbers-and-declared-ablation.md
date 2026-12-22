@@ -57,3 +57,9 @@ fix" cannot be measured from history.
   that a tool result carries and a tool argument returns; none of the four tools does that
   (`tests/test_no_state_handles.py` pins the arguments), and the four tests cited before were about the consent
   choice of the OAuth flow, which is tested under `confused-deputy`. Covered threats: 3 -> 2.
+
+## Note added on 2026-12-22
+
+The first point of the decision has two exceptions in `data/paper_numbers.json`. `tests.collected` comes from
+pytest's collection, and `prior_art.rows` counts the rows of `data/prior-art.json`, a list compiled by hand;
+`scripts/verify_paper_numbers.py` checks both, but no measurement script produces them.
