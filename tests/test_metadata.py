@@ -139,14 +139,14 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
     ``{"@value": ...}`` object), or a list of either; any other shape fails the test.
 
-    A value is percent-decoded (at most 20 passes, or the test fails) and read in any case; the archive prefix is
-    looked for after removing the tabs and newlines that URL parsers drop. An archive DOI counts
+    A value is percent-decoded (at most 20 passes, or the test fails) and read in any case. An archive DOI counts
     only in one of the forms of ``ARCHIVE_REF``: ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after
-    ``http(s)://doi.org/`` or ``http(s)://dx.doi.org/``, with nothing but whitespace around it; a landing-page URL
-    without the archive prefix ``10.5281/`` is not a DOI. The test fails instead of skipping a value that holds that
-    prefix in any other form, in a CITATION.cff identifier of another type, or in any other field of either file,
-    except the fields that cite other works (``preferred-citation`` and ``references`` in CITATION.cff;
-    ``referencePublication``, ``citation`` and ``relatedLink`` in codemeta.json).
+    ``http(s)://doi.org/`` or ``http(s)://dx.doi.org/``, with nothing but whitespace around it. Any other value that
+    mentions the archive prefix ``10.5281`` (anywhere, whatever follows it, after removing tabs and newlines) fails
+    the test instead of being skipped, and so does such a value in a CITATION.cff identifier of another type or in
+    any other field of either file, except the fields that cite other works (``preferred-citation`` and
+    ``references`` in CITATION.cff; ``referencePublication``, ``citation`` and ``relatedLink`` in codemeta.json).
+    A landing-page URL that does not mention the prefix is not a DOI.
     """
 
     def decoded(value: str) -> str:
@@ -160,8 +160,8 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         return value.lower()
 
     def detected(value: str) -> bool:
-        """Whether a value holds the archive prefix once decoded and stripped of the tabs and newlines URLs drop."""
-        return "10.5281/" in re.sub(r"[\t\n\r]", "", decoded(value))
+        """Whether a value mentions the archive's DOI prefix ``10.5281`` at all, once decoded, whatever follows it."""
+        return "10.5281" in re.sub(r"[\t\n\r]", "", decoded(value))
 
     def bare(value: str) -> str:
         """Return the archive DOI a value names in one of the accepted forms; refuse the archive prefix in any other."""

@@ -147,9 +147,10 @@ def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
         (profile / "97-a-directory.md").mkdir()
         (profile / "98-target.txt").write_text("x", encoding="utf-8")
         os.symlink(profile / "98-target.txt", profile / "99-a-symlink.md")
+        (profile / "95-upper-case.MD").write_text("x", encoding="utf-8")
         if hasattr(os, "mkfifo"):
             os.mkfifo(profile / "96-a-fifo.md")
-        fixtures = {"96-a-fifo", "97-a-directory", "99-a-symlink"}
+        fixtures = {"95-upper-case", "96-a-fifo", "97-a-directory", "99-a-symlink"}
         for f in files:
             if f in fixtures:  # never open the FIFO, the directory or the symlink for writing
                 continue
