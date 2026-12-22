@@ -1,8 +1,8 @@
 # Hash chain
 
-`chain_hash`: `38151ac9fd93600545e5addda95f4fba7dad8a1da9252da1775e3c89b54c87aa`
+`chain_hash`: `d935f3b799b297aea8aa0a7457ed4abec119b71d2a0c19159828bcc4e31d6119`
 
-SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 files). Recompute with `python3 make_provenance.py --verify`.
+SHA-256 over the `digest  path` lines of the files inside the seal, in path order (88 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
@@ -41,7 +41,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `c36cdf0c7e5563976b9f5b39e9e8fd8d2529444ac9c594051da1da58c41c92b2`  examples/profile/05-preferences.md
 - `82a8d03e938a68a7b993c4b097477aa6c565f97c4b288639b68c2d1e7e4bef28`  fuzz/run.py
 - `4179e10b609d045d33beb2dc9b9f2649da8e2915e7611dc0b51136f8b269bde7`  fuzz/targets.py
-- `d864262b1b7a64aca807eb3ae60a4935ae5cc70a434a79cf0130fd0f6512d93b`  make_provenance.py
+- `157a3731896135e6dc379662141748bb57ec36c26024a1cdec88e3d90c93e5ab`  make_provenance.py
 - `eae0a21009cf950b6610c991f2576db552e50a733f1229fc3419824d73f95844`  pyproject.toml
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
@@ -79,7 +79,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `1c6b44c65ec15f8fac413e4a59c3306ab53ad98b13668b867eccf4683b40ff33`  tests/test_metadata.py
+- `c093c36168d324d4a76f8bd8a31c2e117785d929e30e1d55c44b62bd431f7d42`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py

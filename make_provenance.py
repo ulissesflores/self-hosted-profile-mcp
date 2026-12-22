@@ -128,7 +128,7 @@ def compute() -> dict:
     manifest = "".join(f"{digest}  {name}\n" for name, digest in sorted(inside.items()))
     return {
         "scope_version": SCOPE_VERSION,
-        "algorithm": "sha256 over the sorted 'digest  path' lines of the files inside the seal",
+        "algorithm": "sha256 over the 'digest  path' lines of the files inside the seal, in path order",
         "chain_hash": hashlib.sha256(manifest.encode()).hexdigest(),
         "inside_count": len(inside),
         "inside": inside,
@@ -146,7 +146,7 @@ def write() -> int:
         "",
         f"`chain_hash`: `{data['chain_hash']}`",
         "",
-        "SHA-256 over the sorted `digest  path` lines of the files inside the seal "
+        "SHA-256 over the `digest  path` lines of the files inside the seal, in path order "
         f"({data['inside_count']} files). Recompute with `python3 make_provenance.py --verify`.",
         "",
         "## Inside the seal",

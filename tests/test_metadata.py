@@ -93,7 +93,7 @@ def test_an_open_archive_record_carries_exactly_the_licence_note():
     if ZENODO["access_right"] == "open":
         assert ZENODO["notes"] == LICENCE_NOTE
     paragraphs = [" ".join(p.split()) for p in (ROOT / "NOTICE").read_text(encoding="utf-8").split("\n\n")]
-    assert NOTICE_LICENSING in paragraphs
+    assert paragraphs[1] == NOTICE_LICENSING  # after the name and copyright block
 
 
 def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
@@ -114,7 +114,8 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     """Return the archive DOIs declared in the identifier fields of ``CITATION.cff`` and ``codemeta.json``.
 
     CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
-    codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object, or a list of either. A value that looks
+    codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
+    ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value that looks
     with the archive's DOI prefix ``10.5281/`` (any case, with or without a resolver) but not of the form
     ``10.5281/zenodo.<digits>`` fails the test instead of being skipped; a landing-page URL is not a DOI.
     """
@@ -141,7 +142,13 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
             cff.add(bare(str(ident["value"])))
     raw = CODEMETA.get("identifier", [])
     items = raw if isinstance(raw, list) else [raw]
-    codemeta = {bare(str(item.get("value", "")) if isinstance(item, dict) else str(item)) for item in items}
+    codemeta = set()
+    for item in items:
+        value = item.get("value", "") if isinstance(item, dict) else item
+        if isinstance(value, dict):  # JSON-LD value object: {"@value": "..."}
+            value = value.get("@value", "")
+        assert isinstance(value, str), f"unsupported identifier shape in codemeta.json: {item!r}"
+        codemeta.add(bare(value))
     return archive(cff), archive(codemeta)
 
 

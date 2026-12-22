@@ -9,7 +9,7 @@ run is what is published, using standard tools and no trust in this document.
 | Checksums | Every file listed in `REPO-SHA256SUMS` is byte-for-byte the recorded one in a checkout; a downloaded wheel and sdist match the digests in the `SHA256SUMS` file built with them | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
 | Paper numbers | Every number registered in `data/paper_numbers.json` matches its source: a value in a committed data file, or the live test count from `pytest --collect-only`; `--rerun` reruns the measurement scripts | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
-| Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo>` |
+| Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo> --source-digest <commit>` ([how](#build-attestation)) |
 | Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag <tag>` |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
 | Repository hygiene | Pinned actions, minimal permissions, dependency updates | the [OpenSSF Scorecard](https://securityscorecards.dev/) of the repository |
@@ -44,10 +44,13 @@ and make the verification demand that commit (for a release, the commit of its s
 `git verify-tag`):
 
 ```bash
+set -e                                   # stop at the first check that fails
+git verify-tag <tag>
 COMMIT=$(git rev-parse '<tag>^{commit}')
 for f in dist/*.whl dist/*.tar.gz; do
   gh attestation verify "$f" --repo <owner>/<repo> --source-digest "$COMMIT"
 done
+echo "both build files were attested from $COMMIT"
 ```
 
 ## Signed commits and tags
