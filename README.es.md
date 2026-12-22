@@ -142,6 +142,12 @@ personal*, publicado en cuatro ediciones, cada una con su propio DOI:
 | Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
+> [!IMPORTANT]
+> La versión 1.0.0 del informe tiene errores, recogidos en la errata del 22/12/2026 ([English](docs/ERRATA.md) ·
+> [Português (Brasil)](docs/pt-BR/ERRATA.md)): el protocolo no exige el consentimiento antes de que el propietario
+> inicie sesión, al contrario de lo que afirma el informe, y algunas afirmaciones van más allá de la prueba. El resultado medido sigue
+> en pie (153 y 459 sin la puerta, 0 y 0 con ella). Más adelante habrá una versión corregida, la 1.1.0.
+
 ## Cómo citar
 
 Cita el software a partir de [CITATION.cff](CITATION.cff); el botón "Cite this repository" de GitHub lee el mismo archivo.

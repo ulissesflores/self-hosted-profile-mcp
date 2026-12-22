@@ -141,6 +141,11 @@ published in four editions, each with its own DOI:
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
+> [!IMPORTANT]
+> Version 1.0.0 of the report has errors, listed in the errata of 2026-12-22 ([English](docs/ERRATA.md) · [Português
+> (Brasil)](docs/pt-BR/ERRATA.md)): the protocol does not require consent before the owner signs in, contrary to what the report says, and some statements go beyond the evidence. The measured result stands (153 and 459 without the gate, 0 and
+> 0 with it). A corrected version, 1.1.0, will follow.
+
 ## How to cite
 
 Cite the software from [CITATION.cff](CITATION.cff); GitHub's "Cite this repository" button reads the same file.
