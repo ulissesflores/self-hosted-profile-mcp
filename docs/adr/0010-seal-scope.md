@@ -23,6 +23,9 @@ It does not cover what *describes or certifies*: `docs/` (including the paper an
 A few files outside the seal are read by tests: the example under `docs/mcp-in-8-lines/`, `assets/brand/facts.json`
 and `REUSE.toml`. A change to them shows up as a test result, not as a new `chain_hash`.
 
+`make_provenance.py --verify` recomputes the digest of the sealed files and compares it with
+`output/provenance.json`; `output/hash-chain.md` is a readable copy of the same manifest that it does not check.
+
 The two lists live in `make_provenance.py` (`INSIDE`, `OUTSIDE`). A test walks `git ls-files` and fails if any
 path is in neither list or in both, so a new file cannot silently escape the decision. Another test pins the
 boundary: changing a byte of `README.md` keeps the hash; changing a byte under `src/` changes it and turns

@@ -1,14 +1,14 @@
 # Hash chain
 
-`chain_hash`: `b6e821ad09080eae8e1c893fd81474999ff2113fd14e0ef98a2c53f80ee3f7c9`
+`chain_hash`: `87db18500c9f6238ebde5fae88af7a7ace0b41471bffad31382d767c5f63e8cb`
 
 SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
 - `eb52ecfe95c3a4eb59ec981e1db2f8cbe5599106244cc6cc14b4c327911a26b5`  .github/ISSUE_TEMPLATE/bug_report.yml
-- `abce6081126c5a01929e8512c02deb6c958a4dc3d36e865953f70a30a3a08337`  .github/ISSUE_TEMPLATE/config.yml
-- `fb136ac300942dd45734b6b92b68afb9e617367966b0cb38af5cc2c6ecc277e9`  .github/ISSUE_TEMPLATE/result_mismatch.yml
+- `7b8317c776674b1be5b97067d16360e712cfc40b8393ee757a382ddad410d720`  .github/ISSUE_TEMPLATE/config.yml
+- `48b713f2f1e6d408da710a70552a538080225b9e2a6d85067d4b056d0e30e42d`  .github/ISSUE_TEMPLATE/result_mismatch.yml
 - `b29c9c26b3e972d314f806b84dc1203d6799f60efc3a7a03a276bf3a695d4024`  .github/PULL_REQUEST_TEMPLATE.md
 - `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
 - `d82e7756d95ad0488ce1a46c6af2e6122113f10d3b1949bbdb113092267462fd`  .github/requirements/fuzz.in
@@ -41,8 +41,8 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `c36cdf0c7e5563976b9f5b39e9e8fd8d2529444ac9c594051da1da58c41c92b2`  examples/profile/05-preferences.md
 - `82a8d03e938a68a7b993c4b097477aa6c565f97c4b288639b68c2d1e7e4bef28`  fuzz/run.py
 - `4179e10b609d045d33beb2dc9b9f2649da8e2915e7611dc0b51136f8b269bde7`  fuzz/targets.py
-- `23f47e3bde2c687eb120d4cafe1bd9953a36e6e42a119b15051095c8a6aa07ec`  make_provenance.py
-- `552c7abfbb101fa653645f487a0fa518eab631e75477a97091b020b00dec4c42`  pyproject.toml
+- `d864262b1b7a64aca807eb3ae60a4935ae5cc70a434a79cf0130fd0f6512d93b`  make_provenance.py
+- `eae0a21009cf950b6610c991f2576db552e50a733f1229fc3419824d73f95844`  pyproject.toml
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
@@ -63,7 +63,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `4312a4bf54efbb26c8dd89b82744db72e66f275e2d1eb931d3c2d45e83b89165`  src/profile_mcp/theme.py
 - `07019d3f0d06031d1294d79d0d96d79cb0bff7bf54243db1c4df05da5d192da4`  tests/conftest.py
 - `a6fbd6bf328009eb98452f0f816b50770010dd13ec6e0ca7d708bd15dae0f94e`  tests/test_auth.py
-- `345d762de851e84599971b8444717c45da5c8d90d1cc06a7dd4513bad9114c9c`  tests/test_brand_numbers.py
+- `9263eef5b67320d58ec439d08d107c9e7a344bc29c88bb7683ef8a0e55ddefae`  tests/test_brand_numbers.py
 - `6849b874d2856aa1a4c06ac1d2ad265fffff4a59847c69bacdd9dc4d2875e528`  tests/test_browser_origin.py
 - `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
 - `3f76907a7feb807b5606a7a419123d10164950d7c0fec363cfd88b994ca0cc3b`  tests/test_consent.py
@@ -79,7 +79,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `430e8a987fb058d7b69567a43b83f15fa4964b21102c862efeb8c1ac39ee1e23`  tests/test_metadata.py
+- `b480efb93b2e8e2561162cbdfd761a53c742f78c24a7f61cc501d448b4537980`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py

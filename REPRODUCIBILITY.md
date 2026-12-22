@@ -24,12 +24,12 @@ Some facts cannot be re-derived, only checked against a record made at the time:
 
 | Evidence | What it proves | How to check |
 |---|---|---|
-| Signed commits and tags | The maintainer made them | `git log --show-signature`, `git verify-tag` (see [docs/verifying.md](docs/verifying.md)) |
+| Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag` (see [docs/verifying.md](docs/verifying.md)) |
 | Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; every successful CI run on `main` records one | `gh attestation verify` |
 
 ## Two ways to check
 
-- **Track 1 (light, minutes):** `uv sync --frozen && uv run pytest -q`, or open `colab/replication.ipynb` in Google
+- **Track 1 (light, minutes):** `uv sync --frozen && uv run python run_all.py`, or open `colab/replication.ipynb` in Google
   Colab, which clones the tag or commit named by `REF` in its parameter cell (`v1.0.0` by default) and recomputes
   the seal by itself. The seal check needs a git checkout: it lists files with `git ls-files`.
 - **Track 2 (full):** Track 1, then the seal-2 checks above on the commit and the build files you downloaded.

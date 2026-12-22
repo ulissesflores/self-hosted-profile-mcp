@@ -6,7 +6,7 @@ run is what is published, using standard tools and no trust in this document.
 | Layer | What it proves | How to check |
 |---|---|---|
 | Tests | The behaviour the README claims | `uv run pytest -q` |
-| Checksums | The files of a checkout are byte-for-byte the recorded ones; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
+| Checksums | Every file listed in `REPO-SHA256SUMS` is byte-for-byte the recorded one in a checkout; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
 | Paper numbers | Every number registered in `data/paper_numbers.json` is read from a committed measurement, and the scripts reproduce it | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
 | Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo>` |
@@ -40,7 +40,7 @@ gh attestation verify dist/self_hosted_profile_mcp-<version>-py3-none-any.whl --
 
 ## Signed commits and tags
 
-Commits are signed with an SSH key. GitHub marks them "Verified" when the matching public key is registered as
+Commits the maintainer makes are signed with an SSH key. GitHub marks them "Verified" when the matching public key is registered as
 a signing key on the maintainer's account, and lists those keys at
 `https://api.github.com/users/<account>/ssh_signing_keys`. To check a clone on your own machine, put that
 public key in an `allowed_signers` file under a neutral principal name:
@@ -55,6 +55,11 @@ git log --show-signature -1
 ```
 
 Release tags are signed annotated tags, made with the same key; `git verify-tag <tag>` checks one the same way.
+
+The squash commits on `main` that GitHub creates when it merges a pull request (committer `GitHub`) are signed
+by GitHub with its own GPG key, not with the maintainer's key. GitHub marks them "Verified"; to check one locally,
+import GitHub's public key (https://github.com/web-flow.gpg) with `gpg --import` and run
+`git log --show-signature -1 <commit>`.
 
 ## Reproducible tests, pinned dependencies
 

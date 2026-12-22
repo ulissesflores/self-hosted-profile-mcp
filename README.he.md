@@ -123,8 +123,8 @@ uv run python examples/demo.py
 ## שלמות
 
 גרסאות ובניות אמורות להיות ניתנות לבדיקה על ידי כל אחד: ראו [docs/verifying.md](docs/verifying.md) לקובץ
-ה-checksums, קומיטים חתומים, אישור מקור הבנייה (build attestation) ובדיקת הרישיונות REUSE. הקומיטים ותגיות הגרסה
-נחתמים במפתח SSH.
+ה-checksums, קומיטים חתומים, אישור מקור הבנייה (build attestation) ובדיקת הרישיונות REUSE. הקומיטים ותגיות הגרסה של המתחזק
+נחתמים במפתח SSH; קומיטי ה-squash ש-GitHub יוצר במיזוג pull request נושאים את החתימה של GitHub עצמו.
 
 </div>
 

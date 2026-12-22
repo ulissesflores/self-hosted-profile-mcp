@@ -17,8 +17,8 @@ Run::
     python3 make_provenance.py --verify   # recompute and compare; exit 1 on any difference
     python3 make_provenance.py --hash     # print the chain_hash only
 
-Status: the seal is recomputed in every change that touches a sealed file, and frozen (timestamped) once at
-release time. Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
+Status: the seal is recomputed in every change that touches a sealed file, and frozen once at
+release time (and timestamped, when a stamp is made). Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
 Repository: https://github.com/ulissesflores/self-hosted-profile-mcp
 """
 

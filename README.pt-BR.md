@@ -108,7 +108,8 @@ que você roda, as mensagens JSON e o login acima, passo a passo. O desenho est�
 
 Versões e builds devem poder ser conferidos por qualquer pessoa: veja [docs/verifying.md](docs/verifying.md)
 para o arquivo de checksums, commits assinados, atestação de build e a checagem de licença REUSE. Os commits
-e as tags de versão são assinados com uma chave SSH.
+e as tags de versão do mantenedor são assinados com uma chave SSH; os commits de squash que o GitHub cria ao
+mesclar um pull request levam a assinatura do próprio GitHub.
 
 ```bash
 uv run pytest -q                 # a suíte, com as guardas de privacidade e de números

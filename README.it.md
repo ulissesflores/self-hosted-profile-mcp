@@ -108,7 +108,8 @@ puoi eseguire, i messaggi JSON e il login qui sopra, passo dopo passo. Il proget
 
 Le versioni e le build devono poter essere verificate da chiunque: vedi [docs/verifying.md](docs/verifying.md)
 per il file dei checksum, commit firmati, l'attestazione di build e il controllo di licenza REUSE. I commit e i tag
-di versione sono firmati con una chiave SSH.
+di versione del maintainer sono firmati con una chiave SSH; i commit di squash che GitHub crea quando unisce una
+pull request portano la firma di GitHub.
 
 ```bash
 uv run pytest -q                 # la suite, con le guardie di privacy e dei numeri

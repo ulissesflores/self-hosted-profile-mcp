@@ -43,7 +43,11 @@ Los administradores de la comunidad tendrán el derecho y la responsabilidad de 
 
 ## Alcance
 
-Este código de conducta aplica tanto a espacios del proyecto como a espacios públicos donde un individuo esté en representación del proyecto o comunidad. Ejemplos de esto incluyen el uso de la cuenta oficial de correo electrónico, publicaciones a través del formulario privado de reporte de este repositorio, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (escribe "Conduct report" en el título; el reporte solo es visible para quien lo escribe y para los mantenedores del repositorio). Todas las quejas serán evaluadas e investigadas de una manera puntual y justa.
+Este código de conducta aplica tanto a espacios del proyecto como a espacios públicos donde un individuo esté en representación del proyecto o comunidad. Ejemplos de esto incluyen el uso de la cuenta oficial de correo electrónico, publicaciones a través de las redes sociales oficiales, o presentaciones con personas designadas en eventos en línea o no.
+
+## Aplicación
+
+Instancias de comportamiento abusivo, acosador o inaceptable de otro modo podrán ser reportadas a los administradores de la comunidad responsables del cumplimiento a través del formulario privado de reporte de este repositorio, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (escribe "Conduct report" en el título; el reporte es visible para quien lo escribe, para los administradores del repositorio y para quien ellos añadan; para un reporte sobre el mantenedor, usa el formulario de denuncia de abuso de GitHub, https://github.com/contact/report-abuse). Todas las quejas serán evaluadas e investigadas de una manera puntual y justa.
 
 Todos los administradores de la comunidad están obligados a respetar la privacidad y la seguridad de quienes reporten incidentes.
 

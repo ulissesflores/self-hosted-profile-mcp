@@ -108,7 +108,8 @@ que puedes ejecutar, los mensajes JSON y el inicio de sesión de arriba, paso a 
 
 Las versiones y los builds deben poder ser comprobados por cualquiera: consulta [docs/verifying.md](docs/verifying.md)
 para el archivo de checksums, commits firmados, atestación de build y la comprobación de licencias REUSE. Los
-commits y las etiquetas de versión se firman con una clave SSH.
+commits y las etiquetas de versión del mantenedor se firman con una clave SSH; los commits de squash que GitHub
+crea al fusionar un pull request llevan la firma del propio GitHub.
 
 ```bash
 uv run pytest -q                 # la suite, con las guardas de privacidad y de números

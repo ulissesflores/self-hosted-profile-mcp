@@ -84,7 +84,11 @@ def test_an_open_archive_record_carries_exactly_the_licence_note():
     if ZENODO["access_right"] == "open":
         assert ZENODO["notes"] == LICENCE_NOTE
     notice = " ".join((ROOT / "NOTICE").read_text(encoding="utf-8").split())
-    assert "MIT License" in notice and "code of conduct" in notice and "CC-BY-4.0" in notice
+    assert (
+        "Code and documentation are released under the MIT License (see LICENSE), except the code of conduct "
+        "(CODE_OF_CONDUCT.md and its translations in docs/community/), which is the Contributor Covenant text under "
+        "CC-BY-4.0"
+    ) in notice
 
 
 def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
@@ -98,13 +102,34 @@ def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads()
     assert "publisher" not in ZENODO
 
 
-def test_the_release_candidate_version_is_dropped_once_the_citation_carries_a_doi():
-    """Allow ``-rc1`` in ``.zenodo.json`` only while no citation file carries an archive DOI.
+def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
+    """Return the archive DOIs declared in the identifier fields of ``CITATION.cff`` and ``codemeta.json``."""
 
-    The release candidate is archived first, which creates the record's concept DOI. The final release cites that
-    concept DOI in ``CITATION.cff`` and ``codemeta.json``; from then on the archive record must carry the package
-    version itself. Any ``10.5281/zenodo.`` DOI in either file counts, so neither file can carry it alone.
+    def bare(value: str) -> str:
+        """Strip the resolver prefix from a DOI."""
+        return value.removeprefix("https://doi.org/").strip()
+
+    cff = set()
+    for holder in (CFF, CFF.get("preferred-citation", {})):
+        if holder.get("doi"):
+            cff.add(bare(holder["doi"]))
+        for ident in holder.get("identifiers", []):
+            if ident.get("type") == "doi":
+                cff.add(bare(ident["value"]))
+    raw = CODEMETA.get("identifier", [])
+    codemeta = {bare(v) for v in ([raw] if isinstance(raw, str) else raw) if "doi" in v or v.startswith("10.")}
+    zenodo = "10.5281/zenodo."
+    return {d for d in cff if d.startswith(zenodo)}, {d for d in codemeta if d.startswith(zenodo)}
+
+
+def test_the_release_candidate_version_is_dropped_once_the_citation_carries_a_doi():
+    """Allow ``-rc1`` in ``.zenodo.json`` only while no citation file declares an archive DOI.
+
+    The release candidate is archived first, which creates the record's concept DOI. The final release declares
+    that DOI in the identifier fields of both ``CITATION.cff`` and ``codemeta.json``: once either declares one, both
+    must declare the same archive DOIs and the archive record must carry the package version itself.
     """
-    texts = [(ROOT / name).read_text(encoding="utf-8") for name in ("CITATION.cff", "codemeta.json")]
-    if any("10.5281/zenodo." in text for text in texts):
+    cff, codemeta = _archive_dois_in_citation_files()
+    if cff or codemeta:
+        assert cff == codemeta
         assert ZENODO["version"] == VERSION

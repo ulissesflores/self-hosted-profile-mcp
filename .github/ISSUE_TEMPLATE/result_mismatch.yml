@@ -28,7 +28,7 @@ body:
     id: evidence
     attributes:
       label: How you checked
-      description: A command and the relevant lines of its output, with personal paths and account names replaced by placeholders.
+      description: A command and the relevant lines of its output, with personal paths, account names and tokens replaced by placeholders. Never paste profile contents; for a privacy or security problem use the private form instead.
       render: shell
   - type: checkboxes
     id: privacy

@@ -15,8 +15,8 @@ e-mail address in a public file would expose data without a need.
    Hebrew text: the Hebrew edition is an unofficial translation of the English text. The English text is the binding one
    for every translation; the official translations differ from it in places, and each says so in its last line. The four translations live in `docs/community/`.
 2. A conduct report goes through the repository's private report form (the one `SECURITY.md` names), with "Conduct report"
-   in the title, in every language. A report there is visible only to its author and to the repository's maintainers. No
-   e-mail address is published.
+   in the title, in every language. A report there is visible to its author, to the repository's administrators and to anyone they add to it.
+   A report about the maintainer goes to GitHub's abuse report form (https://github.com/contact/report-abuse). No e-mail address is published.
 3. `CONTRIBUTING` exists in English and, in `docs/community/`, in the other four languages of the README. The English
    file is the reference when they differ.
 4. The issue forms ask for the command, what was expected, what happened, the version and the environment, or for the

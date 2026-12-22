@@ -44,7 +44,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the private report form of this repository, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (write "Conduct report" in the title; a report there is visible only to its author and to the repository's maintainers). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the private report form of this repository, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (write "Conduct report" in the title; a report there is visible to its author, to the repository's administrators and to anyone they add to it; for a report about the maintainer, use GitHub's abuse report form, https://github.com/contact/report-abuse). All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 

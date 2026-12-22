@@ -106,8 +106,9 @@ run, the JSON messages, and the login above step by step. The design is in
 ## Integrity
 
 Releases and builds are meant to be checkable by anyone: see [docs/verifying.md](docs/verifying.md) for the
-checksums file, signed commits, build attestations and the REUSE license check. Commits and release tags are signed
-with an SSH key.
+checksums file, signed commits, build attestations and the REUSE license check. The maintainer's commits and release
+tags are signed with an SSH key; the squash commits GitHub creates when it merges a pull request carry GitHub's
+own signature.
 
 ```bash
 uv run pytest -q                 # the suite, including the privacy and brand-number guards

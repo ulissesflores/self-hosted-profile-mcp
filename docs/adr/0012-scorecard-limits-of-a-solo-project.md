@@ -11,7 +11,7 @@ a second account that approves pull requests, a bypass that skips protection, or
 
 Everything that can be done honestly is done: a branch ruleset with required checks, no force pushes and signed
 commits; hash-pinned dependencies and actions pinned by commit; least-privilege workflow tokens; CodeQL and
-fuzzing in CI; a security policy with a private reporting link; signed release assets with build attestations.
+fuzzing in CI; a security policy with a private reporting link; signed release tags, and build attestations of the wheel and sdist.
 
 These stay low, on purpose, and are not worked around:
 
