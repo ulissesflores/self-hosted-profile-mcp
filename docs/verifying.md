@@ -6,11 +6,11 @@ run is what is published, using standard tools and no trust in this document.
 | Layer | What it proves | How to check |
 |---|---|---|
 | Tests | The behaviour the README claims | `uv run pytest -q` |
-| Checksums | Every file listed in `REPO-SHA256SUMS` is byte-for-byte the recorded one in a checkout; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
+| Checksums | Every file listed in `REPO-SHA256SUMS` is byte-for-byte the recorded one in a checkout; a downloaded wheel and sdist match the digests in the `SHA256SUMS` file built with them | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
-| Paper numbers | Every number registered in `data/paper_numbers.json` is read from a committed measurement, and the scripts reproduce it | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
+| Paper numbers | Every number registered in `data/paper_numbers.json` matches its source (a committed measurement, or a count taken at run time), and `--rerun` recomputes the measurements | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
 | Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo>` |
-| Signed commits and tags | The maintainer made them | `git log --show-signature`, `git verify-tag <tag>` |
+| Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag <tag>` |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
 | Repository hygiene | Pinned actions, minimal permissions, dependency updates | the [OpenSSF Scorecard](https://securityscorecards.dev/) of the repository |
 

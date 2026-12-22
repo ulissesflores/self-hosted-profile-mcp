@@ -35,6 +35,7 @@ e-mail address in a public file would expose data without a need.
 
 ## Consequences
 
-- The private form was built for vulnerabilities; the title convention is what routes a conduct report. With one maintainer
+- The private form was built for vulnerabilities; the title convention is what tells a conduct report apart from a vulnerability report; both arrive at the same
+  maintainer. With one maintainer
   there is no independent body to appeal to, and this record says so instead of promising one.
 - The four translations have to follow the English files; a change to a `CONTRIBUTING` file updates them in the same pull request.

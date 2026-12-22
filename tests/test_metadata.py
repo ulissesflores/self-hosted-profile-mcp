@@ -3,6 +3,7 @@
 """Citation and archive metadata agree with each other and with the package, in every phase of a release."""
 
 import json
+import re
 import tomllib
 from pathlib import Path
 
@@ -89,37 +90,53 @@ def test_an_open_archive_record_carries_exactly_the_licence_note():
         "(CODE_OF_CONDUCT.md and its translations in docs/community/), which is the Contributor Covenant text under "
         "CC-BY-4.0"
     ) in notice
+    assert "Documents and figures of the technical note, when published, are released under CC-BY-4.0" in notice
 
 
 def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
     """Name the publisher under ``imprint_publisher`` and never under a top-level ``publisher`` key.
 
     The archive ignores a top-level ``publisher`` key in ``.zenodo.json``. A software record of the same laboratory
-    archived from ``imprint_publisher`` (10.5281/zenodo.25517862) carries the laboratory as its publisher. This test
-    checks the file; the published record itself is checked after archiving.
+    whose ``.zenodo.json`` used ``imprint_publisher`` (10.5281/zenodo.25517862) shows the laboratory as its publisher.
+    This test checks only the local file; the publisher of this repository's record is checked after archiving.
     """
     assert ZENODO.get("imprint_publisher") == "Codex Hash Research Laboratory"
     assert "publisher" not in ZENODO
 
 
+ARCHIVE_DOI = re.compile(r"^10\.5281/zenodo\.\d+$")
+
+
 def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
-    """Return the archive DOIs declared in the identifier fields of ``CITATION.cff`` and ``codemeta.json``."""
+    """Return the archive DOIs declared in the identifier fields of ``CITATION.cff`` and ``codemeta.json``.
+
+    CITATION.cff: ``doi`` and ``identifiers`` of ``type: doi``, at the top and in ``preferred-citation``.
+    codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object, or a list of either. A value that looks
+    like an archive DOI but is malformed fails the test instead of being skipped.
+    """
 
     def bare(value: str) -> str:
         """Strip the resolver prefix from a DOI."""
         return value.removeprefix("https://doi.org/").strip()
 
+    def archive(values: set[str]) -> set[str]:
+        """Keep the archive DOIs, after checking their syntax."""
+        found = {v for v in values if "zenodo" in v}
+        bad = {v for v in found if not ARCHIVE_DOI.match(v)}
+        assert not bad, bad
+        return found
+
     cff = set()
     for holder in (CFF, CFF.get("preferred-citation", {})):
         if holder.get("doi"):
-            cff.add(bare(holder["doi"]))
+            cff.add(bare(str(holder["doi"])))
         for ident in holder.get("identifiers", []):
             if ident.get("type") == "doi":
-                cff.add(bare(ident["value"]))
+                cff.add(bare(str(ident["value"])))
     raw = CODEMETA.get("identifier", [])
-    codemeta = {bare(v) for v in ([raw] if isinstance(raw, str) else raw) if "doi" in v or v.startswith("10.")}
-    zenodo = "10.5281/zenodo."
-    return {d for d in cff if d.startswith(zenodo)}, {d for d in codemeta if d.startswith(zenodo)}
+    items = raw if isinstance(raw, list) else [raw]
+    codemeta = {bare(str(item.get("value", "")) if isinstance(item, dict) else str(item)) for item in items}
+    return archive(cff), archive(codemeta)
 
 
 def test_the_release_candidate_version_is_dropped_once_the_citation_carries_a_doi():

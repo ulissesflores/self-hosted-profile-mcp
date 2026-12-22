@@ -1,13 +1,13 @@
 # Hash chain
 
-`chain_hash`: `87db18500c9f6238ebde5fae88af7a7ace0b41471bffad31382d767c5f63e8cb`
+`chain_hash`: `ac1edb449e8947ced51f60eedfd109fb032fb3ae6964f013c53ad6f8e9649e30`
 
 SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
 - `eb52ecfe95c3a4eb59ec981e1db2f8cbe5599106244cc6cc14b4c327911a26b5`  .github/ISSUE_TEMPLATE/bug_report.yml
-- `7b8317c776674b1be5b97067d16360e712cfc40b8393ee757a382ddad410d720`  .github/ISSUE_TEMPLATE/config.yml
+- `0cd4703fdcf3637bad6c4bf6e56845c975b604bf97698f24359c5412caefe6e9`  .github/ISSUE_TEMPLATE/config.yml
 - `48b713f2f1e6d408da710a70552a538080225b9e2a6d85067d4b056d0e30e42d`  .github/ISSUE_TEMPLATE/result_mismatch.yml
 - `b29c9c26b3e972d314f806b84dc1203d6799f60efc3a7a03a276bf3a695d4024`  .github/PULL_REQUEST_TEMPLATE.md
 - `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
@@ -63,7 +63,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `4312a4bf54efbb26c8dd89b82744db72e66f275e2d1eb931d3c2d45e83b89165`  src/profile_mcp/theme.py
 - `07019d3f0d06031d1294d79d0d96d79cb0bff7bf54243db1c4df05da5d192da4`  tests/conftest.py
 - `a6fbd6bf328009eb98452f0f816b50770010dd13ec6e0ca7d708bd15dae0f94e`  tests/test_auth.py
-- `9263eef5b67320d58ec439d08d107c9e7a344bc29c88bb7683ef8a0e55ddefae`  tests/test_brand_numbers.py
+- `0331779fb1a259ac2a9d62d140b85af7034dd237c4eee4e3e38574c302cf0aca`  tests/test_brand_numbers.py
 - `6849b874d2856aa1a4c06ac1d2ad265fffff4a59847c69bacdd9dc4d2875e528`  tests/test_browser_origin.py
 - `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
 - `3f76907a7feb807b5606a7a419123d10164950d7c0fec363cfd88b994ca0cc3b`  tests/test_consent.py
@@ -79,7 +79,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `b480efb93b2e8e2561162cbdfd761a53c742f78c24a7f61cc501d448b4537980`  tests/test_metadata.py
+- `b1a8cdbc4cd68fbd582e12156f8f4003e3d4b20a7c0b2dfa2932d7063236af89`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
