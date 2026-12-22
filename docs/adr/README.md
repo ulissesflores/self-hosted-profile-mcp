@@ -18,3 +18,4 @@ One short record per decision that shaped the design: context, decision, consequ
 | [0011](0011-licenses-mit-code-cc-by-documents.md) | MIT for code, CC-BY-4.0 for documents and figures | Accepted |
 | [0012](0012-scorecard-limits-of-a-solo-project.md) | Hygiene checks a one-person project cannot honestly pass | Accepted |
 | [0013](0013-paper-numbers-and-declared-ablation.md) | Numbers come from scripts, and the "before" is a declared ablation | Accepted |
+| [0014](0014-community-health-files-and-a-private-conduct-channel.md) | Community-health files and a private conduct channel | Accepted |

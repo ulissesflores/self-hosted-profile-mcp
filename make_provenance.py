@@ -17,8 +17,8 @@ Run::
     python3 make_provenance.py --verify   # recompute and compare; exit 1 on any difference
     python3 make_provenance.py --hash     # print the chain_hash only
 
-Status: the seal is recomputed in every change that touches a sealed file, and frozen (timestamped) once at
-release time. Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
+Status: the seal is recomputed in every change that touches a sealed file, and frozen once at
+release time (and timestamped, when a stamp is made). Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
 Repository: https://github.com/ulissesflores/self-hosted-profile-mcp
 """
 
@@ -70,6 +70,7 @@ OUTSIDE = (
     "NOTICE",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
     "REPRODUCIBILITY.md",
 )
 
@@ -127,7 +128,7 @@ def compute() -> dict:
     manifest = "".join(f"{digest}  {name}\n" for name, digest in sorted(inside.items()))
     return {
         "scope_version": SCOPE_VERSION,
-        "algorithm": "sha256 over the sorted 'digest  path' lines of the files inside the seal",
+        "algorithm": "sha256 over the 'digest  path' lines of the files inside the seal, in path order",
         "chain_hash": hashlib.sha256(manifest.encode()).hexdigest(),
         "inside_count": len(inside),
         "inside": inside,
@@ -145,7 +146,7 @@ def write() -> int:
         "",
         f"`chain_hash`: `{data['chain_hash']}`",
         "",
-        "SHA-256 over the sorted `digest  path` lines of the files inside the seal "
+        "SHA-256 over the `digest  path` lines of the files inside the seal, in path order "
         f"({data['inside_count']} files). Recompute with `python3 make_provenance.py --verify`.",
         "",
         "## Inside the seal",

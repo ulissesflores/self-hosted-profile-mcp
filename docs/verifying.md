@@ -6,11 +6,11 @@ run is what is published, using standard tools and no trust in this document.
 | Layer | What it proves | How to check |
 |---|---|---|
 | Tests | The behaviour the README claims | `uv run pytest -q` |
-| Checksums | The files of a checkout are byte-for-byte the recorded ones; a downloaded wheel and sdist are the ones that were built | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
+| Checksums | Every file listed in `REPO-SHA256SUMS` is byte-for-byte the recorded one in a checkout; a downloaded wheel and sdist match the digests in the `SHA256SUMS` file built with them | `python3 scripts/make_checksums.py --verify REPO-SHA256SUMS` from a checkout; `sha256sum -c --strict SHA256SUMS` in the folder with the downloaded wheel and sdist |
 | Integrity seal | The code, tests, workflows and lock of a checkout hash to the published `chain_hash` ([ADR 0010](adr/0010-seal-scope.md)) | `python3 make_provenance.py --verify` |
-| Paper numbers | Every number the technical note cites is read from a committed measurement, and the scripts reproduce it | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
-| Build attestation | A release file was built by this repository's CI from a given commit | `gh attestation verify <file> --repo <owner>/<repo>` |
-| Signed commits | The maintainer made them (tags will be signed too once a release exists) | `git log --show-signature` |
+| Paper numbers | Every number registered in `data/paper_numbers.json` matches its source: a value in a committed data file, or the live test count from `pytest --collect-only`; `--rerun` reruns the measurement scripts | `uv run python scripts/verify_paper_numbers.py --verify --rerun` (see [measurements](measurements.md)) |
+| Build attestation | A wheel or sdist was built by this repository's CI from a given commit (recorded by every successful CI run on `main`) | `gh attestation verify <file> --repo <owner>/<repo> --source-digest <commit> --signer-workflow <owner>/<repo>/.github/workflows/ci.yml` ([how](#build-attestation)) |
+| Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag <tag>` ([for a release](#build-attestation)) |
 | License coverage | Every file states its license | `uvx --from "reuse[charset-normalizer]" reuse lint` |
 | Repository hygiene | Pinned actions, minimal permissions, dependency updates | the [OpenSSF Scorecard](https://securityscorecards.dev/) of the repository |
 
@@ -38,9 +38,34 @@ to the workflow run and commit that produced it.
 gh attestation verify dist/self_hosted_profile_mcp-<version>-py3-none-any.whl --repo <owner>/<repo>
 ```
 
-## Signed commits (and tags, later)
+Without more options the command accepts an attestation from any commit of the repository. Take the wheel, the
+source archive and `SHA256SUMS` from the `dist` artifact of the successful CI run on the commit you mean to check,
+and make the verification demand that commit (for a release, the commit of its signed tag). The first check
+accepts the tag only if the maintainer's SSH key signed it: use an `allowed_signers` file that holds that one key
+and nothing else, built as [Signed commits and tags](#signed-commits-and-tags) describes, so the principal
+`repo-signer` names exactly that key; a tag signed by any other key stops the script:
 
-Commits are signed with an SSH key. GitHub marks them "Verified" when the matching public key is registered as
+```bash
+set -e                                   # stop at the first check that fails
+TAG="<tag>"                              # the release you check, e.g. v1.0.0
+REPO="<owner>/<repo>"                    # the canonical repository, never a fork
+git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag "$TAG" > verify-tag.log 2>&1
+grep 'Good "git" signature for repo-signer with' verify-tag.log   # the key listed as repo-signer
+COMMIT=$(git rev-parse "$TAG^{commit}")
+WHEEL=(dist/*.whl); SDIST=(dist/*.tar.gz)
+if ! { [ ${#WHEEL[@]} -eq 1 ] && [ -f "${WHEEL[0]}" ] && [ ${#SDIST[@]} -eq 1 ] && [ -f "${SDIST[0]}" ]; }; then
+  echo "expected exactly one wheel and one sdist in dist/"; exit 1
+fi
+for f in "${WHEEL[0]}" "${SDIST[0]}"; do
+  gh attestation verify "$f" --repo "$REPO" --source-digest "$COMMIT" \
+    --signer-workflow "$REPO/.github/workflows/ci.yml"
+done
+echo "both build files were attested by ci.yml from $COMMIT"
+```
+
+## Signed commits and tags
+
+Commits the maintainer makes are signed with an SSH key. GitHub marks them "Verified" when the matching public key is registered as
 a signing key on the maintainer's account, and lists those keys at
 `https://api.github.com/users/<account>/ssh_signing_keys`. To check a clone on your own machine, put that
 public key in an `allowed_signers` file under a neutral principal name:
@@ -54,8 +79,12 @@ git config gpg.ssh.allowedSignersFile ./allowed_signers
 git log --show-signature -1
 ```
 
-There are no tags yet. When the first release is cut, its tag will be a signed annotated tag and
-`git verify-tag <tag>` will check it the same way.
+Release tags are signed annotated tags, made with the same key; `git verify-tag <tag>` checks one the same way.
+
+The squash commits on `main` that GitHub creates when it merges a pull request (committer `GitHub`) are signed
+by GitHub with its own GPG key, not with the maintainer's key. GitHub marks them "Verified"; to check one locally,
+import GitHub's public key (https://github.com/web-flow.gpg) with `gpg --import` and run
+`git log --show-signature -1 <commit>`.
 
 ## Reproducible tests, pinned dependencies
 

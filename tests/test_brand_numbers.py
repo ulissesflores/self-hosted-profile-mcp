@@ -142,7 +142,7 @@ def test_readme_numbers_and_assets_agree(lang):
 
 
 def test_readmes_have_the_same_numbers_and_sections():
-    """Parity: same count of sections (##), same numeric tokens that matter, same links to docs."""
+    """Parity: same count of sections (##), same ``docs/`` files linked (anchors ignored), and the test count present."""
     per = {lang: (ROOT / READMES[lang]).read_text(encoding="utf-8") for lang in LANGS}
     sections = {lang: len(re.findall(r"^## ", t, flags=re.M)) for lang, t in per.items()}
     assert len(set(sections.values())) == 1, sections

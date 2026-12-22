@@ -11,9 +11,10 @@
 
 ![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![pruebas: 420](https://img.shields.io/badge/tests-420-0f766e)
+![pruebas: 425](https://img.shields.io/badge/tests-425-0f766e)
 ![servidor MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18493/badge)](https://www.bestpractices.dev/projects/18493)
 
 </div>
 
@@ -26,7 +27,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="0 secciones marcadas por defecto; 4 herramientas, todas filtradas por el permiso de la app; 4 direcciones de retorno integradas; 420 pruebas" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="0 secciones marcadas por defecto; 4 herramientas, todas filtradas por el permiso de la app; 4 direcciones de retorno integradas; 425 pruebas" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 ## Por qué existe: seis dolores, y la pieza que resuelve cada uno
@@ -58,9 +59,9 @@ la app no recibió responde exactamente igual que una sección que no existe.
 ## Inicio rápido (sin servidor)
 
 ```bash
-git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
+git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 420 passed
+uv run pytest -q          # 425 passed
 uv run python examples/demo.py
 ```
 
@@ -107,7 +108,8 @@ que puedes ejecutar, los mensajes JSON y el inicio de sesión de arriba, paso a 
 
 Las versiones y los builds deben poder ser comprobados por cualquiera: consulta [docs/verifying.md](docs/verifying.md)
 para el archivo de checksums, commits firmados, atestación de build y la comprobación de licencias REUSE. Los
-commits se firman con una clave SSH; las etiquetas también se firmarán cuando exista un release (aún no hay).
+commits y las etiquetas de versión del mantenedor se firman con una clave SSH; los commits de squash que GitHub
+crea al fusionar un pull request llevan la firma del propio GitHub.
 
 ```bash
 uv run pytest -q                 # la suite, con las guardas de privacidad y de números
@@ -118,14 +120,35 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # cada archivo declara su li
 
 ```text
 src/profile_mcp/      el servidor (núcleo, permisos, retornos, panel, pantalla de consentimiento, MCP local)
-tests/                420 pruebas, incluidas las que fijan los ganchos de FastMCP y los ejemplos de la documentación
+tests/                425 pruebas, incluidas las que fijan los ganchos de FastMCP y los ejemplos de la documentación
 docs/                 dolores, cómo funciona MCP, arquitectura, autoalojamiento, verificación, adr/
 deploy/               unidad de systemd, fragmentos de nginx, plantilla del archivo de entorno
 examples/             un perfil de ejemplo genérico, descripciones, un archivo sensible local, una demo sin conexión
 assets/               banner, tarjetas de hallazgos y grabaciones de la demo (generados por código)
 ```
 
-## Contribuir, seguridad, licencia
+## Cómo citar
 
-[CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) (informa de vulnerabilidades en privado) ·
-[MIT](LICENSE) ([por qué](docs/adr/0008-mit-license.md)).
+Cita el software a partir de [CITATION.cff](CITATION.cff); el botón "Cite this repository" de GitHub lee el mismo archivo.
+
+```bibtex
+@software{self_hosted_profile_mcp,
+  author  = {Flores, Carlos Ulisses},
+  title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
+}
+```
+
+## Cómo contribuir
+
+Empieza por la guía de contribución ([English](CONTRIBUTING.md) · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)): preparación, pruebas primero, las garantías que un cambio debe
+mantener y las comprobaciones que ejecuta un pull request. Las issues usan los formularios de
+`.github/ISSUE_TEMPLATE/`, y los pull requests la plantilla de `.github/`. La participación sigue el Código de Conducta ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/community/CODE_OF_CONDUCT.pt-BR.md) · [Español](docs/community/CODE_OF_CONDUCT.es.md) · [Italiano](docs/community/CODE_OF_CONDUCT.it.md) · [עברית](docs/community/CODE_OF_CONDUCT.he.md)). Las
+vulnerabilidades se informan en privado, como explica [SECURITY.md](SECURITY.md).
+
+## Licencia
+
+[MIT](LICENSE) ([por qué](docs/adr/0008-mit-license.md)), excepto el código de conducta, que es el texto del
+Contributor Covenant bajo [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (consulta [NOTICE](NOTICE)).

@@ -24,24 +24,27 @@ Some facts cannot be re-derived, only checked against a record made at the time:
 
 | Evidence | What it proves | How to check |
 |---|---|---|
-| OpenTimestamps and RFC 3161 stamps in `timestamps/` | The `chain_hash` existed no later than the stamp | `ots verify`, `openssl ts -verify` (see [docs/verifying.md](docs/verifying.md)) |
-| Signed tag and signed commits | The maintainer made them | `git verify-tag`, `git log --show-signature` |
-| Release assets with a build attestation | The wheel and sdist were built by this repository's CI from the tagged commit | `gh attestation verify` |
+| Signed commits and tags | The maintainer's SSH key signed them (GitHub's key, for the squash commits it creates on `main`) | `git log --show-signature`, `git verify-tag` ([for a release](docs/verifying.md#build-attestation)) |
+| Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; every successful CI run on `main` records one | `gh attestation verify` with the commit and workflow pinned ([docs/verifying.md](docs/verifying.md#build-attestation)) |
 
 ## Two ways to check
 
-- **Track 1 (light, minutes):** `uv sync --frozen && uv run pytest -q`, or open `colab/replication.ipynb` in Google
-  Colab, which clones the tagged version and recomputes the seal by itself.
-- **Track 2 (full):** Track 1, then the seal-2 checks above on a downloaded release.
+- **Track 1 (light, minutes):** `uv sync --frozen && uv run python run_all.py`, or open `colab/replication.ipynb` in Google
+  Colab, which clones the tag or commit named by `REF` in its parameter cell (`v1.0.0` by default, which works once that tag exists;
+  before it, set `REF` to the release-candidate tag `v1.0.0-rc1` or to a commit SHA) and recomputes the seal by
+  itself. The seal check needs a git checkout: it lists files with `git ls-files`.
+- **Track 2 (full):** Track 1, then the seal-2 checks above: verify the signed tag, then verify the attestation of
+  each build file and compare the source commit it reports with the tag's commit, as
+  [docs/verifying.md](docs/verifying.md#build-attestation) explains.
 
 ## What cannot be re-run
 
-- The timestamps and attestations depend on external services (Bitcoin, a timestamping authority, GitHub). You
-  verify the record; you do not repeat the event.
+- The build attestations depend on GitHub's attestation service. You verify the record; you do not repeat the event.
 - The real sign-in with GitHub and with an AI app needs your own accounts and a live server. The test suite
   exercises the same code paths with a stub identity provider; it does not call GitHub.
 - Two manual walk-throughs in a real browser (the second with a simulated sign-in) found and then confirmed the
   fix for a consent and revocation defect. They are observations kept in
   [docs/browser-walk-2026-12-21.md](docs/browser-walk-2026-12-21.md), with what they do not prove; the
   automated trace of that fix is `tests/test_browser_origin.py`.
-- The seal says the files are the ones that were tested, not that the documentation around them is right.
+- The seal says the sealed files of a checkout match the recorded `chain_hash`, not that the documentation around them
+  is right. To tie it to a release, compare it with the `chain_hash` of the signed tag's commit.

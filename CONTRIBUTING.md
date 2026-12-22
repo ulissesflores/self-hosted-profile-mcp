@@ -1,12 +1,14 @@
 # Contributing
 
+**English** · [Português (Brasil)](docs/community/CONTRIBUTING.pt-BR.md) · [Español](docs/community/CONTRIBUTING.es.md) · [Italiano](docs/community/CONTRIBUTING.it.md) · [עברית](docs/community/CONTRIBUTING.he.md)
+
 Thanks for looking. This is a small project with a narrow goal: one person's profile, served safely to AI apps.
 Changes that keep it small and keep the guarantees in the README true are the easiest to accept.
 
 ## Set up
 
 ```bash
-git clone https://github.com/YOUR-ACCOUNT/self-hosted-profile-mcp.git && cd self-hosted-profile-mcp
+git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git && cd self-hosted-profile-mcp
 uv sync
 uv run pytest -q
 uv run ruff check .
@@ -14,7 +16,7 @@ uv run ruff format --check .
 uv run interrogate .      # every module, class and function has a docstring (numpy style)
 ```
 
-Python 3.13 and [uv](https://docs.astral.sh/uv/) are the only requirements. The tests need no network and no
+Git, Python 3.13 and [uv](https://docs.astral.sh/uv/) are the only requirements. The tests need no network and no
 GitHub account.
 
 ## Before you open a pull request
@@ -48,3 +50,5 @@ you can (see [docs/verifying.md](docs/verifying.md)).
 ## Security
 
 Do not open public issues for vulnerabilities; see [SECURITY.md](SECURITY.md).
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).

@@ -25,6 +25,10 @@ dev = [
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
+[tool.hatch.build.targets.sdist]
+# The code of conduct is CC BY 4.0 (REUSE.toml); the Python archives carry only the MIT files they declare.
+exclude = ["CODE_OF_CONDUCT.md", "docs/community/CODE_OF_CONDUCT.*.md", "LICENSES/CC-BY-4.0.txt"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/profile_mcp"]
 

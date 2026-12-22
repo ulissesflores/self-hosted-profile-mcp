@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
+# SPDX-License-Identifier: MIT
+name: Something does not run or does not verify
+description: A command from the documentation fails, or an integrity check does not pass on an unmodified copy.
+title: "[run] "
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: The command you ran
+      description: Copy it from the repository root. Replace personal paths, account names and tokens with placeholders.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Point to the documentation line that says so.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What happened
+      description: The last lines of the output, with the error, redacted the same way. Never paste profile contents; for a privacy or security problem use the private form instead.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The tag or the abbreviated commit ID (`git rev-parse --short HEAD`).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: Operating system and Python version.
+    validations:
+      required: true
+  - type: checkboxes
+    id: unmodified
+    attributes:
+      label: Checks
+      options:
+        - label: "`uv run python make_provenance.py --verify` was run on an unmodified checkout"
+        - label: I did not paste any secret, token or personal data
+          required: true

@@ -378,7 +378,7 @@
     {
       "id": "tests.collected",
       "claim": "tests pytest collects (parametrised cases counted one by one)",
-      "value": 420,
+      "value": 425,
       "unit": "tests",
       "script": "scripts/verify_paper_numbers.py",
       "script_sha256": "54aaf169c26a3e9357dbcd4024e40f147935a971e7672798a01eef69ae5d004f",

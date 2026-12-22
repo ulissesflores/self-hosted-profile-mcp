@@ -13,19 +13,27 @@ inside the seal, every citation would change the hash it cites.
 ## Decision
 
 The seal covers what *runs or decides behavior*: `src/`, `tests/`, `scripts/`, `fuzz/`, `examples/`,
-`deploy/`, `.github/`, `colab/`, `LICENSES/`, `pyproject.toml`, `uv.lock`, `.python-version`, `LICENSE`,
+`ablation/`, `data/`, `deploy/`, `.github/`, `colab/`, `LICENSES/`, `pyproject.toml`, `uv.lock`, `.python-version`, `LICENSE`,
 `run_all.py` and `make_provenance.py`.
 
 It does not cover what *describes or certifies*: `docs/` (including the paper and the research trail),
 `assets/`, `timestamps/`, `output/`, every `README*`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`,
-`.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md` and `REPRODUCIBILITY.md`.
+`.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `REPRODUCIBILITY.md`.
+
+A few files outside the seal are read by checks: the tests run the example under `docs/mcp-in-8-lines/` and read
+`assets/brand/facts.json`, and the CI step `reuse lint` reads `REUSE.toml`. A change to them can change the result of
+those checks, not the `chain_hash`.
+
+`make_provenance.py --verify` recomputes the `chain_hash` and the digest of every sealed file and compares them with
+`output/provenance.json`. It does not check the list of outside files in that JSON, nor `output/hash-chain.md`, a
+readable copy of the same manifest; both are regenerated with it and committed together.
 
 The two lists live in `make_provenance.py` (`INSIDE`, `OUTSIDE`). A test walks `git ls-files` and fails if any
 path is in neither list or in both, so a new file cannot silently escape the decision. Another test pins the
 boundary: changing a byte of `README.md` keeps the hash; changing a byte under `src/` changes it and turns
 `--verify` red.
 
-After the seal is frozen and timestamped for a release, nothing inside it changes until the tag. Metadata that
+After the seal is frozen for a release (and timestamped, when a stamp is made), nothing inside it changes until the tag. Metadata that
 must change afterwards (DOIs, the Zenodo record's state, the paper) is outside by construction, so adding it is a
 check of the same hash, not a new seal.
 
