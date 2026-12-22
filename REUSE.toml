@@ -8,7 +8,8 @@ SPDX-FileCopyrightText = "2026 self-hosted-profile-mcp contributors"
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
-# The Code of Conduct is the Contributor Covenant 2.1 text (CC BY 4.0) and its official translations.
+# The Code of Conduct is the Contributor Covenant 2.1 text (CC BY 4.0), its official Portuguese, Spanish and Italian
+# translations and an unofficial Hebrew translation.
 path = ["CODE_OF_CONDUCT.md", "docs/community/CODE_OF_CONDUCT.*.md"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2014 Coraline Ada Ehmke", "2026 self-hosted-profile-mcp contributors"]

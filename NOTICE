@@ -1,7 +1,9 @@
 Self-hosted-profile-mcp
 Copyright 2026 the self-hosted-profile-mcp contributors.
 
-Code is released under the MIT License (see LICENSE). Documents and figures of the technical note, when published,
+Code and documentation are released under the MIT License (see LICENSE), except the code of conduct
+(CODE_OF_CONDUCT.md and its translations in docs/community/), which is the Contributor Covenant text under CC-BY-4.0
+(see LICENSES/CC-BY-4.0.txt and REUSE.toml). Documents and figures of the technical note, when published,
 are released under CC-BY-4.0 (see docs/adr/0011-licenses-mit-code-cc-by-documents.md).
 
 The name "Codex Hash Research Laboratory" and its logo are marks of their owner and are not covered by either license.

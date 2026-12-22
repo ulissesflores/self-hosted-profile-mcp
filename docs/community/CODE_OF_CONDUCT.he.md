@@ -1,5 +1,6 @@
 <!--
-SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke; 2026 self-hosted-profile-mcp contributors
+SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke
+SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
@@ -43,7 +44,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ## אכיפה
 
-ניתן לדווח על מקרים של התנהגות פוגענית, מטרידה או בלתי מקובלת בדרך אחרת למנהיגי הקהילה האחראים לאכיפה דרך טופס הדיווח הפרטי של מאגר זה בכתובת https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (כתבו "דיווח על התנהלות" בכותרת; הטופס פרטי ונגיש למתחזק בלבד). כל התלונות ייבדקו וייחקרו במהירות ובהגינות.
+ניתן לדווח על מקרים של התנהגות פוגענית, מטרידה או בלתי מקובלת בדרך אחרת למנהיגי הקהילה האחראים לאכיפה דרך טופס הדיווח הפרטי של מאגר זה בכתובת https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (כתבו "Conduct report" בכותרת; הדיווח גלוי רק למי שכתב אותו ולמתחזקי המאגר). כל התלונות ייבדקו וייחקרו במהירות ובהגינות.
 
 כל מנהיגי הקהילה מחויבים לכבד את הפרטיות והביטחון של מי שמדווחים על כל אירוע.
 
@@ -91,4 +92,4 @@ SPDX-License-Identifier: CC-BY-4.0
 
 ---
 
-תרגום לעברית של Contributor Covenant 2.1 (CC BY 4.0). אין גרסה רשמית בעברית; התרגום נעשה מהנוסח האנגלי הרשמי ונבדק בידי מודל אחר. הנוסח המחייב הוא האנגלי. המקור: https://www.contributor-covenant.org/version/2/1/code_of_conduct/
+תרגום לא רשמי לעברית של Contributor Covenant 2.1 (CC BY 4.0), מהנוסח האנגלי הרשמי. אין גרסה רשמית בעברית; הנוסח המחייב הוא האנגלי. המקור: https://www.contributor-covenant.org/version/2/1/code_of_conduct/

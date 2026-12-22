@@ -8,7 +8,7 @@ body:
     id: command
     attributes:
       label: The command you ran
-      description: Copy it exactly, from the repository root.
+      description: Copy it from the repository root. Replace personal paths, account names and tokens with placeholders.
       render: shell
     validations:
       required: true
@@ -23,7 +23,7 @@ body:
     id: observed
     attributes:
       label: What happened
-      description: The last lines of the output, with the error.
+      description: The last lines of the output, with the error, redacted the same way. Never paste profile contents; for a privacy or security problem use the private form instead.
       render: text
     validations:
       required: true

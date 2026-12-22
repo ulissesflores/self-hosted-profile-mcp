@@ -29,7 +29,7 @@ uv run interrogate .      # לכל מודול, מחלקה ופונקציה יש 
 
 <div dir="rtl">
 
-הדרישות היחידות הן Python 3.13 ו-[uv](https://docs.astral.sh/uv/). הבדיקות אינן זקוקות לרשת או לחשבון GitHub.
+הדרישות היחידות הן Git,‏ Python 3.13 ו-[uv](https://docs.astral.sh/uv/). הבדיקות אינן זקוקות לרשת או לחשבון GitHub.
 
 ## לפני שפותחים pull request
 

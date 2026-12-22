@@ -147,4 +147,5 @@ Code of Conduct ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/com
 
 ## License
 
-[MIT](LICENSE) ([why](docs/adr/0008-mit-license.md)).
+[MIT](LICENSE) ([why](docs/adr/0008-mit-license.md)), except the code of conduct, which is the Contributor Covenant
+text under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).

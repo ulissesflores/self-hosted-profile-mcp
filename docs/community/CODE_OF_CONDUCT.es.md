@@ -1,5 +1,6 @@
 <!--
-SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke; 2026 self-hosted-profile-mcp contributors
+SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke
+SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
@@ -42,11 +43,7 @@ Los administradores de la comunidad tendrán el derecho y la responsabilidad de 
 
 ## Alcance
 
-Este código de conducta aplica tanto a espacios del proyecto como a espacios públicos donde un individuo esté en representación del proyecto o comunidad. Ejemplos de esto incluyen el uso de la cuenta oficial de correo electrónico, publicaciones a través de las redes sociales oficiales, o presentaciones con personas designadas en eventos en línea o no.
-
-## Aplicación
-
-Instancias de comportamiento abusivo, acosador o inaceptable de otro modo podrán ser reportadas a los administradores de la comunidad responsables del cumplimiento a través de el formulario privado de reporte de este repositorio, en https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (escribe "Reporte de conducta" en el título; el formulario es privado para el mantenedor). Todas las quejas serán evaluadas e investigadas de una manera puntual y justa.
+Este código de conducta aplica tanto a espacios del proyecto como a espacios públicos donde un individuo esté en representación del proyecto o comunidad. Ejemplos de esto incluyen el uso de la cuenta oficial de correo electrónico, publicaciones a través del formulario privado de reporte de este repositorio, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (escribe "Conduct report" en el título; el reporte solo es visible para quien lo escribe y para los mantenedores del repositorio). Todas las quejas serán evaluadas e investigadas de una manera puntual y justa.
 
 Todos los administradores de la comunidad están obligados a respetar la privacidad y la seguridad de quienes reporten incidentes.
 
@@ -92,4 +89,4 @@ https://www.contributor-covenant.org/faq. Hay traducciones disponibles en https:
 
 ---
 
-Texto oficial en español del Contributor Covenant 2.1 (CC BY 4.0), fuente https://www.contributor-covenant.org/es/version/2/1/code_of_conduct/ ; solo se completó el método de contacto.
+Texto oficial en español del Contributor Covenant 2.1 (CC BY 4.0), fuente https://www.contributor-covenant.org/es/version/2/1/code_of_conduct/ ; solo se completó el método de contacto. Donde este texto difiera del inglés, rige el texto en inglés.

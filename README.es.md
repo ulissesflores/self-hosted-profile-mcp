@@ -149,4 +149,5 @@ vulnerabilidades se informan en privado, como explica [SECURITY.md](SECURITY.md)
 
 ## Licencia
 
-[MIT](LICENSE) ([por qué](docs/adr/0008-mit-license.md)).
+[MIT](LICENSE) ([por qué](docs/adr/0008-mit-license.md)), excepto el código de conducta, que es el texto del
+Contributor Covenant bajo [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (consulta [NOTICE](NOTICE)).

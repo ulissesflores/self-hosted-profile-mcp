@@ -24,9 +24,10 @@ def test_versions_agree_across_package_citation_and_codemeta():
 
 
 def test_zenodo_metadata_is_closed_or_open_with_the_release_version():
-    """Accept ``.zenodo.json`` only in a valid phase.
+    """Accept ``.zenodo.json`` only in a valid state.
 
-    Phases: ``closed`` (before any release), or ``open`` with the package version or that version plus ``-rc1``.
+    States: ``closed`` with the package version, or ``open`` with the package version or that version plus
+    ``-rc1``. Whether the record may stay ``-rc1`` is a separate test, which looks at the citation files.
     """
     if ZENODO["access_right"] == "closed":
         assert ZENODO["version"] == VERSION
@@ -50,13 +51,15 @@ def test_the_license_is_mit_in_every_file():
     """Declare MIT in the package, the citation, the codemeta record and the archive metadata."""
     assert PYPROJECT["project"]["license"] == "MIT"
     assert CFF["license"] == "MIT"
-    assert CODEMETA["license"].endswith("/MIT")
+    assert CODEMETA["license"] == "https://spdx.org/licenses/MIT"
     assert ZENODO["license"] == "mit"
 
 
 def test_the_repository_url_is_the_same_everywhere():
-    """Point CITATION.cff and codemeta.json at one repository address."""
-    assert CFF["repository-code"] == CODEMETA["codeRepository"]
+    """Point CITATION.cff and codemeta.json at the one canonical repository address."""
+    canonical = "https://github.com/ulissesflores/self-hosted-profile-mcp"
+    assert CFF["repository-code"] == CODEMETA["codeRepository"] == canonical
+    assert CFF.get("url", canonical) == canonical
 
 
 def test_title_and_description_are_the_same_text_in_all_three_files():
@@ -70,33 +73,38 @@ def test_title_and_description_are_the_same_text_in_all_three_files():
 
 
 LICENCE_NOTE = (
-    "The software is released under the MIT License. "
+    "The software is released under the MIT License, except the code of conduct, which is the Contributor "
+    "Covenant text under CC BY 4.0. "
     "The accompanying report, when published, is released under CC BY 4.0 in its own records."
 )
 
 
 def test_an_open_archive_record_carries_exactly_the_licence_note():
-    """Require, once ``access_right`` is ``open``, the licence note word for word, matching ``NOTICE``."""
+    """Require, once ``access_right`` is ``open``, the licence note word for word, and ``NOTICE`` to agree with it."""
     if ZENODO["access_right"] == "open":
         assert ZENODO["notes"] == LICENCE_NOTE
+    notice = " ".join((ROOT / "NOTICE").read_text(encoding="utf-8").split())
+    assert "MIT License" in notice and "code of conduct" in notice and "CC-BY-4.0" in notice
 
 
 def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads():
-    """Name the publisher under ``imprint_publisher``, the key the archive maps to the record's publisher.
+    """Name the publisher under ``imprint_publisher`` and never under a top-level ``publisher`` key.
 
-    The archive ignores a top-level ``publisher`` key in ``.zenodo.json``, so a record built from it would carry
-    the archive's default publisher instead of the laboratory.
+    The archive ignores a top-level ``publisher`` key in ``.zenodo.json``. A software record of the same laboratory
+    archived from ``imprint_publisher`` (10.5281/zenodo.25517862) carries the laboratory as its publisher. This test
+    checks the file; the published record itself is checked after archiving.
     """
     assert ZENODO.get("imprint_publisher") == "Codex Hash Research Laboratory"
     assert "publisher" not in ZENODO
 
 
 def test_the_release_candidate_version_is_dropped_once_the_citation_carries_a_doi():
-    """Allow ``-rc1`` in ``.zenodo.json`` only before the citation files carry a DOI.
+    """Allow ``-rc1`` in ``.zenodo.json`` only while no citation file carries an archive DOI.
 
-    The release candidate is archived first to obtain the DOI; the final release adds that DOI to the citation
-    files, and from then on the archive record must carry the package version itself.
+    The release candidate is archived first, which creates the record's concept DOI. The final release cites that
+    concept DOI in ``CITATION.cff`` and ``codemeta.json``; from then on the archive record must carry the package
+    version itself. Any ``10.5281/zenodo.`` DOI in either file counts, so neither file can carry it alone.
     """
-    citation_text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    if "10.5281/zenodo." in citation_text or CFF.get("identifiers") or CFF.get("doi"):
+    texts = [(ROOT / name).read_text(encoding="utf-8") for name in ("CITATION.cff", "codemeta.json")]
+    if any("10.5281/zenodo." in text for text in texts):
         assert ZENODO["version"] == VERSION

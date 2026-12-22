@@ -25,12 +25,13 @@ Some facts cannot be re-derived, only checked against a record made at the time:
 | Evidence | What it proves | How to check |
 |---|---|---|
 | Signed commits and tags | The maintainer made them | `git log --show-signature`, `git verify-tag` (see [docs/verifying.md](docs/verifying.md)) |
-| Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; the CI records one on every push to `main` | `gh attestation verify` |
+| Build attestation of the wheel and sdist | They were built by this repository's CI from a given commit; every successful CI run on `main` records one | `gh attestation verify` |
 
 ## Two ways to check
 
 - **Track 1 (light, minutes):** `uv sync --frozen && uv run pytest -q`, or open `colab/replication.ipynb` in Google
-  Colab, which clones the reference set in its first cell (a tag or a commit) and recomputes the seal by itself.
+  Colab, which clones the tag or commit named by `REF` in its parameter cell (`v1.0.0` by default) and recomputes
+  the seal by itself. The seal check needs a git checkout: it lists files with `git ls-files`.
 - **Track 2 (full):** Track 1, then the seal-2 checks above on the commit and the build files you downloaded.
 
 ## What cannot be re-run
@@ -42,4 +43,5 @@ Some facts cannot be re-derived, only checked against a record made at the time:
   fix for a consent and revocation defect. They are observations kept in
   [docs/browser-walk-2026-12-21.md](docs/browser-walk-2026-12-21.md), with what they do not prove; the
   automated trace of that fix is `tests/test_browser_origin.py`.
-- The seal says the files are the ones that were tested, not that the documentation around them is right.
+- The seal says the sealed files of a checkout match the recorded `chain_hash`, not that the documentation around them
+  is right. To tie it to a release, compare it with the `chain_hash` of the signed tag's commit.

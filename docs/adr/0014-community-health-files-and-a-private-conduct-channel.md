@@ -12,10 +12,11 @@ e-mail address in a public file would expose data without a need.
 
 1. `CODE_OF_CONDUCT.md` is the Contributor Covenant 2.1 (CC BY 4.0), official text, changed only where the text asks for a
    contact method. The official text exists in English, Portuguese (Brazil), Spanish and Italian. There is no official
-   Hebrew text: the Hebrew edition is a translation of the English text, read by a second model, and the English text is
-   the binding one. The four translations live in `docs/community/`.
+   Hebrew text: the Hebrew edition is an unofficial translation of the English text. The English text is the binding one
+   for every translation; the official translations differ from it in places, and each says so in its last line. The four translations live in `docs/community/`.
 2. A conduct report goes through the repository's private report form (the one `SECURITY.md` names), with "Conduct report"
-   in the title. No e-mail address is published.
+   in the title, in every language. A report there is visible only to its author and to the repository's maintainers. No
+   e-mail address is published.
 3. `CONTRIBUTING` exists in English and, in `docs/community/`, in the other four languages of the README. The English
    file is the reference when they differ.
 4. The issue forms ask for the command, what was expected, what happened, the version and the environment, or for the
@@ -30,10 +31,10 @@ e-mail address in a public file would expose data without a need.
 
 - A published e-mail address as the contact method: rejected, it exposes personal data and adds nothing the private form lacks.
 - Waiting for an official Hebrew text: rejected, the other four languages of the README would stay ahead of it indefinitely.
-- Machine translation without a second reader: rejected, an instruction that says what must not be edited has to survive translation.
+- Publishing a translation without review: rejected, an instruction that says what must not be edited has to survive translation.
 
 ## Consequences
 
 - The private form was built for vulnerabilities; the title convention is what routes a conduct report. With one maintainer
-  there is no independent body to appeal to, and this file says so instead of promising one.
+  there is no independent body to appeal to, and this record says so instead of promising one.
 - The four translations have to follow the English files; a change to a `CONTRIBUTING` file updates them in the same pull request.

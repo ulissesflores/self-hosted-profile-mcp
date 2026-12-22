@@ -149,4 +149,5 @@ segnalano in privato, come spiega [SECURITY.md](SECURITY.md).
 
 ## Licenza
 
-[MIT](LICENSE) ([perché](docs/adr/0008-mit-license.md)).
+[MIT](LICENSE) ([perché](docs/adr/0008-mit-license.md)), tranne il codice di condotta, che è il testo del Contributor
+Covenant sotto [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (vedi [NOTICE](NOTICE)).

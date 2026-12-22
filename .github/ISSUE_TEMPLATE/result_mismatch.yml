@@ -21,14 +21,14 @@ body:
     id: should
     attributes:
       label: What the data or the source support
-      description: Give the file that produced the number, or the source with its date. Every number the report cites is listed in `data/paper_numbers.json` and checked by `scripts/verify_paper_numbers.py`.
+      description: Give the file that produced the number, or the source with its date. The measured numbers are registered in `data/paper_numbers.json` and checked by `scripts/verify_paper_numbers.py`.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: How you checked
-      description: A command and its output is best.
+      description: A command and the relevant lines of its output, with personal paths and account names replaced by placeholders.
       render: shell
   - type: checkboxes
     id: privacy

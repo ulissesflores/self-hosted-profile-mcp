@@ -1,5 +1,6 @@
 <!--
-SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke; 2026 self-hosted-profile-mcp contributors
+SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke
+SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
@@ -43,7 +44,7 @@ Questo Codice di Comportamento si applica sia all'interno degli spazi della comu
 
 ## Applicazione
 
-I casi di comportamento abusivo, molesto o altrimenti inaccettabile possono essere presentate contattando i responsabili dell'applicazione di questo Codice di Condotta della comunità all'indirizzo il modulo privato di segnalazione di questo repository, all'indirizzo https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (scrivi "Segnalazione di condotta" nel titolo; il modulo è privato per il manutentore). Tutti i reclami saranno prontamente esaminati ed indagati.
+I casi di comportamento abusivo, molesto o altrimenti inaccettabile possono essere presentate contattando i responsabili dell'applicazione di questo Codice di Condotta della comunità all'indirizzo https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (il modulo privato di segnalazione di questo repository; scrivi "Conduct report" nel titolo; la segnalazione è visibile solo a chi la scrive e ai maintainer del repository). Tutti i reclami saranno prontamente esaminati ed indagati.
 
 Tutte le guide della comunità sono obbligate a mantenere la riservatezza della persona che ha riportato il caso.
 
@@ -92,4 +93,4 @@ Per riposte a domande comuni riguardo questo codice di condotta,controlla le dom
 
 ---
 
-Testo ufficiale in italiano del Contributor Covenant 2.1 (CC BY 4.0), fonte https://www.contributor-covenant.org/it/version/2/1/code_of_conduct/ ; è stato compilato solo il metodo di contatto.
+Testo ufficiale in italiano del Contributor Covenant 2.1 (CC BY 4.0), fonte https://www.contributor-covenant.org/it/version/2/1/code_of_conduct/ ; è stato compilato solo il metodo di contatto. Dove questo testo differisce dall'inglese, fa fede il testo inglese.

@@ -20,12 +20,15 @@ It does not cover what *describes or certifies*: `docs/` (including the paper an
 `assets/`, `timestamps/`, `output/`, every `README*`, `CITATION.cff`, `codemeta.json`, `.zenodo.json`,
 `.gitignore`, `REUSE.toml`, `NOTICE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` and `REPRODUCIBILITY.md`.
 
+A few files outside the seal are read by tests: the example under `docs/mcp-in-8-lines/`, `assets/brand/facts.json`
+and `REUSE.toml`. A change to them shows up as a test result, not as a new `chain_hash`.
+
 The two lists live in `make_provenance.py` (`INSIDE`, `OUTSIDE`). A test walks `git ls-files` and fails if any
 path is in neither list or in both, so a new file cannot silently escape the decision. Another test pins the
 boundary: changing a byte of `README.md` keeps the hash; changing a byte under `src/` changes it and turns
 `--verify` red.
 
-After the seal is frozen and timestamped for a release, nothing inside it changes until the tag. Metadata that
+After the seal is frozen for a release (and timestamped, when a stamp is made), nothing inside it changes until the tag. Metadata that
 must change afterwards (DOIs, the Zenodo record's state, the paper) is outside by construction, so adding it is a
 check of the same hash, not a new seal.
 

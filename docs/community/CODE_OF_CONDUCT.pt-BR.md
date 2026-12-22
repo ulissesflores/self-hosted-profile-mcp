@@ -1,5 +1,6 @@
 <!--
-SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke; 2026 self-hosted-profile-mcp contributors
+SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke
+SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
@@ -43,7 +44,7 @@ Este Código de Conduta se aplica dentro de todos os espaços da comunidade e ta
 
 ## Aplicação
 
-Ocorrências de comportamentos abusivos, de assédio ou que sejam inaceitáveis por qualquer outro motivo poderão ser reportadas para a liderança da comunidade, responsável pela aplicação, via contato o formulário privado de relato deste repositório, em https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (escreva "Relato de conduta" no título; o formulário é privado para a mantenedora). Todas as reclamações serão revisadas e investigadas imediatamente e de maneira justa.
+Ocorrências de comportamentos abusivos, de assédio ou que sejam inaceitáveis por qualquer outro motivo poderão ser reportadas para a liderança da comunidade, responsável pela aplicação, via contato pelo formulário privado de relato deste repositório, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (escreva "Conduct report" no título; o relato fica visível só para quem o escreveu e para os mantenedores do repositório). Todas as reclamações serão revisadas e investigadas imediatamente e de maneira justa.
 
 A liderança da comunidade tem a obrigação de respeitar a privacidade e a segurança de quem reportar qualquer incidente.
 
@@ -92,4 +93,4 @@ Para obter respostas a perguntas comuns sobre este código de conduta, veja a p�
 
 ---
 
-Texto oficial em português do Contributor Covenant 2.1 (CC BY 4.0), fonte https://www.contributor-covenant.org/pt-br/version/2/1/code_of_conduct/ ; só o método de contato foi preenchido.
+Texto oficial em português do Contributor Covenant 2.1 (CC BY 4.0), fonte https://www.contributor-covenant.org/pt-br/version/2/1/code_of_conduct/ ; só o método de contato foi preenchido. Onde este texto diferir do inglês, vale o texto em inglês.

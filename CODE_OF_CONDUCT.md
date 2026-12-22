@@ -1,5 +1,6 @@
 <!--
-SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke; 2026 self-hosted-profile-mcp contributors
+SPDX-FileCopyrightText: 2014 Coraline Ada Ehmke
+SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 SPDX-License-Identifier: CC-BY-4.0
 -->
 
@@ -43,7 +44,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the private report form of this repository at https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (write "Conduct report" in the title; the form is private to the maintainer). All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement at the private report form of this repository, https://github.com/ulissesflores/self-hosted-profile-mcp/security/advisories/new (write "Conduct report" in the title; a report there is visible only to its author and to the repository's maintainers). All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the reporter of any incident.
 
@@ -91,4 +92,4 @@ For answers to common questions about this code of conduct, see the FAQ at [http
 
 ---
 
-Text of the Contributor Covenant 2.1 (CC BY 4.0, Coraline Ada Ehmke, stewarded by the Organization for Ethical Source), source https://www.contributor-covenant.org/version/2/1/code_of_conduct/ ; only the contact method is filled in.
+Text of the Contributor Covenant 2.1 (CC BY 4.0, Coraline Ada Ehmke, stewarded by the Organization for Ethical Source), source https://www.contributor-covenant.org/version/2/1/code_of_conduct/ ; only the contact method is filled in. This English text is the binding one. The translations in `docs/community/` are the official Contributor Covenant translations into Portuguese, Spanish and Italian, which differ from the English text in places, and an unofficial Hebrew translation.

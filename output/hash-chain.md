@@ -1,15 +1,15 @@
 # Hash chain
 
-`chain_hash`: `0cff9e86c767f17260e23ebee9d4b8b1e38d2ef274198d4628b95ac23aa596be`
+`chain_hash`: `b6e821ad09080eae8e1c893fd81474999ff2113fd14e0ef98a2c53f80ee3f7c9`
 
 SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 files). Recompute with `python3 make_provenance.py --verify`.
 
 ## Inside the seal
 
-- `3a931e048947c57d54c58b9e52661abe5031d6ac3e89a26dcab23aa43b3a63e8`  .github/ISSUE_TEMPLATE/bug_report.yml
-- `02ef2ea6124baaa3c3c3f79646335b39094ab72123c8b5f41d64372e3c7ac786`  .github/ISSUE_TEMPLATE/config.yml
-- `3748f0564c46a01744a69c4abfea691c7e54856d5f869ff3120e522cd346fd32`  .github/ISSUE_TEMPLATE/result_mismatch.yml
-- `0ae936bf2d965ca9452e154b9c0380f484597d9715db84a9135440bd97fc0b8c`  .github/PULL_REQUEST_TEMPLATE.md
+- `eb52ecfe95c3a4eb59ec981e1db2f8cbe5599106244cc6cc14b4c327911a26b5`  .github/ISSUE_TEMPLATE/bug_report.yml
+- `abce6081126c5a01929e8512c02deb6c958a4dc3d36e865953f70a30a3a08337`  .github/ISSUE_TEMPLATE/config.yml
+- `fb136ac300942dd45734b6b92b68afb9e617367966b0cb38af5cc2c6ecc277e9`  .github/ISSUE_TEMPLATE/result_mismatch.yml
+- `b29c9c26b3e972d314f806b84dc1203d6799f60efc3a7a03a276bf3a695d4024`  .github/PULL_REQUEST_TEMPLATE.md
 - `befdb4016fa84f89cebe7f6dd28f568e68e78bee177c447a8aff33d58d81d64d`  .github/dependabot.yml
 - `d82e7756d95ad0488ce1a46c6af2e6122113f10d3b1949bbdb113092267462fd`  .github/requirements/fuzz.in
 - `159c09d0720cca8881fa02fd501011cbe58b8025a917c0e92f6c1df8cc91a18d`  .github/requirements/fuzz.txt
@@ -79,7 +79,7 @@ SHA-256 over the sorted `digest  path` lines of the files inside the seal (88 fi
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
 - `6adec408ce4850e5d6ff128942e4e8316f89438eb96c9e247c5fee56ce313698`  tests/test_http_e2e.py
 - `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
-- `a68674448fd7926849cbc8cca6e150092fc98f747d65b14522316e082eb94012`  tests/test_metadata.py
+- `430e8a987fb058d7b69567a43b83f15fa4964b21102c862efeb8c1ac39ee1e23`  tests/test_metadata.py
 - `9a76557481b2ca10034cf7544518e111d157c8aecbfa4da8a1a7566e17ff6c28`  tests/test_no_state_handles.py
 - `05bbe6469fedcc29352e7d6381945bc35c7cbfdd59ec4c6892c4a0b53c7fed1f`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py

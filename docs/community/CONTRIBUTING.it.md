@@ -23,7 +23,7 @@ uv run ruff format --check .
 uv run interrogate .      # ogni modulo, classe e funzione ha una docstring (stile numpy)
 ```
 
-Python 3.13 e [uv](https://docs.astral.sh/uv/) sono gli unici requisiti. I test non richiedono rete né un account GitHub.
+Git, Python 3.13 e [uv](https://docs.astral.sh/uv/) sono gli unici requisiti. I test non richiedono rete né un account GitHub.
 
 ## Prima di aprire una pull request
 
