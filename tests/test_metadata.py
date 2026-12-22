@@ -12,9 +12,28 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-CFF = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
-CODEMETA = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
-ZENODO = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """A YAML loader that refuses a mapping with a repeated key, which would otherwise keep only the last value."""
+
+    def construct_mapping(self, node, deep=False):
+        """Build the mapping after checking that no key repeats."""
+        keys = [self.construct_object(key, deep=deep) for key, _ in node.value]
+        assert len(keys) == len(set(keys)), f"repeated key in a YAML mapping: {keys}"
+        return super().construct_mapping(node, deep)
+
+
+def _unique_keys(pairs: list) -> dict:
+    """Build a JSON object after checking that no key repeats."""
+    keys = [key for key, _ in pairs]
+    assert len(keys) == len(set(keys)), f"repeated key in a JSON object: {keys}"
+    return dict(pairs)
+
+
+CFF = yaml.load((ROOT / "CITATION.cff").read_text(encoding="utf-8"), Loader=_UniqueKeyLoader)
+CODEMETA = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
+ZENODO = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"), object_pairs_hook=_unique_keys)
 VERSION = PYPROJECT["project"]["version"]
 ORCID = "0000-0002-6034-7765"
 
@@ -120,7 +139,8 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
     ``{"@value": ...}`` object), or a list of either; any other shape fails the test.
 
-    A value is percent-decoded (at most 20 passes, or the test fails) and read in any case. An archive DOI counts
+    A value is percent-decoded (at most 20 passes, or the test fails) and read in any case; the archive prefix is
+    looked for after removing the tabs and newlines that URL parsers drop. An archive DOI counts
     only in one of the forms of ``ARCHIVE_REF``: ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after
     ``http(s)://doi.org/`` or ``http(s)://dx.doi.org/``, with nothing but whitespace around it; a landing-page URL
     without the archive prefix ``10.5281/`` is not a DOI. The test fails instead of skipping a value that holds that
@@ -139,11 +159,15 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         assert urllib.parse.unquote(value) == value, f"identifier still percent-encoded after 20 decodings: {value!r}"
         return value.lower()
 
+    def detected(value: str) -> bool:
+        """Whether a value holds the archive prefix once decoded and stripped of the tabs and newlines URLs drop."""
+        return "10.5281/" in re.sub(r"[\t\n\r]", "", decoded(value))
+
     def bare(value: str) -> str:
         """Return the archive DOI a value names in one of the accepted forms; refuse the archive prefix in any other."""
         value = decoded(value).strip()
         accepted = ARCHIVE_REF.fullmatch(value)
-        assert accepted or "10.5281/" not in value, f"archive DOI outside the accepted forms: {value!r}"
+        assert accepted or not detected(value), f"archive DOI outside the accepted forms: {value!r}"
         return accepted.group(1) if accepted else value
 
     def strings(node: object, path: tuple = ()) -> list[tuple[tuple, str]]:
@@ -180,7 +204,7 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         for path, text in strings(data):
             if path and path[0] in others or read_by_the_identifier_reader(data, path):
                 continue
-            if "10.5281/" in decoded(text):
+            if detected(text):
                 raise AssertionError(f"archive DOI outside the identifier fields: {path} = {text!r}")
 
     def archive(values: set[str]) -> set[str]:

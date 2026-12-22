@@ -47,16 +47,18 @@ and nothing else, built as [Signed commits and tags](#signed-commits-and-tags) d
 
 ```bash
 set -e                                   # stop at the first check that fails
-git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag <tag> > verify-tag.log 2>&1
+TAG=v1.0.0                               # the release you check
+REPO=$(gh repo view --json nameWithOwner --jq .nameWithOwner)   # the clone's GitHub repository
+git -c gpg.ssh.allowedSignersFile=./allowed_signers verify-tag "$TAG" > verify-tag.log 2>&1
 grep 'Good "git" signature for repo-signer with' verify-tag.log   # the key listed as repo-signer
-COMMIT=$(git rev-parse '<tag>^{commit}')
+COMMIT=$(git rev-parse "$TAG^{commit}")
 WHEEL=(dist/*.whl); SDIST=(dist/*.tar.gz)
 if ! { [ ${#WHEEL[@]} -eq 1 ] && [ -f "${WHEEL[0]}" ] && [ ${#SDIST[@]} -eq 1 ] && [ -f "${SDIST[0]}" ]; }; then
   echo "expected exactly one wheel and one sdist in dist/"; exit 1
 fi
 for f in "${WHEEL[0]}" "${SDIST[0]}"; do
-  gh attestation verify "$f" --repo <owner>/<repo> --source-digest "$COMMIT" \
-    --signer-workflow <owner>/<repo>/.github/workflows/ci.yml
+  gh attestation verify "$f" --repo "$REPO" --source-digest "$COMMIT" \
+    --signer-workflow "$REPO/.github/workflows/ci.yml"
 done
 echo "both build files were attested by ci.yml from $COMMIT"
 ```

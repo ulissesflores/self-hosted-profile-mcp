@@ -135,7 +135,7 @@ def test_denied_is_indistinguishable_from_nonexistent(granted: list[str], names:
 )
 @example(files=["01-about-me", "01-About-me", "99-a-symlink", "97-a-directory"])  # found by an earlier run
 def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
-    """List exactly the ``NN-slug.md`` regular files in the folder: never a directory, a symlink or another name."""
+    """List exactly the ``NN-slug.md`` regular files: never a directory, a symlink, a FIFO or another name."""
     import os
     import re
     import stat
@@ -147,7 +147,12 @@ def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
         (profile / "97-a-directory.md").mkdir()
         (profile / "98-target.txt").write_text("x", encoding="utf-8")
         os.symlink(profile / "98-target.txt", profile / "99-a-symlink.md")
+        if hasattr(os, "mkfifo"):
+            os.mkfifo(profile / "96-a-fifo.md")
+        fixtures = {"96-a-fifo", "97-a-directory", "99-a-symlink"}
         for f in files:
+            if f in fixtures:  # never open the FIFO, the directory or the symlink for writing
+                continue
             try:
                 (profile / f"{f}.md").write_text("x", encoding="utf-8")
             except OSError:
@@ -160,4 +165,4 @@ def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
         }
         listed = ProfileStore(profile, Path(tmp) / "proposals").list_sections()
         assert listed == sorted(regular)
-        assert "97-a-directory" not in listed and "99-a-symlink" not in listed
+        assert not fixtures & set(listed)
