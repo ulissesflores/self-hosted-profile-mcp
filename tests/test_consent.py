@@ -281,16 +281,24 @@ async def test_deny_stores_nothing(stack):
 
 
 async def test_invalid_csrf_stores_nothing(stack):
-    """Store nothing when the CSRF token is invalid."""
+    """Refuse, and store nothing for, a forged token and a real token sent by a browser that never got its cookie.
+
+    The framework checks the token and then the cookie that came with it. The two answers differ (400 and 403), so
+    neither check can hide the absence of the other.
+    """
     prov, app = stack
     await new_txn(prov)
+    form = {"txn_id": "t1", "action": "approve", "sec": ["01-about-me"]}
     async with app.router.lifespan_context(app):
-        async with http(app) as c:
-            await open_consent(c)
-            r = await c.post(
-                "/consent", data={"txn_id": "t1", "csrf_token": "forged", "action": "approve", "sec": ["01-about-me"]}
-            )
-    assert r.status_code in (400, 403)
+        async with http(app) as c, http(app) as victim:
+            _, csrf = await open_consent(c)
+            forged = await c.post("/consent", data={**form, "csrf_token": "forged"})
+            await owner_login(victim)  # an owner session, but this browser never opened the consent page
+            crossed = await victim.post("/consent", data={**form, "csrf_token": csrf})
+            control = await c.post("/consent", data={**form, "csrf_token": csrf})
+    assert (forged.status_code, crossed.status_code, control.status_code) == (400, 403, 302)
+    for r in (forged, crossed):
+        assert not [k for k in r.cookies if k.startswith("__Host-profile_pend_")]
     assert await prov.grants.get(app_key("app1", CB)) is None
 
 
