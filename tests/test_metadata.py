@@ -109,6 +109,8 @@ def test_the_archive_record_names_its_publisher_with_the_key_the_archive_reads()
 
 
 ARCHIVE_DOI = re.compile(r"^10\.5281/zenodo\.[0-9]+$")
+# The forms an archive DOI may take in a citation file: bare, with ``doi:``, or behind the DOI resolver.
+ARCHIVE_REF = re.compile(r"(?:doi:\s*|https?://(?:dx\.)?doi\.org/)?(10\.5281/zenodo\.[0-9]+)")
 
 
 def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
@@ -117,28 +119,25 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
     ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value
-    is percent-decoded (at most 20 times, or the test fails) and read in any case. It is a DOI when written bare,
-    with ``doi:``, or as the path of a ``doi.org`` or ``dx.doi.org`` URL with no query or fragment; an archive DOI
-    must then be ``10.5281/zenodo.<digits>``. Any other value that contains the archive prefix ``10.5281/`` fails the
-    test instead of being skipped; a landing-page URL without that prefix is not a DOI.
+    is percent-decoded (at most 20 passes, or the test fails) and read in any case. An archive DOI counts only in
+    one of the forms of ``ARCHIVE_REF``: ``10.5281/zenodo.<digits>`` bare, after ``doi:``, or after
+    ``https://doi.org/`` or ``https://dx.doi.org/``, with nothing else around it. Any other value that contains the
+    archive prefix ``10.5281/`` fails the test instead of being skipped, so an unusual spelling must be rewritten in
+    a plain form; a landing-page URL without that prefix is not a DOI.
     """
 
     def bare(value: str) -> str:
-        """Return a DOI written bare, with ``doi:`` or behind a DOI resolver; refuse the archive prefix in any other form."""
-        for _ in range(20):  # undo nested percent-encoding
-            value, previous = urllib.parse.unquote(value), value
-            if value == previous:
+        """Return the archive DOI a value names in one of the accepted forms; refuse the archive prefix in any other."""
+        for _ in range(20):  # undo nested percent-encoding, at most 20 passes
+            decoded = urllib.parse.unquote(value)
+            if decoded == value:
                 break
-        else:
-            raise AssertionError(f"identifier still percent-encoded after 20 decodings: {value!r}")
+            value = decoded
+        assert urllib.parse.unquote(value) == value, f"identifier still percent-encoded after 20 decodings: {value!r}"
         value = value.strip().lower()
-        url = urllib.parse.urlsplit(value)
-        resolver = (url.hostname or "").rstrip(".") in ("doi.org", "dx.doi.org")
-        if url.scheme in ("http", "https") and resolver and not url.query and not url.fragment:
-            value = url.path.lstrip("/")
-        value = value.removeprefix("doi:").strip()
-        assert value.startswith("10.5281/") or "10.5281/" not in value, f"archive DOI in a non-DOI form: {value!r}"
-        return value
+        accepted = ARCHIVE_REF.fullmatch(value)
+        assert accepted or "10.5281/" not in value, f"archive DOI outside the accepted forms: {value!r}"
+        return accepted.group(1) if accepted else value
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""
