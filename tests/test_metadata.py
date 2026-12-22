@@ -117,18 +117,20 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
     CITATION.cff: the software's own ``doi`` and ``identifiers`` of ``type: doi`` (not ``preferred-citation``).
     codemeta.json: ``identifier`` as a string, a ``PropertyValue`` object (its ``value`` a string or a JSON-LD
     ``{"@value": ...}`` object), or a list of either; any other shape fails the test. A value
-    with the archive's DOI prefix ``10.5281/`` (any case, with or without a resolver) but not of the form
-    ``10.5281/zenodo.<digits>`` fails the test instead of being skipped; a landing-page URL is not a DOI.
+    that contains the archive's DOI prefix ``10.5281/`` anywhere, after percent-decoding and in any case (so behind any
+    resolver, host spelling or wrapper), must be ``10.5281/zenodo.<digits>`` from there to its end, or the test
+    fails instead of skipping it; a landing-page URL is not a DOI.
     """
 
     def bare(value: str) -> str:
-        """Strip the resolver prefix from a DOI, after decoding a percent-encoded resolver path."""
-        value = value.strip()
-        url = urllib.parse.urlsplit(value)
-        if url.scheme in ("http", "https") and (url.hostname or "").rstrip(".") in ("doi.org", "dx.doi.org"):
-            value = url.path.lstrip("/")  # any port, any case of the host
-        value = urllib.parse.unquote(value).lower()
-        return value.removeprefix("doi:").strip()
+        """Return the value from the archive's DOI prefix on, after percent-decoding; any resolver or wrapper goes."""
+        for _ in range(5):  # undo nested percent-encoding
+            value, previous = urllib.parse.unquote(value), value
+            if value == previous:
+                break
+        value = value.strip().lower()
+        start = value.find("10.5281/")  # the prefix is not matched by host, so no resolver spelling can hide it
+        return value[start:].strip() if start >= 0 else value
 
     def archive(values: set[str]) -> set[str]:
         """Keep the archive DOIs, after checking their syntax."""
