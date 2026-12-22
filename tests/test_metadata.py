@@ -125,7 +125,7 @@ def _archive_dois_in_citation_files() -> tuple[set[str], set[str]]:
         """Strip the resolver prefix from a DOI, after decoding a percent-encoded resolver path."""
         value = value.strip()
         url = urllib.parse.urlsplit(value)
-        if url.scheme in ("http", "https") and (url.hostname or "") in ("doi.org", "dx.doi.org"):
+        if url.scheme in ("http", "https") and (url.hostname or "").rstrip(".") in ("doi.org", "dx.doi.org"):
             value = url.path.lstrip("/")  # any port, any case of the host
         value = urllib.parse.unquote(value).lower()
         return value.removeprefix("doi:").strip()

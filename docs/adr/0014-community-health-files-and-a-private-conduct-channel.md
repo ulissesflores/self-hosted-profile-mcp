@@ -22,7 +22,7 @@ e-mail address in a public file would expose data without a need.
 4. The issue forms ask for the command, what was expected, what happened, the version and the environment, or for the
    place, the claim and the evidence of a number that does not match; blank issues are off. The pull-request template lists
    this repository's own checks and the rule about files covered by the seal.
-5. The issue and pull-request forms live under `.github/`, which the seal covers, so `main` gets a new seal; the code of
+5. The issue forms and the pull-request template live under `.github/`, which the seal covers, so `main` gets a new seal; the code of
    conduct and the translations are outside it ([ADR 0010](0010-seal-scope.md)).
 6. The code of conduct is CC BY 4.0, the license of its text, and its license text is in `LICENSES/CC-BY-4.0.txt`; the
    forms and the contributing guides are MIT, like the rest of the documentation ([ADR 0011](0011-licenses-mit-code-cc-by-documents.md)).

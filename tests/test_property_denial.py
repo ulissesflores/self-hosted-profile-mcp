@@ -133,22 +133,31 @@ def test_denied_is_indistinguishable_from_nonexistent(granted: list[str], names:
         max_size=12,
     )
 )
+@example(files=["01-about-me", "01-About-me", "99-a-symlink", "97-a-directory"])  # found by an earlier run
 def test_store_lists_only_closed_rule_names(files: list[str]) -> None:
-    """Whatever files sit in the folder, only ``NN-slug.md`` regular files are listed, and no other name appears."""
+    """List exactly the ``NN-slug.md`` regular files in the folder: never a directory, a symlink or another name."""
+    import os
     import re
+    import stat
 
     rule = re.compile(r"[0-9]{2}-[a-z0-9][a-z0-9-]*")
     with tempfile.TemporaryDirectory() as tmp:
         profile = Path(tmp) / "profile"
         profile.mkdir()
+        (profile / "97-a-directory.md").mkdir()
+        (profile / "98-target.txt").write_text("x", encoding="utf-8")
+        os.symlink(profile / "98-target.txt", profile / "99-a-symlink.md")
         for f in files:
             try:
                 (profile / f"{f}.md").write_text("x", encoding="utf-8")
             except OSError:
                 continue
-        store = ProfileStore(profile, Path(tmp) / "proposals")
-        for name in store.list_sections():
-            assert rule.fullmatch(name), name
-        for name in SECTIONS:
-            if name not in files:  # a section is listed only when its file was written
-                assert name not in store.list_sections()
+        # What the folder really holds, read with lstat (the file system may have merged names that differ in case).
+        regular = {
+            e.name[:-3]
+            for e in os.scandir(profile)
+            if e.name.endswith(".md") and stat.S_ISREG(os.lstat(e.path).st_mode) and rule.fullmatch(e.name[:-3])
+        }
+        listed = ProfileStore(profile, Path(tmp) / "proposals").list_sections()
+        assert listed == sorted(regular)
+        assert "97-a-directory" not in listed and "99-a-symlink" not in listed
