@@ -208,7 +208,7 @@ NUMBERS = (
     ("threats.partial", "threats partly covered, gaps listed", "threats", THREATS, "data/threats.json", "partial"),
     (
         "threats.inherited",
-        "threats handled by the framework, not tested here",
+        "threats the project relies on the framework for, not tested here",
         "threats",
         THREATS,
         "data/threats.json",

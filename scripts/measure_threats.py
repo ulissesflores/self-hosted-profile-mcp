@@ -6,10 +6,14 @@
 revision 2026-07-28, consulted 2026-12-21) to this project: a status, the tests that assert the behaviour and the
 gaps that no test asserts. This script refuses a matrix that cannot be trusted:
 
-- every threat of the page appears exactly once, with a known status;
+- the matrix lists eleven distinct threats, each once, with a known status (the script does not read the page:
+  that each row answers to a section of it rests on the two fields below, which a reader checks in the rendering);
+- every threat names its section of the page (``guidance_section``, not empty) and the lines of that section in
+  the rendering whose SHA-256 is ``source.markdown_sha256`` (``guidance_lines``, ``"a-b"`` with ``1 <= a <= b <=``
+  :data:`PAGE_LINES`), so that a reader can find the passage a status answers to;
 - every test id in ``evidence`` names a test function that exists in ``tests/``;
 - ``covered`` has evidence and no gaps; ``partial`` has evidence and gaps; ``inherited`` and ``out_of_scope`` have
-  no evidence and a gap that says why.
+  no evidence and a gap that says why. An optional ``reading`` states how the project reads the page for that row.
 
 Outputs: ``data/threats.json`` (counts by status and the number of distinct tests cited), written with
 ``--write`` and compared with ``--check``. Run::
@@ -26,6 +30,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -35,6 +40,10 @@ MATRIX = ROOT / "data" / "threat-matrix.json"
 OUT = ROOT / "data" / "threats.json"
 TESTS = ROOT / "tests"
 EXPECTED = 11  # threats named on the page
+# Newline-terminated lines of the .md rendering (digest source.markdown_sha256); the footer line after them is
+# outside every range.
+PAGE_LINES = 1001
+LINES = re.compile(r"(\d+)-(\d+)")
 
 
 def defined_tests() -> set[str]:
@@ -59,6 +68,11 @@ def problems(matrix: dict) -> list[str]:
         tid, status = t["id"], t["status"]
         if status not in statuses:
             out.append(f"{tid}: unknown status {status!r}")
+        if not str(t.get("guidance_section", "")).strip():
+            out.append(f"{tid}: guidance_section is missing or empty")
+        span = LINES.fullmatch(str(t.get("guidance_lines", "")))
+        if not span or not 1 <= int(span[1]) <= int(span[2]) <= PAGE_LINES:
+            out.append(f"{tid}: guidance_lines must be 'a-b' with 1 <= a <= b <= {PAGE_LINES}")
         out.extend(f"{tid}: no such test {e}" for e in t["evidence"] if e not in known)
         if status in {"covered", "partial"} and not t["evidence"]:
             out.append(f"{tid}: {status} needs evidence")

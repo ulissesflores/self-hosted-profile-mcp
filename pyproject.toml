@@ -39,7 +39,7 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "D"]
-# D203/D213 contradict D211/D212; numpy convention is the house style.
+# D203/D213 contradict D211/D212; docstrings follow the numpy convention.
 ignore = ["D203", "D213"]
 
 [tool.ruff.lint.pydocstyle]
