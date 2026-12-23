@@ -150,8 +150,6 @@ ciascuna con il proprio DOI:
 | Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 
-La versione 1.1.0 dell'articolo sostituisce la 1.0.0: che cosa è cambiato ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).
-
 ## Come citare
 
 Cita il software a partire da [CITATION.cff](CITATION.cff); il pulsante "Cite this repository" di GitHub legge lo stesso file.
@@ -178,3 +176,9 @@ segnalano in privato, come spiega [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE) ([perché](docs/adr/0008-mit-license.md)), tranne il codice di condotta, che è il testo del Contributor
 Covenant sotto [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (vedi [NOTICE](NOTICE)).
+
+---
+
+**Autore:** [Ulisses Flores](https://ulissesflores.com) · [pagina dell'articolo sul sito](https://ulissesflores.com/it/research/consent-before-login)
+
+<sub>Nota di correzione: la versione 1.1.0 dell'articolo sostituisce la 1.0.0. La causa dell'esposizione è l'implementazione, non il protocollo, e una minaccia è passata da coperta a parziale. I risultati misurati della Sezione 4 non sono cambiati. Che cosa è cambiato ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).</sub>

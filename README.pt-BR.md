@@ -149,8 +149,6 @@ MCP pessoal*, publicado em quatro edições, cada uma com o seu DOI:
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
-A versão 1.1.0 do relatório substitui a 1.0.0: o que mudou ([Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md) · [English](docs/report-changes-1.1.0.md)).
-
 ## Como citar
 
 Cite o software a partir do [CITATION.cff](CITATION.cff); o botão "Cite this repository" do GitHub lê o mesmo arquivo.
@@ -177,3 +175,9 @@ reportam em privado, como explica o [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE) ([por quê](docs/adr/0008-mit-license.md)), exceto o código de conduta, que é o texto do Contributor
 Covenant sob [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (veja o [NOTICE](NOTICE)).
+
+---
+
+**Autor:** [Ulisses Flores](https://ulissesflores.com) · [página do relatório no site](https://ulissesflores.com/research/consent-before-login)
+
+<sub>Nota de correção: a versão 1.1.0 do relatório substitui a 1.0.0. A causa da exposição é a implementação, e não o protocolo, e uma ameaça passou de coberta a parcial. Os resultados medidos da Seção 4 não mudaram. O que mudou ([Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md) · [English](docs/report-changes-1.1.0.md)).</sub>

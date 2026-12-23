@@ -149,8 +149,6 @@ personal*, publicado en cuatro ediciones, cada una con su propio DOI:
 | Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
-La versión 1.1.0 del informe sustituye a la 1.0.0: qué cambió ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).
-
 ## Cómo citar
 
 Cita el software a partir de [CITATION.cff](CITATION.cff); el botón "Cite this repository" de GitHub lee el mismo archivo.
@@ -177,3 +175,9 @@ vulnerabilidades se informan en privado, como explica [SECURITY.md](SECURITY.md)
 
 [MIT](LICENSE) ([por qué](docs/adr/0008-mit-license.md)), excepto el código de conducta, que es el texto del
 Contributor Covenant bajo [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (consulta [NOTICE](NOTICE)).
+
+---
+
+**Autor:** [Ulisses Flores](https://ulissesflores.com) · [página del informe en el sitio](https://ulissesflores.com/es/research/consent-before-login)
+
+<sub>Nota de corrección: la versión 1.1.0 del informe sustituye a la 1.0.0. La causa de la exposición es la implementación, no el protocolo, y una amenaza pasó de cubierta a parcial. Los resultados medidos de la Sección 4 no cambiaron. Qué cambió ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).</sub>

@@ -148,8 +148,6 @@ published in four editions, each with its own DOI:
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
-Version 1.1.0 of the report replaces version 1.0.0: what changed ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).
-
 ## How to cite
 
 Cite the software from [CITATION.cff](CITATION.cff); GitHub's "Cite this repository" button reads the same file.
@@ -175,3 +173,9 @@ Code of Conduct ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/com
 
 [MIT](LICENSE) ([why](docs/adr/0008-mit-license.md)), except the code of conduct, which is the Contributor Covenant
 text under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).
+
+---
+
+**Author:** [Ulisses Flores](https://ulissesflores.com) · [page of the report on the site](https://ulissesflores.com/en/research/consent-before-login)
+
+<sub>Correction note: version 1.1.0 of the report replaces version 1.0.0. The cause of the exposure is the implementation, not the protocol, and one threat went from covered to partial. The measured results of Section 4 did not change. What changed ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).</sub>

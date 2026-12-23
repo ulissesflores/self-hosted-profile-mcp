@@ -27,4 +27,5 @@ Esta lista das principais mudanças acompanha a versão 1.1.0 de *Consentimento 
 ## Um limite da versão 1.0.0
 
 Pelo menos quatro dos testes citados na versão 1.0.0 podiam passar com uma proteção retirada; sozinhos, portanto, não
-mostravam aquilo para que o relatório os citava. Foram corrigidos no software 1.1.0.
+mostravam aquilo para que o relatório os citava. Foram corrigidos no software 1.1.0. Nenhum teste
+citado para o repasse de token conferia que o token recebido do cliente não segue para o GitHub; agora um confere.

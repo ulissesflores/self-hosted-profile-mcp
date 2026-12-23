@@ -27,4 +27,5 @@ measured results of Section 4 are unchanged. The [errata](ERRATA.md) explains th
 ## A limit of version 1.0.0
 
 At least four of the tests cited in version 1.0.0 could pass with a protection removed, so on their own they did not
-show what the report cited them for. They were corrected in software 1.1.0.
+show what the report cited them for. They were corrected in software 1.1.0. No test cited for token
+passthrough checked that the token received from the client is not sent on to GitHub; one does now.

@@ -54,9 +54,11 @@ async def stack(dirs):
     app = build_server(store, prov, "42", grants=prov.grants).http_app(path="/mcp")
 
     async def verify(token):
-        """Return the owner's account for any upstream token."""
+        """Note the token this server sends on, and return the owner's account for any."""
+        prov.sent_upstream.append(token)
         return AccessToken(token=token, client_id="app1", scopes=["read:user"], claims={"sub": "42"})
 
+    prov.sent_upstream = []
     prov._token_validator = SimpleNamespace(verify_token=verify)
     now = time.time()
     await prov._upstream_token_store.put(
@@ -117,7 +119,7 @@ async def statuses(app, tokens):
 
 
 async def test_a_token_this_server_did_not_issue_is_refused(stack):
-    """Refuse a good token re-signed with another key, and a bare GitHub-style token.
+    """Refuse a good token re-signed with another key, and a bare GitHub-style token; send none of them upstream.
 
     The first carries the same claims as the accepted one, so the signature is the only thing wrong with it.
     """
@@ -127,13 +129,15 @@ async def test_a_token_this_server_did_not_issue_is_refused(stack):
     assert _sign(signed, prov.jwt_issuer._signing_key) == good  # the same signing routine, with the right key
     foreign = _sign(signed, b"another-key-" + b"z" * 32)
     assert await statuses(app, [good, foreign, "gho_" + "a" * 36]) == [200, 401, 401]
+    assert set(prov.sent_upstream) == {"upstream"}  # the stored upstream token, never the one the client sent
 
 
 async def test_a_well_signed_token_for_another_audience_is_refused(stack):
-    """Accept the token issued for this server; refuse the same token with another audience or with none."""
+    """Accept the token issued for this server; refuse it, and send it nowhere, with another audience or none."""
     prov, app = stack
     assert prov.jwt_issuer.audience == OWN
     assert await statuses(app, [mint(prov, a) for a in (OWN, *FOREIGN)]) == [200, 401, 401, 401, 401]
+    assert set(prov.sent_upstream) == {"upstream"}  # a refused token is not sent on either
 
 
 async def test_without_the_audience_check_the_same_tokens_get_in(stack, monkeypatch):
