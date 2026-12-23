@@ -98,7 +98,7 @@ PATTERNS = {
 
 
 def test_the_scan_sees_the_repository(tmp_path, monkeypatch):
-    """Confirm the scan covers the repository's own files and reports each kind of finding when it is planted."""
+    """The scan list has three known files, and one planted example of each kind of finding is reported."""
     names = {p.name for p in FILES}
     assert {"README.md", "server.py", "SECURITY.md"} <= names
     planted = {

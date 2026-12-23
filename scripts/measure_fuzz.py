@@ -9,7 +9,7 @@ What it reports, and how each number is obtained:
   number: the Atheris job runs only on Linux in CI and is not executed by this script.
 - ``local_replay``: every target is fed ``LOCAL_RUNS`` pseudo-random inputs from a fixed seed, in this process;
   the number of inputs and of failures is counted. This is a smoke test, not coverage-guided fuzzing.
-- ``property_tests``: functions decorated with Hypothesis ``@given`` in any file of ``tests/``.
+- ``property_tests``: functions with a decorator named ``given`` in the ``test_*.py`` files of ``tests/``.
 
 Outputs: ``data/fuzz.json`` (``--write``) or a comparison with it (``--check``). Run::
 
@@ -50,7 +50,7 @@ def ci_fuzz_step() -> tuple[list[str], int]:
 
 
 def property_tests() -> int:
-    """Return how many functions in the test files carry a Hypothesis ``@given`` decorator."""
+    """Count the decorators named ``given`` on functions in the ``test_*.py`` files."""
     trees = [ast.parse(p.read_text(encoding="utf-8")) for p in sorted(TESTS.glob("test_*.py"))]
     count = 0
     for node in (n for tree in trees for n in ast.walk(tree)):

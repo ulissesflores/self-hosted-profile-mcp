@@ -91,7 +91,7 @@ async def test_app_b_sees_everything(ctx):
 
 @pytest.mark.parametrize("tok", ["tok-empty", "tok-no-claim"])
 async def test_without_a_grant_sees_nothing(ctx, tok):
-    """Show nothing to a token whose grant is empty or missing."""
+    """List no section, and answer reads with the masked error, for a token whose sections are empty or missing."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, tok) as c:

@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
-"""Every number the paper cites is read from a committed output, and the scripts that produce them still agree."""
+"""The numbers listed in ``data/paper_numbers.json`` match the committed outputs, and the scripts still agree."""
 
 import json
 import shutil
@@ -38,7 +38,7 @@ def test_the_ablation_patch_still_applies_to_the_source(tmp_path):
 
 
 def test_the_claims_the_paper_makes_hold_in_the_numbers():
-    """State the claims in words and check them against the numbers (the gate hides everything, its removal hides nothing)."""
+    """Check the synthetic profile results and selected totals against the recorded numbers."""
     v = VALUE
     # with the owner gate, an anonymous visitor reads nothing about the profile, and the page does not depend on it
     assert v["surface.with_gate.names_visible"] == 0

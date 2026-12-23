@@ -95,7 +95,7 @@ async def test_code_exchange_denies_another_account_before_issuing(prov):
 
 
 async def test_code_exchange_denies_invalid_token(prov):
-    """Deny a code exchange whose GitHub token is invalid."""
+    """Deny a code exchange when the GitHub verifier, simulated here, returns no identity."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier(None)
     with pytest.raises(TokenError, match="account not authorized"):
@@ -178,7 +178,7 @@ async def test_revoke_cuts_immediately_and_does_not_revive_with_new_consent(prov
 
 
 async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
-    """Give no access to a code from another return host or to a token whose upstream was never bound."""
+    """Refuse a code with another return host and no pending choice, and a token whose upstream was never bound."""
     await issue(prov, monkeypatch, ["01-about-me"])
     # same client_id, different return host = new app: no grant, no new token is issued
     prov._code_store = FakeCodes()
@@ -207,8 +207,8 @@ async def test_unbound_token_or_other_host_has_no_access(prov, monkeypatch):
 async def test_load_access_token_only_for_the_right_account(prov, monkeypatch, sub):
     """Return no access token when the account is not the owner's or the parent refuses the token.
 
-    The token is well formed, bound and granted, and the owner is served with it first: only the account differs,
-    so the refusal comes from the account check.
+    The token is well formed, bound and granted, and the owner is served with it first. In the ``43`` case only the
+    account differs, so the refusal comes from the account check; in the other the parent returns nothing.
     """
     tok = await issue(prov, monkeypatch, ["01-about-me"])
     assert await prov.load_access_token(tok) is not None
@@ -268,7 +268,7 @@ async def test_only_becomes_a_grant_at_the_code_exchange_of_the_right_account(pr
 
 
 async def test_pending_from_another_flow_does_not_apply_to_this_code(prov, monkeypatch):
-    """An attacker approves the screen with someone else's client_id and another code_challenge: the owner's flow is unaffected."""
+    """Refuse a code when the only pending choice is stored under another code."""
     prov._code_store = FakeCodes()
     prov._token_validator = FakeVerifier("42")
     await prov.grants.hold_pending("code:other", "X", ["01-about-me"])

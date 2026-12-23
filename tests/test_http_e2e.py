@@ -52,7 +52,7 @@ def client(app, token):
 
 
 async def test_every_tool_has_auth(dirs):
-    """Require authorization on every registered tool; listed without a login, so that none is filtered out first."""
+    """Every registered tool has an auth check set; listed with a check that always passes, so none is filtered out."""
     srv = build_server(ProfileStore(*dirs), None, "42", _insecure_test_mode=True, _check_override=lambda ctx: True)
     tools = await srv.list_tools()
     assert len(tools) == 4
@@ -103,7 +103,7 @@ async def test_other_account_sees_nothing_and_calls_nothing(app, tok):
 
 
 async def test_proposal_from_another_account_is_not_written(app, dirs):
-    """Refuse a proposal from another account and write no file."""
+    """Refuse a proposal from another account and write no Markdown file in the queue."""
     _, a = app
     _, proposals = dirs
     async with a.router.lifespan_context(a):

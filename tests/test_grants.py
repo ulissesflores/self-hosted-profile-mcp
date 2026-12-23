@@ -15,7 +15,7 @@ def g():
 
 
 async def test_key_depends_on_client_and_host_not_on_the_path(g):
-    """Derive the app key from the client id and the redirect host only; two clients on one host hold separate grants."""
+    """The app key varies with the client id and the host, not the path; two clients on one host hold separate grants."""
     a = app_key("c", "https://x.example/a")
     assert a == app_key("c", "https://X.example/b?q=1")
     assert a != app_key("c", "https://y.example/a") and a != app_key("d", "https://x.example/a")

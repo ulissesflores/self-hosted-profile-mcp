@@ -41,7 +41,7 @@ def test_the_package_reports_the_version_the_project_declares():
 
 
 def test_the_release_version_has_no_pre_release_suffix():
-    """Keep ``1.1.0`` plain: a suffix such as ``rc1`` belongs only to the tag and archive record of a candidate."""
+    """The version in ``pyproject.toml`` is exactly ``1.1.0``, with no suffix."""
     assert VERSION == "1.1.0"
 
 

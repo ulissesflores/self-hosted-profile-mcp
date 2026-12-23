@@ -3,13 +3,14 @@
 """No tool takes a state handle, so the threat "state handle hijacking" has nothing to attach to here.
 
 The MCP security page describes the attack as: the server mints a handle (a cart or workflow id), returns it in a
-tool result, and takes it back as a tool argument. These tests pin the premise the threat matrix relies on to
-call that threat out of scope for this server: every argument of every tool is data the caller already has (a
-section name, a section and a fact to propose), and the server keeps nothing between two calls to look a handle up.
+tool result, and takes it back as a tool argument. The threat matrix calls that threat out of scope for this
+server. These tests check the argument names (a section name to read; a section, a fact and its source to propose) and
+compare the replies to selected values taken from tool results.
 
-Argument names and descriptions are only labels, so two more tests follow the values. Every string of
-four or more characters in the text a tool returns, section names aside, is sent back in every argument of every tool
-and must be treated exactly as a made-up value of the same shape; shorter strings are not tried. The last test plants a pair of tools that do exchange a handle and shows that the probe catches it.
+Argument names and descriptions are only labels, so two more tests follow the values. Runs of
+four or more word characters, dots or hyphens are taken from one answer of each tool, section names aside, and each is
+sent in every argument of every tool; the text of the answer, with proposal names masked, must match the one a made-up
+value gets. Shorter strings and values with spaces are not tried. The last test plants a pair of tools that exchange a handle, and the probe catches it.
 """
 
 import asyncio
@@ -66,12 +67,12 @@ PROPOSAL = re.compile(r"\d{4}-\d\d-\d\d-\d{6}-mcp-[0-9a-f]{6}(?:\.md)?")
 
 
 def _server(dirs):
-    """Return the server over the example profile, for an app that holds every section, with room for proposals."""
+    """Return the server over the test profile, for an app that holds every section, with room for proposals."""
     return build_server(ProfileStore(*dirs, max_pending=10_000), StaticTokenVerifier({"tok": OWNER}), "42")
 
 
 def _never_returned(value: str) -> str:
-    """Return a value of the same shape as ``value`` that no tool has returned."""
+    """Return a made-up control: another suffix for a proposal name, a ``q`` added to anything else."""
     if PROPOSAL.fullmatch(value):
         stem, dot, ext = value.partition(".")
         return stem[:-6] + "".join("fedcba9876543210"[int(c, 16)] for c in stem[-6:]) + dot + ext
@@ -79,7 +80,7 @@ def _never_returned(value: str) -> str:
 
 
 async def _values_taken_back(srv) -> set[tuple[str, str]]:
-    """Return each ``(tool, argument)`` that treats a value some tool returned unlike a made-up one of its shape.
+    """Return each ``(tool, argument)`` whose reply differs from the control after masking proposal names.
 
     Section names are left out: they name the app's own granted data, and the caller may know them beforehand.
     """
@@ -114,24 +115,24 @@ async def _values_taken_back(srv) -> set[tuple[str, str]]:
                         made_up = _never_returned(value)
                         seen = await call(tool, {**base, arg: value})
                         control = await call(tool, {**base, arg: made_up})
-                        # a new proposal gets a new name on every call: compare the answers without it
+                        # proposal names are generated: compare the answers without them
                         if PROPOSAL.sub("P", seen) != PROPOSAL.sub("P", control):
                             taken.add((tool, arg))
             return taken
 
 
 async def test_no_tool_takes_back_a_value_another_tool_returned(dirs):
-    """Send each string of four or more characters found in a result to every argument: none opens anything new."""
+    """Send each value to every argument and compare the reply with its control, proposal names masked."""
     assert await _values_taken_back(_server(dirs)) == set()
 
 
 async def test_the_probe_catches_a_handle_under_the_known_argument_names(dirs):
-    """Plant a handle without a new argument or a telling description: only the probe above can see it."""
+    """Plant a handle without a new argument or a telling description: the probe above sees it."""
     srv, store, drafts, check = _server(dirs), ProfileStore(*dirs, max_pending=10_000), {}, owner_check("42")
 
     @srv.tool(name="propose_fact", auth=check, description="Propose a new fact.")
     def minting(section: str, fact: str, source: str) -> str:
-        """Queue the proposal as the real tool does, and keep the fact under the proposal's name."""
+        """Queue the proposal in the store, and keep the fact under the proposal's name."""
         try:
             name = store.propose_fact(section, fact, source)
         except ProposalRejected as e:
@@ -141,7 +142,7 @@ async def test_the_probe_catches_a_handle_under_the_known_argument_names(dirs):
 
     @srv.tool(name="read_section", auth=check, description="Read one section.")
     def redeeming(name: str) -> str:
-        """Read a section as the real tool does, and also give back the fact kept under a proposal's name."""
+        """Read a section from the store, and also give back the fact kept under a proposal's name."""
         try:
             return drafts[name] if name in drafts else store.read_section(name)
         except KeyError:

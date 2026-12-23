@@ -22,10 +22,11 @@ measured results of Section 4 are unchanged. The [errata](ERRATA.md) explains th
 15. Jing et al. (2025) and Microsoft Threat Intelligence (2021): the descriptions follow the sources (Sections 2.4 and 5.3).
 16. Nissenbaum (2010): no longer cited (Section 2.4).
 17. Other broad sentences were narrowed or removed.
-18. Software 1.1.0: 432 collected test cases instead of 425; the matrix behind Table 2 cites 30 distinct tests instead of 26; and an error, instead of a page without checkboxes, if the pending request is found to have expired when they are about to be added.
+18. Software 1.1.0: 432 collected test cases instead of 425; the matrix behind Table 2 cites 30 distinct tests instead of 26; and an error, instead of a page without checkboxes, if the pending request is gone when the server reads it again before adding them.
 
 ## A limit of version 1.0.0
 
 At least four of the tests cited in version 1.0.0 could pass with a protection removed, so on their own they did not
 show what the report cited them for. They were corrected in software 1.1.0. No test cited for token
-passthrough checked that the token received from the client is not sent on to GitHub; one does now.
+passthrough checked which token reaches the GitHub verifier; two now check that a stand-in for it receives only the stored
+upstream token.

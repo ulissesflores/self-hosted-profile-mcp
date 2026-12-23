@@ -3,8 +3,8 @@
 """One token, one tool, one sequence: answered, narrowed, revoked.
 
 Other tests check that the grant is read again when a token is loaded, and that the tools filter by the sections a
-token carries. Here both run together, through the real provider and the HTTP application: the token never changes and
-only the grant does. The last test keeps the first answer of the token check instead of reading the grant again, and
+token carries. Here both run together, through the real provider and the HTTP application: the token stays
+the same while its grant is narrowed and then revoked. The last test keeps the first answer of the token check instead of reading the grant again, and
 the same sequence then goes on being answered; without that, a refusal for some other reason would look the same.
 """
 

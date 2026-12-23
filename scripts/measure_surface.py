@@ -5,7 +5,7 @@
 The owner gate (ADR 0009) draws the section checkboxes only for a browser that holds an owner session. This
 script measures its effect as a declared *ablation*: the same inputs are sent to two builds of the server, the
 repository as it is and a temporary copy of ``src/`` with ``ablation/no-owner-gate.patch`` applied (the patch
-removes the gate and nothing else). No earlier public version of the project exists, so the comparison is an
+removes the gate and nothing else). No earlier public version lacks the gate, so the comparison is an
 ablation and is never described as a measured older release.
 
 Inputs: random profiles drawn from fixed seeds (``SEEDS``); each has 3 to 12 sections whose names and

@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `54f02378ac8bc7419426db1f9c21ba77f0ff4b0f8c76b96a3a6ee8522a5ad482`
+`chain_hash`: `38d346559e2080578276eac126beab107449999be77e2ab1648a4d1b9fe9d32d`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (90 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -23,10 +23,10 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `892907fcbd44af2a06a95337ee2c4d4b8bf6de71dde3d49ceb4c48b2b6f1824b`  ablation/no-owner-gate.patch
 - `1461733663c7c133355ee3afe58b8030ca7f3d1e8c7d303ab603f586b7ce98ad`  colab/replication.ipynb
 - `bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a`  data/fuzz.json
-- `76ecfcd6c6e376b6620e9e2e5c5236b2c40cb6025225bab971908065abd0297e`  data/paper_numbers.json
+- `c5df377d7a66084d9df2b00200ad413d69a39b00bcb5e1d890a59b130b9ffce1`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
 - `06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404`  data/surface.json
-- `b0a55f81f22717ea2e126be36a5ff0122d66dcb750d8bedd11da1a0cac903a5f`  data/threat-matrix.json
+- `335e7798d4c8654e0a10190672110d539b7733ef4deea61d94d913a0e632eedd`  data/threat-matrix.json
 - `c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7`  data/threats.json
 - `5f95b01a49fb30485cad450bbdf14cc53987225a125728a1aaf6b479c79323d7`  deploy/nginx-profile-mcp.conf
 - `4d5ca735bb9f944b6174f7716e7fa9189efdd03c52152bd927916e776631697c`  deploy/profile-mcp.env.example
@@ -46,9 +46,9 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
-- `0929a331d478c1066dd3eb994f4fe39cb2c719fe5ef3bb5e44f719ff401437a7`  scripts/make_figures.py
-- `9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d`  scripts/measure_fuzz.py
-- `33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598`  scripts/measure_surface.py
+- `5b453290ee31d5c38796237cf61ba1dac5de6e51a8853dfa93136d7c40b00834`  scripts/make_figures.py
+- `7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe`  scripts/measure_fuzz.py
+- `857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7`  scripts/measure_surface.py
 - `55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390`  scripts/measure_threats.py
 - `54aaf169c26a3e9357dbcd4024e40f147935a971e7672798a01eef69ae5d004f`  scripts/verify_paper_numbers.py
 - `da491c0c88dca5f6fe7d8371915e49c2a3990e671b4e9fbe6d12a9b6529ef83b`  src/profile_mcp/__init__.py
@@ -59,42 +59,42 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `ef318ce4835cbad087b4acff3f675e632a8c3c75432f81d6563b5ab714b7c4f8`  src/profile_mcp/local.py
 - `1a9d440cac008526827e8b469f46ff5e0a47722358318ed3405970a0d42b46ba`  src/profile_mcp/panel.py
 - `d836e4eed7b45ad25b0a57cf30790929d50625b8415c8bf3c22c57d3246eb8d4`  src/profile_mcp/redirects.py
-- `a600cec21abad441c4627315ec1d9e72197697b36be55337656383b6abbcbb9b`  src/profile_mcp/server.py
+- `203f5fe95b1c517996c5103546daa8388e5855777cb492b60bc67df61adde163`  src/profile_mcp/server.py
 - `4312a4bf54efbb26c8dd89b82744db72e66f275e2d1eb931d3c2d45e83b89165`  src/profile_mcp/theme.py
 - `07019d3f0d06031d1294d79d0d96d79cb0bff7bf54243db1c4df05da5d192da4`  tests/conftest.py
 - `a6fbd6bf328009eb98452f0f816b50770010dd13ec6e0ca7d708bd15dae0f94e`  tests/test_auth.py
 - `0331779fb1a259ac2a9d62d140b85af7034dd237c4eee4e3e38574c302cf0aca`  tests/test_brand_numbers.py
-- `788c7fcb8d5afe2d768be690089267e99e81fa7c1665fadbb450dc3591077c39`  tests/test_browser_origin.py
+- `5f0cc83ea8ad588ef5340376a3f2751edd18227ffc077543f4f4c64560d0185c`  tests/test_browser_origin.py
 - `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
-- `c4ee1e25586eae9310f3d0c3f504fc612cc8ee8eb7732fc7d565b3a035aab89c`  tests/test_consent.py
+- `9eb2319b6c6eb46a96676327ebde84d4b2a2fb1e22aa4f1fd653a7652331f980`  tests/test_consent.py
 - `82f7d733b8da5ff65d9bceee67c39de82262dfc34652059f2b62c6795ece350d`  tests/test_core.py
 - `fc659c460873fb3fe34c39aaece2a99c2588d92cc566194dd9ad0914861991e4`  tests/test_core_review.py
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
 - `67e71209add7c41724e95b65ed78695122774225eb7b0951997b644c7b0144f1`  tests/test_descriptions.py
 - `1acf92fa505f65e89c406e251f9fcf5dce9ca63e017d27a5a35ab03b2c907863`  tests/test_docs_example.py
-- `dc84f4b34732b6a2f585a2c66c3be197c1426491931ba02ca432a7487e5ca0e9`  tests/test_figures.py
-- `998df7853bd024065f034f526fee6730f9c0b9e22f7886c97ee42ed3ef1e10ca`  tests/test_filter.py
+- `446afda97ca4360082b2933290a2b73e86c763375511178409de6e73ae22391f`  tests/test_figures.py
+- `ffb9f6f3c02b23f8945d58723de8123d9eba7bc2ddce69a19088838d64fad2df`  tests/test_filter.py
 - `e642971582b4a9cdbbbb84f860a6e9311eb36b66a59ebfa2c81201abfe739c58`  tests/test_fuzz_targets.py
-- `710fd45fdc4bb88c29391f3a144b61bef2771af7103c6b5946c266bea0ff0219`  tests/test_grant_per_call.py
-- `d6411bec775a74e9e3b11b50c5d97dd0b7e448c3410478ce5ba10a04bf79232b`  tests/test_grants.py
+- `dd6bb203433aa885648de1160b804b583a398a8d5440a5c15312f237f2d7972a`  tests/test_grant_per_call.py
+- `3862734674725b68010a5392dbfd9ec6f95f5e668853c8d4b9807f50c5f3748a`  tests/test_grants.py
 - `50836f476e0d37f92cc1addeba3bda05b23e2bf58f943b047a15424cf2219c8a`  tests/test_hardening.py
-- `33facb11b43f6d4f8999b491244acc671fea8fc25b8d5bf62fff5af361605cda`  tests/test_http_e2e.py
-- `f316a2afaec727921b55be1abd03b000812fceee371df41a409b6ced4bd47b27`  tests/test_local.py
+- `cf8a1c70c640b29e52f84f72f08703ed0a40005c72b4fa67eaec7601a80fc5be`  tests/test_http_e2e.py
+- `d64ad58d7e831c464c26bab86a2fb31b4314cae41cf70f35ab38fd9dc0928abe`  tests/test_local.py
 - `d083538569edc6c38248beeffcb9c7b1a5ecc21c0115c210ab841f9404c77be5`  tests/test_metadata.py
-- `be246291bbb4bacb1fe392710d891984a4942535d8265c63713b3b04bfb17748`  tests/test_no_state_handles.py
+- `4f73855a79d78170a160d42e4a882ed7f73a57d909ef2faa25336a91797384ea`  tests/test_no_state_handles.py
 - `9bdc7a0ea191b4ac5fbd9654c9c51aa665c14bba62d9d7e304b5f576690050e1`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
-- `18c74851909ac99e16c919434cdd87981f683391f9976d3580fb3eff2ccc36e1`  tests/test_paper_numbers.py
-- `795ac938afc2ca8c01fce441ea19b931d8aad87fc923cd884f31ec040f112a32`  tests/test_privacy.py
+- `377e3841bf6ecb9c64d5858d9aee2d7b6115fdfc022587dd4709a9b9bde8aa43`  tests/test_paper_numbers.py
+- `6e1f598af04ceecc546b5d815b2fcdca1ad6998f8a7041b7abac6798c525c192`  tests/test_privacy.py
 - `f79ddcc31504c5cfe1dd868a1ce42789a5b98b1842c12626a09588806e578401`  tests/test_property_denial.py
-- `e05c34e8f7a4f05d14de45f58aadd254a1b804f5b89b55984e6d80afac3a4920`  tests/test_provider.py
+- `ffb5d30b8d62156f5bd4ab953b756564b6ae5c2920ad5b9f5057c93fc24520eb`  tests/test_provider.py
 - `f6dbd5fcfe136f67a46b8e4f8a3c7d44a3cb478c2ae56141fc0b6ea65dc832f7`  tests/test_redirect_flow.py
 - `0bb69adf0fd2b6360cd368a4218f312a7183c6e35a619cf33f9d1f81d48d5244`  tests/test_redirects.py
 - `7517e05fb1d5e0e59fc746023b330c479fed4fea781cecda7e37c037877bb588`  tests/test_routes.py
 - `a011458a807df1bca045ffb562a8b1403de41d3c5e66604b35a331d3b9ae3d8d`  tests/test_seal.py
-- `e2abf3ff4818b7c1c40069282343a8256ff698c4449de2a1bb200f80f008eff5`  tests/test_server.py
-- `4c206e47876345951abcb6ad68c8dc3d8bad29a8662a60cade5b12a22aa4aae9`  tests/test_token_audience.py
-- `dc737047d427da7789655f410e00a4b0ec4c13f904950aaff58f4f5ff1011ec8`  tests/test_version.py
+- `49a2ac912acca7b05cf5ed6d8fab9e2b14673bf31efee4a80dad06ef74dfd9a2`  tests/test_server.py
+- `3cb00f5c1e7e542caa33f55442d0850797cdbc09582327ddabb38e37a2691836`  tests/test_token_audience.py
+- `d8189f937b1ceacbcc4a0d40b695286f388d2241b51c9290ddcc9cce75e3ceb6`  tests/test_version.py
 - `bbff25d37a6e89361a69fbace9ea3c3971275ac9ed4ac012040ae2c26cccfc72`  uv.lock
 
 ## Informational (NOT hashed)

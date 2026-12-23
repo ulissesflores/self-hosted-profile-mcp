@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """A token issued for another server is refused, even when everything else about it is valid.
 
-The MCP security page forbids a server from accepting a token that was not issued for it. Other tests refuse tokens
+The MCP security page forbids a server from accepting a token that was not issued for it. The first test refuses a token
 signed with another key, which a server could do without ever reading the audience. Here the refused token is signed
 with this server's key, names this server as issuer, is not expired and is bound to a live grant of the owner: the
 audience is the only thing wrong with it. The check itself is FastMCP's (ADR 0007), so the last test takes it away
@@ -92,9 +92,9 @@ def _sign(signed, key):
 
 
 def mint(prov, audience):
-    """Return a token from this server's own issuer that differs from a good one in the audience only.
+    """Mint a token with this server's own issuer, freshly dated, for the given audience.
 
-    ``None`` writes an empty ``aud``; ``ABSENT`` leaves the claim out and signs again with the server's key.
+    ``None`` writes a null ``aud``; ``ABSENT`` leaves the claim out and signs again with the server's key.
     """
     issuer = copy.copy(prov.jwt_issuer)
     issuer.audience = audience
@@ -119,7 +119,7 @@ async def statuses(app, tokens):
 
 
 async def test_a_token_this_server_did_not_issue_is_refused(stack):
-    """Refuse a good token re-signed with another key, and a bare GitHub-style token; send none of them upstream.
+    """Refuse a good token re-signed with another key, and a bare GitHub-style token; the verifier stub gets neither.
 
     The first carries the same claims as the accepted one, so the signature is the only thing wrong with it.
     """
@@ -133,11 +133,11 @@ async def test_a_token_this_server_did_not_issue_is_refused(stack):
 
 
 async def test_a_well_signed_token_for_another_audience_is_refused(stack):
-    """Accept the token issued for this server; refuse it, and send it nowhere, with another audience or none."""
+    """Accept the intended audience; refuse another or none, and pass the verifier stub no refused token."""
     prov, app = stack
     assert prov.jwt_issuer.audience == OWN
     assert await statuses(app, [mint(prov, a) for a in (OWN, *FOREIGN)]) == [200, 401, 401, 401, 401]
-    assert set(prov.sent_upstream) == {"upstream"}  # a refused token is not sent on either
+    assert set(prov.sent_upstream) == {"upstream"}  # the stub got no refused token either
 
 
 async def test_without_the_audience_check_the_same_tokens_get_in(stack, monkeypatch):

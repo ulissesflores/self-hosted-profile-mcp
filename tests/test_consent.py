@@ -281,7 +281,7 @@ async def test_deny_stores_nothing(stack):
 
 
 async def test_invalid_csrf_stores_nothing(stack):
-    """Refuse, and store nothing for, a forged token and a real token sent by a browser that never got its cookie.
+    """Refuse a forged token, and a real one from a browser that never got its cookie: no pending cookie, no grant.
 
     The framework checks the token and then the cookie that came with it. The two answers differ (400 and 403), so
     neither check can hide the absence of the other.
@@ -542,7 +542,7 @@ def test_the_nginx_example_does_not_duplicate_security_headers():
 
 
 async def test_consent_screens_cannot_be_framed(stack):
-    """Forbid framing of the screen both before and after the owner signs in (clickjacking, MCP security practices)."""
+    """Check DENY on both pages, and ``frame-ancestors 'none'`` if the policy has a lowercase ``frame-ancestors``."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -552,6 +552,6 @@ async def test_consent_screens_cannot_be_framed(stack):
     for r in (before, after):
         assert r.status_code == 200
         assert r.headers.get("x-frame-options", "").upper() == "DENY"
-        # a browser that knows ``frame-ancestors`` ignores the older header, so a loose one would undo it
+        # an enforced ``frame-ancestors`` overrides the older header, so a loose one would undo it
         csp = r.headers.get("content-security-policy", "")
         assert "frame-ancestors" not in csp or "frame-ancestors 'none'" in csp

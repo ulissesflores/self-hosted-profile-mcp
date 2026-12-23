@@ -106,7 +106,7 @@ async def test_the_consent_form_works_with_the_origin_the_browser_sends(guarded)
 @pytest.mark.parametrize("origin", ["null", "https://evil.example", "http://example.com"])
 @pytest.mark.parametrize("which", ["guarded", "bare"])
 async def test_the_consent_form_refuses_any_other_origin(request, which, origin):
-    """Refuse the consent POST from a null, foreign or downgraded origin, with a valid CSRF token, and store nothing.
+    """Refuse the consent POST from a null, foreign or downgraded origin, with a valid CSRF token, and set no pending cookie.
 
     The unguarded build is the control: it accepts the same request, so the refusal comes from the guard.
     """

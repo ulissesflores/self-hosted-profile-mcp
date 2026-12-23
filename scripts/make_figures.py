@@ -6,11 +6,11 @@ Claim map ("no figure without a claim"; every number drawn is read from ``data/`
 
 - ``surface-<lang>-<theme>.svg`` -> claim: *with the owner gate the page has one size for the profiles tested;
   with the gate removed (declared ablation) the sizes differ, and the page shows every section name and
-  description token of those profiles.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``),
-  ``data/paper_numbers.json``.
+  description token of those profiles.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``).
 - ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, one is covered
-  by tests, five partly, two are left to the framework, three belong to clients or to deployments or features this
-  project does not have; the counts are read from the data, never typed.* Source:
+  by tests, five partly, two are left to the framework, three belong to clients or to
+  deployments or features this project does not have, for the part the matrix rates; the status and test counts
+  are read from the data; each title spells out the total of eleven.* Source:
   ``data/threat-matrix.json`` and ``data/threats.json``.
 
 Inputs: the JSON files above. Outputs: ``assets/figures/*.svg`` (outside the integrity seal; the script is inside

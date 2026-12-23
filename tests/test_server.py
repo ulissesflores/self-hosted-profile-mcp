@@ -51,7 +51,7 @@ async def test_test_mode_with_check_released_exposes_tools(dirs):
             await c.call_tool("read_section", {"name": "../secrets.sops"})
         with pytest.raises(
             ToolError, match="unknown section; use list_sections"
-        ):  # without a grant on the section you cannot propose on it (no oracle)
+        ):  # without a grant on the section, proposing on it gets the masked error
             await c.call_tool("propose_fact", {"section": "01-about-me", "fact": "new fact", "source": "test"})
         with pytest.raises(
             ToolError, match="unknown section; use list_sections"

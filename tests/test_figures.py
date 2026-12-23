@@ -13,9 +13,9 @@ import make_figures  # noqa: E402
 
 
 def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
-    """Redraw every figure and compare with the committed file; each headline number must be printed in it.
+    """Redraw every figure, compare it with the committed file and check selected headline numbers in it.
 
-    The paper variant must have no background, no drawn title and the number format of its edition.
+    Check the paper SVGs for ``<rect width=``, for a title after ``</desc>`` and for the formatted maximum size.
     """
     drawn = make_figures.render_all()
     assert drawn and all(

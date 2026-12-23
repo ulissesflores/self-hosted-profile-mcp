@@ -207,7 +207,7 @@ class OwnerGitHubProvider(GitHubProvider):
         if not isinstance(resp, HTMLResponse) or resp.status_code != 200:
             return resp
         txn = await self._transaction_store.get(key=request.query_params.get("txn_id", ""))
-        if txn is None:  # expired since the framework drew its page: never send that page without the boxes
+        if txn is None:  # gone since the framework drew its page: never send that page without the boxes
             return create_secure_html_response("<h1>Error</h1><p>This request is invalid or expired.</p>", 400)
         client = await self.get_client(txn.client_id)
         name = self._app_name(client, txn)
