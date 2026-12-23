@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `e440e56a382df96cbbb8c80fa074569ec51c2ba78654c5d03cf30b470404267f`
+`chain_hash`: `b6d6eb068ef09c0977e893ac5b3ff41fba70e4877b30e408c50b289d949ef955`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (90 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -46,7 +46,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
-- `1a0ac087c8ee762274305c472e023bee1d5e04e85dcd1b74a878d9a0e6aca487`  scripts/make_figures.py
+- `0929a331d478c1066dd3eb994f4fe39cb2c719fe5ef3bb5e44f719ff401437a7`  scripts/make_figures.py
 - `9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d`  scripts/measure_fuzz.py
 - `33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598`  scripts/measure_surface.py
 - `55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390`  scripts/measure_threats.py
@@ -84,7 +84,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `be246291bbb4bacb1fe392710d891984a4942535d8265c63713b3b04bfb17748`  tests/test_no_state_handles.py
 - `9bdc7a0ea191b4ac5fbd9654c9c51aa665c14bba62d9d7e304b5f576690050e1`  tests/test_notebook.py
 - `67e5cd847a9e6933777ceb3fd3a70ee59a3d3c9b4b173369ac69ad3b03508a98`  tests/test_panel.py
-- `c3f15ff0a04b183e87ddc475cd4cd52e2af6a6af6e76c420b3fd5b4db94d0b72`  tests/test_paper_numbers.py
+- `18c74851909ac99e16c919434cdd87981f683391f9976d3580fb3eff2ccc36e1`  tests/test_paper_numbers.py
 - `795ac938afc2ca8c01fce441ea19b931d8aad87fc923cd884f31ec040f112a32`  tests/test_privacy.py
 - `f79ddcc31504c5cfe1dd868a1ce42789a5b98b1842c12626a09588806e578401`  tests/test_property_denial.py
 - `e05c34e8f7a4f05d14de45f58aadd254a1b804f5b89b55984e6d80afac3a4920`  tests/test_provider.py

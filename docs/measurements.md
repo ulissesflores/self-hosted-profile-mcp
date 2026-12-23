@@ -16,9 +16,10 @@ The reasoning is in [ADR 0013](adr/0013-paper-numbers-and-declared-ablation.md).
 
 ## What the surface measurement does and does not show
 
-With the owner gate the page is the same 333 bytes for every profile (one and the same body: one digest for all
-20 profiles) and contains no section name or description. With the gate removed, the same request returns every
-name and description, and the page differs for each profile (20 digests). The measurement is an
+With the owner gate the page has 333 bytes for each of the 20 profiles tested, with identical client metadata and a
+new client ID per registration (one masked digest for all 20), and contains no section name or description of those
+profiles. With the gate removed, an equivalent request returns every name and description of the profile, and the
+page differs for each of the 20 profiles (20 digests). The measurement is an
 **ablation** of one design decision: no earlier public version exists to compare with. It does not say how
 likely anyone is to find the screen; the residual risk that remains with the gate (a link to a connection an
 attacker started in their own account) is written in [ADR 0009](adr/0009-sections-only-after-owner-login.md).

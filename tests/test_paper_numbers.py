@@ -52,8 +52,8 @@ def test_the_claims_the_paper_makes_hold_in_the_numbers():
     assert v["surface.without_gate.page_bytes_min"] > v["surface.with_gate.page_bytes_max"]
     # the measurement walks the real chain /register -> /authorize -> /consent, with no transaction planted in the store
     assert v["surface.stages_exercised"] == v["surface.stages_existing"] == 3
-    # with the gate, the page an anonymous visitor reads has the same content for every profile (a digest of the body
-    # with the transaction id masked); without it, each profile gives a different page
+    # with the gate, the page an anonymous visitor reads has the same masked content for the 20 profiles tested
+    # (client metadata held fixed); without it, each of them gives a different page
     assert v["surface.with_gate.body_distinct"] == 1
     assert v["surface.without_gate.body_distinct"] == v["surface.profiles"]
     # the ablation removes the display gate only: approving without a session is refused either way

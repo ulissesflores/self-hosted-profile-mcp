@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">Pantalla de consentimiento antes de iniciar sesión: lo que lee un visitante anónimo</title>
-<desc id="d">Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño la página tiene los mismos 333 bytes en los 20 perfiles probados, con la misma aplicación solicitante, y no muestra ningún nombre de sección. Sin la puerta, las páginas de esos perfiles muestran todo nombre y todo término de descripción.</desc>
+<desc id="d">Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño, la página tiene 333 bytes en cada uno de los 20 perfiles probados. Sin la puerta, tiene de 14.382 a 16.934 bytes.</desc>
 <rect width="800" height="430" rx="14" fill="#ffffff"/>
 <text x="30.0" y="38.0" fill="#1b1f27" font-size="18" text-anchor="start" font-weight="600">Pantalla de consentimiento antes de iniciar sesión: lo que lee un visitante anónimo</text>
 <line x1="90" y1="320.0" x2="760" y2="320.0" stroke="#c6ccd6"/>

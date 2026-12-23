@@ -4,10 +4,10 @@
 
 Claim map ("no figure without a claim"; every number drawn is read from ``data/``, none is typed here):
 
-- ``surface-<lang>-<theme>.svg`` -> claim: *before the owner signs in, the consent screen shows an anonymous
-  visitor nothing about the profile, and its size does not depend on the profile; with the gate removed
-  (declared ablation) the same visitor reads every section name and description token, and the page grows with
-  the profile.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``), ``data/paper_numbers.json``.
+- ``surface-<lang>-<theme>.svg`` -> claim: *with the owner gate the page has one size for the profiles tested;
+  with the gate removed (declared ablation) the sizes differ, and the page shows every section name and
+  description token of those profiles.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``),
+  ``data/paper_numbers.json``.
 - ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, one is covered
   by tests, five partly, two are left to the framework, three belong to clients or to deployments or features this
   project does not have; the counts are read from the data, never typed.* Source:
@@ -51,10 +51,9 @@ TEXT = {
     "en": {
         "surface_title": "Consent screen before sign-in: what an anonymous visitor can read",
         "surface_desc": (
-            "Page size against the number of sections in the profile. With the owner gate the page is the same "
-            "{with_bytes} bytes for all {k} profiles tested, with the same requesting application, and shows no "
-            "section name. With the gate removed, the pages of those profiles show every name and description "
-            "token."
+            "Page size against the number of sections in the profile. With the owner gate, the page has "
+            "{with_bytes} bytes for each of the {k} profiles tested. With the gate removed, it has from {lo} to "
+            "{hi} bytes."
         ),
         "x_label": "sections in the profile",
         "y_label": "size of the page, bytes",
@@ -80,9 +79,8 @@ TEXT = {
     "pt-BR": {
         "surface_title": "Tela de consentimento antes do login: o que um visitante anônimo pode ler",
         "surface_desc": (
-            "Tamanho da página contra o número de seções do perfil. Com o portão do dono a página tem os mesmos "
-            "{with_bytes} bytes nos {k} perfis testados, com o mesmo aplicativo solicitante, e não mostra nome de "
-            "seção. Sem o portão, as páginas desses perfis mostram todo nome e todo termo de descrição."
+            "Tamanho da página contra o número de seções do perfil. Com o portão do dono, a página tem "
+            "{with_bytes} bytes em cada um dos {k} perfis testados. Sem o portão, ela tem de {lo} a {hi} bytes."
         ),
         "x_label": "seções no perfil",
         "y_label": "tamanho da página, bytes",
@@ -122,10 +120,9 @@ TEXT = {
     "es": {
         "surface_title": "Pantalla de consentimiento antes de iniciar sesión: lo que lee un visitante anónimo",
         "surface_desc": (
-            "Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño la página "
-            "tiene los mismos {with_bytes} bytes en los {k} perfiles probados, con la misma aplicación "
-            "solicitante, y no muestra ningún nombre de sección. Sin la puerta, las páginas de esos perfiles "
-            "muestran todo nombre y todo término de descripción."
+            "Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño, la página "
+            "tiene {with_bytes} bytes en cada uno de los {k} perfiles probados. Sin la puerta, tiene de {lo} a "
+            "{hi} bytes."
         ),
         "x_label": "secciones en el perfil",
         "y_label": "tamaño de la página, bytes",
@@ -165,10 +162,9 @@ TEXT = {
     "it": {
         "surface_title": "Consenso prima dell'accesso: cosa può leggere un visitatore anonimo",
         "surface_desc": (
-            "Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario "
-            "la pagina ha gli stessi {with_bytes} byte per i {k} profili provati, con la stessa applicazione "
-            "richiedente, e non mostra nomi di sezione. Senza il cancello, le pagine di quei profili mostrano "
-            "ogni nome e ogni termine di descrizione."
+            "Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario, "
+            "la pagina ha una dimensione di {with_bytes} byte in ciascuno dei {k} profili provati. Senza il "
+            "cancello, ha da {lo} a {hi} byte."
         ),
         "x_label": "sezioni nel profilo",
         "y_label": "dimensione della pagina, byte",
@@ -309,7 +305,12 @@ def surface(lang: str, theme: str) -> str:
         )
     )
     body.append(_text(30, 412, T["profiles"].format(k=on["seeds"]), c["mute"], 12))
-    desc = T["surface_desc"].format(with_bytes=_num(on["get_bytes_min"], lang), k=on["seeds"])
+    desc = T["surface_desc"].format(
+        with_bytes=_num(on["get_bytes_min"], lang),
+        k=on["seeds"],
+        lo=_num(off["get_bytes_min"], lang),
+        hi=_num(off["get_bytes_max"], lang),
+    )
     return _svg(w, h, c, T["surface_title"], desc, body)
 
 

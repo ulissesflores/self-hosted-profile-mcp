@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">Consent screen before sign-in: what an anonymous visitor can read</title>
-<desc id="d">Page size against the number of sections in the profile. With the owner gate the page is the same 333 bytes for all 20 profiles tested, with the same requesting application, and shows no section name. With the gate removed, the pages of those profiles show every name and description token.</desc>
+<desc id="d">Page size against the number of sections in the profile. With the owner gate, the page has 333 bytes for each of the 20 profiles tested. With the gate removed, it has from 14,382 to 16,934 bytes.</desc>
 <rect width="800" height="430" rx="14" fill="#0f1115"/>
 <text x="30.0" y="38.0" fill="#e6e8ec" font-size="18" text-anchor="start" font-weight="600">Consent screen before sign-in: what an anonymous visitor can read</text>
 <line x1="90" y1="320.0" x2="760" y2="320.0" stroke="#343b47"/>
