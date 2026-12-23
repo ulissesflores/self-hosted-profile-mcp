@@ -22,7 +22,7 @@ Esta lista das principais mudanças acompanha a versão 1.1.0 de *Consentimento 
 15. Jing et al. (2025) e Microsoft Threat Intelligence (2021): as descrições seguem as fontes (Seções 2.4 e 5.3).
 16. Nissenbaum (2010): deixou de ser citado (Seção 2.4).
 17. Outras frases amplas foram limitadas ou retiradas.
-18. Software 1.1.0: 432 casos de teste coletados em vez de 425; a matriz por trás da Tabela 2 cita 30 testes distintos em vez de 26; e um erro, em vez de uma página sem caixas, se o pedido pendente já tiver expirado quando elas iam ser acrescentadas.
+18. Software 1.1.0: 432 casos de teste coletados em vez de 425; a matriz por trás da Tabela 2 cita 30 testes distintos em vez de 26; e um erro, em vez de uma página sem caixas, se o servidor constatar, ao reler o pedido antes de acrescentá-las, que ele expirou.
 
 ## Um limite da versão 1.0.0
 
