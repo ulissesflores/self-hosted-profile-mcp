@@ -555,27 +555,3 @@ async def test_consent_screens_cannot_be_framed(stack):
         # a browser that knows ``frame-ancestors`` ignores the older header, so a loose one would undo it
         csp = r.headers.get("content-security-policy", "")
         assert "frame-ancestors" not in csp or "frame-ancestors 'none'" in csp
-
-
-async def test_a_token_this_server_did_not_issue_is_refused(stack):
-    """Refuse bearer tokens issued by someone else: a JWT signed with another key and a bare GitHub-style token."""
-    import base64
-    import hashlib
-    import hmac
-    import json
-
-    def b64(data: bytes) -> str:
-        """Return URL-safe base64 without padding, as JWTs use."""
-        return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-    head = b64(json.dumps({"alg": "HS256", "typ": "JWT"}).encode())
-    body = b64(json.dumps({"sub": "42", "iss": "https://example.com", "exp": int(time.time()) + 600}).encode())
-    sig = b64(hmac.new(b"another-key-" + b"z" * 32, f"{head}.{body}".encode(), hashlib.sha256).digest())
-    foreign = [f"{head}.{body}.{sig}", "gho_" + "a" * 36]
-    _, app = stack
-    async with app.router.lifespan_context(app):
-        async with http(app) as c:
-            codes = [
-                (await c.post("/mcp", headers={"Authorization": f"Bearer {t}"}, json={})).status_code for t in foreign
-            ]
-    assert codes == [401, 401]

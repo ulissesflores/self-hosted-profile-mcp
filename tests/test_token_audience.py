@@ -84,6 +84,11 @@ def _b64(data):
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
+def _sign(signed, key):
+    """Return ``signed`` (header and claims) with its HMAC under ``key``, as a complete token."""
+    return f"{signed}.{_b64(hmac.new(key, signed.encode(), 'sha256').digest())}"
+
+
 def mint(prov, audience):
     """Return a token from this server's own issuer that differs from a good one in the audience only.
 
@@ -97,8 +102,7 @@ def mint(prov, audience):
     head, body, _ = token.split(".")
     claims = json.loads(base64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
     del claims["aud"]
-    signed = f"{head}.{_b64(json.dumps(claims).encode())}"
-    return f"{signed}.{_b64(hmac.new(issuer._signing_key, signed.encode(), 'sha256').digest())}"
+    return _sign(f"{head}.{_b64(json.dumps(claims).encode())}", issuer._signing_key)
 
 
 async def statuses(app, tokens):
@@ -110,6 +114,19 @@ async def statuses(app, tokens):
                 (await c.post("/mcp", json=INITIALIZE, headers={**headers, "Authorization": f"Bearer {t}"})).status_code
                 for t in tokens
             ]
+
+
+async def test_a_token_this_server_did_not_issue_is_refused(stack):
+    """Refuse a good token re-signed with another key, and a bare GitHub-style token.
+
+    The first carries the same claims as the accepted one, so the signature is the only thing wrong with it.
+    """
+    prov, app = stack
+    good = mint(prov, OWN)
+    signed = good.rpartition(".")[0]
+    assert _sign(signed, prov.jwt_issuer._signing_key) == good  # the same signing routine, with the right key
+    foreign = _sign(signed, b"another-key-" + b"z" * 32)
+    assert await statuses(app, [good, foreign, "gho_" + "a" * 36]) == [200, 401, 401]
 
 
 async def test_a_well_signed_token_for_another_audience_is_refused(stack):

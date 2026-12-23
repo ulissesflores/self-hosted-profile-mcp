@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `ac533b09d4abed292485431cf83a27d957e9fd57a164bbf7c4f2161d24b0b375`
+`chain_hash`: `46436cc1976091a91da1fcea4507b4bea57a10d3086065d3001727c1d1ecf67d`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (90 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -26,7 +26,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `07e521de696ee3c720d324199f6f63b1ecad3b4121b1c62eb8be9a1cf2173c3a`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
 - `06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404`  data/surface.json
-- `e5ab4aafeeb486db60a3b65c6c4d047eb234891119fc714a9ddbb25cce9dad2a`  data/threat-matrix.json
+- `120f5c2d9397d3b9db988b1393fbdd5af25793debdb58fcef1388f322dc9adbe`  data/threat-matrix.json
 - `cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e`  data/threats.json
 - `5f95b01a49fb30485cad450bbdf14cc53987225a125728a1aaf6b479c79323d7`  deploy/nginx-profile-mcp.conf
 - `4d5ca735bb9f944b6174f7716e7fa9189efdd03c52152bd927916e776631697c`  deploy/profile-mcp.env.example
@@ -66,7 +66,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `0331779fb1a259ac2a9d62d140b85af7034dd237c4eee4e3e38574c302cf0aca`  tests/test_brand_numbers.py
 - `788c7fcb8d5afe2d768be690089267e99e81fa7c1665fadbb450dc3591077c39`  tests/test_browser_origin.py
 - `a8c74883c89cf61f1a6729c3e0fd98eb4d42714c8bbe204ffd532daa7fe86bed`  tests/test_checksums.py
-- `40d17febe4d9d2a4e2b7d50da156d945ffaf7577629335f1c73ce87a2746e665`  tests/test_consent.py
+- `c4ee1e25586eae9310f3d0c3f504fc612cc8ee8eb7732fc7d565b3a035aab89c`  tests/test_consent.py
 - `82f7d733b8da5ff65d9bceee67c39de82262dfc34652059f2b62c6795ece350d`  tests/test_core.py
 - `fc659c460873fb3fe34c39aaece2a99c2588d92cc566194dd9ad0914861991e4`  tests/test_core_review.py
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
@@ -88,12 +88,12 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `795ac938afc2ca8c01fce441ea19b931d8aad87fc923cd884f31ec040f112a32`  tests/test_privacy.py
 - `f79ddcc31504c5cfe1dd868a1ce42789a5b98b1842c12626a09588806e578401`  tests/test_property_denial.py
 - `e05c34e8f7a4f05d14de45f58aadd254a1b804f5b89b55984e6d80afac3a4920`  tests/test_provider.py
-- `4e7caed49627e463936651c881a81d9fec4daa376db82cf5209c44ea7e87e97e`  tests/test_redirect_flow.py
+- `f6dbd5fcfe136f67a46b8e4f8a3c7d44a3cb478c2ae56141fc0b6ea65dc832f7`  tests/test_redirect_flow.py
 - `0bb69adf0fd2b6360cd368a4218f312a7183c6e35a619cf33f9d1f81d48d5244`  tests/test_redirects.py
 - `7517e05fb1d5e0e59fc746023b330c479fed4fea781cecda7e37c037877bb588`  tests/test_routes.py
 - `a011458a807df1bca045ffb562a8b1403de41d3c5e66604b35a331d3b9ae3d8d`  tests/test_seal.py
 - `e2abf3ff4818b7c1c40069282343a8256ff698c4449de2a1bb200f80f008eff5`  tests/test_server.py
-- `0058b511b193545f81cfecf057b5edddec66e6127e53b010a73834d91c6d1d57`  tests/test_token_audience.py
+- `2887f213421697fd48a2cc47954dbcd0eafb16e33ad0eb034ba1f6659cf266c6`  tests/test_token_audience.py
 - `dc737047d427da7789655f410e00a4b0ec4c13f904950aaff58f4f5ff1011ec8`  tests/test_version.py
 - `bbff25d37a6e89361a69fbace9ea3c3971275ac9ed4ac012040ae2c26cccfc72`  uv.lock
 

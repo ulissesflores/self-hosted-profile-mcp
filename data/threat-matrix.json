@@ -53,7 +53,7 @@
       "status": "covered",
       "adr": ["0001-single-account-by-numeric-id"],
       "evidence": [
-        "test_consent.py::test_a_token_this_server_did_not_issue_is_refused",
+        "test_token_audience.py::test_a_token_this_server_did_not_issue_is_refused",
         "test_token_audience.py::test_a_well_signed_token_for_another_audience_is_refused",
         "test_provider.py::test_load_access_token_only_for_the_right_account",
         "test_provider.py::test_unbound_token_or_other_host_has_no_access",
