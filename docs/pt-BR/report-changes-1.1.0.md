@@ -13,17 +13,16 @@ Esta lista das principais mudanças acompanha a versão 1.1.0 de *Consentimento 
 6. Primeira caminhada no navegador: duas etapas limpas, e não três (Seção 6.4).
 7. Conferência dos números: o alcance real está dito (Declarações).
 8. Fett et al. (2016): a análise formal é do padrão OAuth 2.0 (Seção 2.2).
-9. Nissenbaum (2004): a última página é 158, e não 157 (Referências).
-10. Cliente da medição: na versão ablada ele guarda o cookie que o formulário do arcabouço define (Seção 3.4).
-11. Um login pendente por navegador: o limite vale só para o painel (Seção 4.3).
-12. Contagem zero: o efeito de palavras reais foi corrigido (Seção 6.3).
-13. Aceitabilidade psicológica: a leitura segue a fonte (Seção 5.4).
-14. Testes de propriedade: o projeto tem três, e não dois.
-15. Registro dinâmico de clientes: o texto diz que a revisão 2026-07-28 o tornou obsoleto (Seção 1).
-16. Jing et al. (2025) e Microsoft Threat Intelligence (2021): as descrições seguem as fontes (Seções 2.4 e 5.3).
-17. Nissenbaum (2010): deixou de ser citado (Seção 2.4).
-18. Outras frases amplas foram limitadas ou retiradas.
-19. Software 1.1.0: 432 casos de teste coletados em vez de 425; a matriz por trás da Tabela 2 cita 30 testes distintos em vez de 26; e um erro, em vez de uma página sem caixas, se o pedido pendente já tiver expirado quando elas iam ser acrescentadas.
+9. Cliente da medição: na versão ablada ele guarda o cookie que o formulário do arcabouço define (Seção 3.4).
+10. Um login pendente por navegador: o limite vale só para o painel (Seção 4.3).
+11. Contagem zero: o efeito de palavras reais foi corrigido (Seção 6.3).
+12. Aceitabilidade psicológica: a leitura segue a fonte (Seção 5.4).
+13. Testes de propriedade: o projeto tem três, e não dois.
+14. Registro dinâmico de clientes: o texto diz que a revisão 2026-07-28 o tornou obsoleto (Seção 1).
+15. Jing et al. (2025) e Microsoft Threat Intelligence (2021): as descrições seguem as fontes (Seções 2.4 e 5.3).
+16. Nissenbaum (2010): deixou de ser citado (Seção 2.4).
+17. Outras frases amplas foram limitadas ou retiradas.
+18. Software 1.1.0: 432 casos de teste coletados em vez de 425; a matriz por trás da Tabela 2 cita 30 testes distintos em vez de 26; e um erro, em vez de uma página sem caixas, se o pedido pendente já tiver expirado quando elas iam ser acrescentadas.
 
 ## Um limite da versão 1.0.0
 

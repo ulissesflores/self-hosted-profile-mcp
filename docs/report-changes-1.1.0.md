@@ -13,17 +13,16 @@ measured results of Section 4 are unchanged. The [errata](ERRATA.md) explains th
 6. First browser walk: two clean stages, not three (Section 6.4).
 7. Checking of the numbers: the real scope is stated (Declarations).
 8. Fett et al. (2016): the formal analysis is of the OAuth 2.0 standard (Section 2.2).
-9. Nissenbaum (2004): the last page is 158, not 157 (References).
-10. Measurement client: in the ablated build it keeps the cookie that the framework's form sets (Section 3.4).
-11. One pending sign-in per browser: the limit holds for the panel only (Section 4.3).
-12. Count of zero: the effect of real words is corrected (Section 6.3).
-13. Psychological acceptability: the reading follows the source (Section 5.4).
-14. Property tests: the project has three, not two.
-15. Dynamic client registration: its deprecation in revision 2026-07-28 is stated (Section 1).
-16. Jing et al. (2025) and Microsoft Threat Intelligence (2021): the descriptions follow the sources (Sections 2.4 and 5.3).
-17. Nissenbaum (2010): no longer cited (Section 2.4).
-18. Other broad sentences were narrowed or removed.
-19. Software 1.1.0: 432 collected test cases instead of 425; the matrix behind Table 2 cites 30 distinct tests instead of 26; and an error, instead of a page without checkboxes, if the pending request is found to have expired when they are about to be added.
+9. Measurement client: in the ablated build it keeps the cookie that the framework's form sets (Section 3.4).
+10. One pending sign-in per browser: the limit holds for the panel only (Section 4.3).
+11. Count of zero: the effect of real words is corrected (Section 6.3).
+12. Psychological acceptability: the reading follows the source (Section 5.4).
+13. Property tests: the project has three, not two.
+14. Dynamic client registration: its deprecation in revision 2026-07-28 is stated (Section 1).
+15. Jing et al. (2025) and Microsoft Threat Intelligence (2021): the descriptions follow the sources (Sections 2.4 and 5.3).
+16. Nissenbaum (2010): no longer cited (Section 2.4).
+17. Other broad sentences were narrowed or removed.
+18. Software 1.1.0: 432 collected test cases instead of 425; the matrix behind Table 2 cites 30 distinct tests instead of 26; and an error, instead of a page without checkboxes, if the pending request is found to have expired when they are about to be added.
 
 ## A limit of version 1.0.0
 
