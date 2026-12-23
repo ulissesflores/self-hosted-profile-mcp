@@ -141,12 +141,12 @@ This repository is the replication package of Codex Hash Research Report 2026-12
 When Granular Consent Shows Strangers the List It Was Built to Guard. An Ablation on a Personal MCP Server*,
 published in four editions, each with its own DOI:
 
-| Edition | DOI |
-|---|---|
-| **English** | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) |
-| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) |
-| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) |
-| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) |
+| Edition | DOI | File |
+|---|---|---|
+| **English** | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [PDF](docs/paper/paper-final-en.pdf) · [DOCX](docs/paper/paper-final-en.docx) |
+| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [PDF](docs/paper/paper-final.pdf) · [DOCX](docs/paper/paper-final.docx) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [PDF](docs/paper/paper-final-es.pdf) · [DOCX](docs/paper/paper-final-es.docx) |
+| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [PDF](docs/paper/paper-final-it.pdf) · [DOCX](docs/paper/paper-final-it.docx) |
 
 ## How to cite
 
@@ -172,7 +172,7 @@ Code of Conduct ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/com
 ## License
 
 [MIT](LICENSE) ([why](docs/adr/0008-mit-license.md)), except the code of conduct, which is the Contributor Covenant
-text under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).
+text, and the report in `docs/paper/`, both under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).
 
 ---
 

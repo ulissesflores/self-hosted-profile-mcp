@@ -143,12 +143,12 @@ quando il consenso granulare mostra agli estranei l'elenco che doveva custodire.
 personale*, pubblicato in quattro edizioni,
 ciascuna con il proprio DOI:
 
-| Edizione | DOI |
-|---|---|
-| **Italiano** | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) |
-| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) |
-| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) |
-| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) |
+| Edizione | DOI | File |
+|---|---|---|
+| **Italiano** | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [PDF](docs/paper/paper-final-it.pdf) · [DOCX](docs/paper/paper-final-it.docx) |
+| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [PDF](docs/paper/paper-final-en.pdf) · [DOCX](docs/paper/paper-final-en.docx) |
+| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [PDF](docs/paper/paper-final.pdf) · [DOCX](docs/paper/paper-final.docx) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [PDF](docs/paper/paper-final-es.pdf) · [DOCX](docs/paper/paper-final-es.docx) |
 
 ## Come citare
 
@@ -175,7 +175,7 @@ segnalano in privato, come spiega [SECURITY.md](SECURITY.md).
 ## Licenza
 
 [MIT](LICENSE) ([perché](docs/adr/0008-mit-license.md)), tranne il codice di condotta, che è il testo del Contributor
-Covenant sotto [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (vedi [NOTICE](NOTICE)).
+Covenant, e l'articolo in `docs/paper/`, entrambi sotto [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (vedi [NOTICE](NOTICE)).
 
 ---
 

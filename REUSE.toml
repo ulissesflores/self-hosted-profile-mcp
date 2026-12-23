@@ -15,3 +15,10 @@ path = ["CODE_OF_CONDUCT.md", "docs/community/CODE_OF_CONDUCT.*.md"]
 precedence = "override"
 SPDX-FileCopyrightText = ["2014 Coraline Ada Ehmke", "2026 self-hosted-profile-mcp contributors"]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+# The report, in four editions. ADR 0011 puts it under CC BY 4.0.
+path = "docs/paper/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 self-hosted-profile-mcp contributors"
+SPDX-License-Identifier = "CC-BY-4.0"

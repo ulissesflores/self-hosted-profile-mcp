@@ -142,12 +142,12 @@ Este repositório é o pacote de replicação do Codex Hash Research Report 2026
 login: quando o consentimento granular mostra a estranhos a lista que deveria guardar. Uma ablação em um servidor
 MCP pessoal*, publicado em quatro edições, cada uma com o seu DOI:
 
-| Edição | DOI |
-|---|---|
-| **Português (Brasil)** | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) |
-| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) |
-| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) |
-| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) |
+| Edição | DOI | Arquivo |
+|---|---|---|
+| **Português (Brasil)** | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [PDF](docs/paper/paper-final.pdf) · [DOCX](docs/paper/paper-final.docx) |
+| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [PDF](docs/paper/paper-final-en.pdf) · [DOCX](docs/paper/paper-final-en.docx) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [PDF](docs/paper/paper-final-es.pdf) · [DOCX](docs/paper/paper-final-es.docx) |
+| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [PDF](docs/paper/paper-final-it.pdf) · [DOCX](docs/paper/paper-final-it.docx) |
 
 ## Como citar
 
@@ -174,7 +174,7 @@ reportam em privado, como explica o [SECURITY.md](SECURITY.md).
 ## Licença
 
 [MIT](LICENSE) ([por quê](docs/adr/0008-mit-license.md)), exceto o código de conduta, que é o texto do Contributor
-Covenant sob [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (veja o [NOTICE](NOTICE)).
+Covenant, e o relatório em `docs/paper/`, ambos sob [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (veja o [NOTICE](NOTICE)).
 
 ---
 
