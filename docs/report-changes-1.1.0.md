@@ -1,0 +1,29 @@
+# What changed in the report from version 1.0.0 to 1.1.0
+
+**English** · [Português (Brasil)](pt-BR/report-changes-1.1.0.md)
+
+This list goes with version 1.1.0 of *Consent Before Login*, report 2026-12. Sections are those of version 1.1.0. The
+measured results of Section 4 are unchanged. The [errata](ERRATA.md) explains the corrections published before it.
+
+1. Cause of the exposure: the implementation, not the protocol (Abstract; Sections 1, 2, 5, 6.2 and 7).
+2. Rule: limited to the page before sign-in (Section 5.1).
+3. Cost of the gate: deduced from the design, not measured (Sections 1 and 4.3).
+4. Local server compromise: partial, not covered; the counts of Table 2 go from 2, 4, 2 and 3 to 1, 5, 2 and 3 (Abstract; Section 6.1).
+5. Description of the case: version 1.0.0 called it a near miss; a private deployment had run without the gate (Section 1).
+6. First browser walk: two clean stages, not three (Section 6.4).
+7. Checking of the numbers: the real scope is stated (Declarations).
+8. Fett et al. (2016): the formal analysis is of the OAuth 2.0 standard (Section 2.2).
+9. Nissenbaum (2004): the last page is 158, not 157 (References).
+10. Measurement client: in the ablated build it keeps the cookie that the framework's form sets (Section 3.4).
+11. One pending sign-in per browser: the limit holds for the panel only (Section 4.3).
+12. Count of zero: the effect of real words is corrected (Section 6.3).
+13. Psychological acceptability: the reading follows the source (Section 5.4).
+14. Property tests: the project has three, not two.
+15. Dynamic client registration: its deprecation in revision 2026-07-28 is stated (Section 1).
+16. Other broad sentences were narrowed or removed.
+17. Software 1.1.0: 432 collected test cases instead of 425; the matrix behind Table 2 cites 30 distinct tests instead of 26; and an error, instead of a page without checkboxes, if the pending request is found to have expired when they are about to be added.
+
+## A limit of version 1.0.0
+
+At least four of the tests cited in version 1.0.0 could pass with a protection removed, so on their own they did not
+show what the report cited them for. They were corrected in software 1.1.0.

@@ -104,6 +104,13 @@ run, the JSON messages, and the login above step by step. The design is in
 | The access log never stores content | A tamper-proof audit trail: the log is bounded and the app name is self-declared |
 | Return addresses outside the closed list are refused until released | That the framework this depends on will not change: it is pinned and its hooks are locked by tests ([ADR 0007](docs/adr/0007-pinned-fastmcp-private-attributes.md)) |
 
+How the project's own tests stand against the eleven threats of the MCP security guide, in the maintainer's reading ([data](data/threat-matrix.json)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/threats-en-dark.svg">
+  <img alt="The eleven threats of the MCP security guide against this project: status of each and number of tests cited" src="assets/figures/threats-en-light.svg" width="100%">
+</picture>
+
 ## Integrity
 
 Releases and builds are meant to be checkable by anyone: see [docs/verifying.md](docs/verifying.md) for the
@@ -141,10 +148,7 @@ published in four editions, each with its own DOI:
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
-> [!IMPORTANT]
-> Version 1.0.0 of the report has errors, listed in the errata of 2026-12-22 ([English](docs/ERRATA.md) · [Português
-> (Brasil)](docs/pt-BR/ERRATA.md)): the protocol does not require consent before the owner signs in, contrary to what the report says, and some statements go beyond the evidence. The measured result stands (153 and 459 without the gate, 0 and
-> 0 with it). A corrected version, 1.1.0, will follow.
+Version 1.1.0 of the report replaces version 1.0.0: what changed ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).
 
 ## How to cite
 

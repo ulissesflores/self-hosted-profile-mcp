@@ -105,6 +105,13 @@ puoi eseguire, i messaggi JSON e il login qui sopra, passo dopo passo. Il proget
 | Il registro degli accessi non conserva mai il contenuto | Una traccia di audit a prova di manomissione: il registro è limitato e il nome dell'app è autodichiarato |
 | Gli indirizzi di ritorno fuori dall'elenco chiuso sono rifiutati finché non vengono abilitati | Che il framework su cui si appoggia non cambi: è bloccato e i suoi agganci sono vincolati dai test ([ADR 0007](docs/adr/0007-pinned-fastmcp-private-attributes.md)) |
 
+Come si collocano i test del progetto rispetto alle undici minacce della guida di sicurezza di MCP, secondo la lettura del manutentore ([dati](data/threat-matrix.json)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/threats-it-dark.svg">
+  <img alt="Le undici minacce della guida di sicurezza di MCP rispetto a questo progetto: stato di ciascuna e numero di test citati" src="assets/figures/threats-it-light.svg" width="100%">
+</picture>
+
 ## Integrità
 
 Le versioni e le build devono poter essere verificate da chiunque: vedi [docs/verifying.md](docs/verifying.md)
@@ -143,11 +150,7 @@ ciascuna con il proprio DOI:
 | Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
 | Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
 
-> [!IMPORTANT]
-> La versione 1.0.0 dell'articolo contiene errori, elencati nell'errata del 22/12/2026 ([English](docs/ERRATA.md) ·
-> [Português (Brasil)](docs/pt-BR/ERRATA.md)): il protocollo non richiede il consenso prima del login del
-> proprietario, come invece afferma l'articolo, e alcune affermazioni vanno oltre le prove. Il risultato misurato
-> resta valido (153 e 459 senza la barriera, 0 e 0 con essa). Seguirà una versione corretta, la 1.1.0.
+La versione 1.1.0 dell'articolo sostituisce la 1.0.0: che cosa è cambiato ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).
 
 ## Come citare
 

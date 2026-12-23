@@ -105,6 +105,13 @@ que puedes ejecutar, los mensajes JSON y el inicio de sesión de arriba, paso a 
 | El registro de accesos nunca guarda contenido | Una pista de auditoría a prueba de manipulación: el registro es limitado y el nombre de la app es autodeclarado |
 | Las direcciones de retorno fuera de la lista cerrada se rechazan hasta que se liberan | Que el framework en el que se apoya no cambie: está fijado y sus ganchos están bloqueados por pruebas ([ADR 0007](docs/adr/0007-pinned-fastmcp-private-attributes.md)) |
 
+Cómo quedan las pruebas del proyecto frente a las once amenazas de la guía de seguridad de MCP, según la lectura del responsable del proyecto ([datos](data/threat-matrix.json)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/threats-es-dark.svg">
+  <img alt="Las once amenazas de la guía de seguridad de MCP frente a este proyecto: estado de cada una y número de pruebas citadas" src="assets/figures/threats-es-light.svg" width="100%">
+</picture>
+
 ## Integridad
 
 Las versiones y los builds deben poder ser comprobados por cualquiera: consulta [docs/verifying.md](docs/verifying.md)
@@ -142,11 +149,7 @@ personal*, publicado en cuatro ediciones, cada una con su propio DOI:
 | Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
 | Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
 
-> [!IMPORTANT]
-> La versión 1.0.0 del informe tiene errores, recogidos en la errata del 22/12/2026 ([English](docs/ERRATA.md) ·
-> [Português (Brasil)](docs/pt-BR/ERRATA.md)): el protocolo no exige el consentimiento antes de que el propietario
-> inicie sesión, al contrario de lo que afirma el informe, y algunas afirmaciones van más allá de la prueba. El resultado medido sigue
-> en pie (153 y 459 sin la puerta, 0 y 0 con ella). Más adelante habrá una versión corregida, la 1.1.0.
+La versión 1.1.0 del informe sustituye a la 1.0.0: qué cambió ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).
 
 ## Cómo citar
 
