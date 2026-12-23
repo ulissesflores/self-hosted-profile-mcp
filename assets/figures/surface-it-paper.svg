@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">Consenso prima dell&#x27;accesso: cosa può leggere un visitatore anonimo</title>
-<desc id="d">Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario la pagina ha gli stessi 333 byte per ogni profilo e non mostra nomi di sezione. Senza il cancello cresce con il profilo e mostra ogni nome e ogni termine di descrizione.</desc>
+<desc id="d">Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario la pagina ha gli stessi 333 byte per i 20 profili provati, con la stessa applicazione richiedente, e non mostra nomi di sezione. Senza il cancello, le pagine di quei profili mostrano ogni nome e ogni termine di descrizione.</desc>
 <line x1="90" y1="320.0" x2="760" y2="320.0" stroke="#c6ccd6"/>
 <text x="80.0" y="325.0" fill="#4d5766" font-size="12" text-anchor="end" font-weight="400">0</text>
 <line x1="90" y1="260.0" x2="760" y2="260.0" stroke="#c6ccd6"/>

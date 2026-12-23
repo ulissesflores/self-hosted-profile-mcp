@@ -52,8 +52,9 @@ TEXT = {
         "surface_title": "Consent screen before sign-in: what an anonymous visitor can read",
         "surface_desc": (
             "Page size against the number of sections in the profile. With the owner gate the page is the same "
-            "{with_bytes} bytes for every profile and shows no section name. With the gate removed it grows with the "
-            "profile and shows every name and description token."
+            "{with_bytes} bytes for all {k} profiles tested, with the same requesting application, and shows no "
+            "section name. With the gate removed, the pages of those profiles show every name and description "
+            "token."
         ),
         "x_label": "sections in the profile",
         "y_label": "size of the page, bytes",
@@ -80,8 +81,8 @@ TEXT = {
         "surface_title": "Tela de consentimento antes do login: o que um visitante anônimo pode ler",
         "surface_desc": (
             "Tamanho da página contra o número de seções do perfil. Com o portão do dono a página tem os mesmos "
-            "{with_bytes} bytes em todo perfil e não mostra nome de seção. Sem o portão ela cresce com o perfil e "
-            "mostra todo nome e todo termo de descrição."
+            "{with_bytes} bytes nos {k} perfis testados, com o mesmo aplicativo solicitante, e não mostra nome de "
+            "seção. Sem o portão, as páginas desses perfis mostram todo nome e todo termo de descrição."
         ),
         "x_label": "seções no perfil",
         "y_label": "tamanho da página, bytes",
@@ -121,9 +122,10 @@ TEXT = {
     "es": {
         "surface_title": "Pantalla de consentimiento antes de iniciar sesión: lo que lee un visitante anónimo",
         "surface_desc": (
-            "Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño la página tiene los "
-            "mismos {with_bytes} bytes en todo perfil y no muestra ningún nombre de sección. Sin la puerta crece con "
-            "el perfil y muestra todo nombre y todo término de descripción."
+            "Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño la página "
+            "tiene los mismos {with_bytes} bytes en los {k} perfiles probados, con la misma aplicación "
+            "solicitante, y no muestra ningún nombre de sección. Sin la puerta, las páginas de esos perfiles "
+            "muestran todo nombre y todo término de descripción."
         ),
         "x_label": "secciones en el perfil",
         "y_label": "tamaño de la página, bytes",
@@ -163,9 +165,10 @@ TEXT = {
     "it": {
         "surface_title": "Consenso prima dell'accesso: cosa può leggere un visitatore anonimo",
         "surface_desc": (
-            "Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario la "
-            "pagina ha gli stessi {with_bytes} byte per ogni profilo e non mostra nomi di sezione. Senza il cancello "
-            "cresce con il profilo e mostra ogni nome e ogni termine di descrizione."
+            "Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario "
+            "la pagina ha gli stessi {with_bytes} byte per i {k} profili provati, con la stessa applicazione "
+            "richiedente, e non mostra nomi di sezione. Senza il cancello, le pagine di quei profili mostrano "
+            "ogni nome e ogni termine di descrizione."
         ),
         "x_label": "sezioni nel profilo",
         "y_label": "dimensione della pagina, byte",
@@ -306,7 +309,7 @@ def surface(lang: str, theme: str) -> str:
         )
     )
     body.append(_text(30, 412, T["profiles"].format(k=on["seeds"]), c["mute"], 12))
-    desc = T["surface_desc"].format(with_bytes=_num(on["get_bytes_min"], lang))
+    desc = T["surface_desc"].format(with_bytes=_num(on["get_bytes_min"], lang), k=on["seeds"])
     return _svg(w, h, c, T["surface_title"], desc, body)
 
 
