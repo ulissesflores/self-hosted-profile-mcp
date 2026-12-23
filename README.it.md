@@ -145,10 +145,10 @@ ciascuna con il proprio DOI:
 
 | Edizione | DOI |
 |---|---|
-| **Italiano** | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
-| English | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
-| Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
-| Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
+| **Italiano** | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) |
+| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) |
+| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) |
 
 ## Come citare
 

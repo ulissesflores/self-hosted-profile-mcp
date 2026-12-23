@@ -144,10 +144,10 @@ personal*, publicado en cuatro ediciones, cada una con su propio DOI:
 
 | Edición | DOI |
 |---|---|
-| **Español** | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
-| English | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
-| Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
-| Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
+| **Español** | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) |
+| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) |
+| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) |
+| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) |
 
 ## Cómo citar
 

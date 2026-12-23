@@ -144,10 +144,10 @@ MCP pessoal*, publicado em quatro edições, cada uma com o seu DOI:
 
 | Edição | DOI |
 |---|---|
-| **Português (Brasil)** | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
-| English | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
-| Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
-| Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
+| **Português (Brasil)** | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) |
+| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) |
+| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) |
 
 ## Como citar
 

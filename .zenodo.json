@@ -24,22 +24,22 @@
   "notes": "The software is released under the MIT License, except the code of conduct, which is the Contributor Covenant text under CC BY 4.0. The accompanying report, when published, is released under CC BY 4.0 in its own records.",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25531633",
+      "identifier": "10.5281/zenodo.25531632",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25531637",
+      "identifier": "10.5281/zenodo.25531636",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25531639",
+      "identifier": "10.5281/zenodo.25531638",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25531642",
+      "identifier": "10.5281/zenodo.25531641",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     }
