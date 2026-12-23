@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">Las once amenazas de la guía de seguridad de MCP, frente a este proyecto</title>
-<desc id="d">2 cubiertas por pruebas, 4 en parte, 2 del framework, 3 de clientes u otros escenarios. Revisión 2026-07-28, leída el 2026-12-21.</desc>
+<desc id="d">Cubiertas por pruebas: 1; en parte: 5; del framework: 2; de clientes u otros escenarios: 3. Revisión 2026-07-28, leída el 2026-12-21.</desc>
 <rect width="800" height="460" rx="14" fill="#ffffff"/>
 <text x="30.0" y="38.0" fill="#1b1f27" font-size="18" text-anchor="start" font-weight="600">Las once amenazas de la guía de seguridad de MCP, frente a este proyecto</text>
-<text x="30.0" y="54.0" fill="#4d5766" font-size="13" text-anchor="start" font-weight="400"><tspan x="30.0" y="54.0">2 cubiertas por pruebas, 4 en parte, 2 del framework, 3 de clientes u otros escenarios.</tspan> <tspan x="30.0" y="73.0">Revisión 2026-07-28, leída el 2026-12-21.</tspan></text>
+<text x="30.0" y="54.0" fill="#4d5766" font-size="13" text-anchor="start" font-weight="400"><tspan x="30.0" y="54.0">Cubiertas por pruebas: 1; en parte: 5; del framework: 2; de clientes u otros escenarios: 3.</tspan> <tspan x="30.0" y="73.0">Revisión 2026-07-28, leída el 2026-12-21.</tspan></text>
 <line x1="30" y1="110" x2="770" y2="110" stroke="#c6ccd6"/>
 <circle cx="42" cy="95" r="6" fill="#b45309"/>
 <text x="60.0" y="100.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Confused deputy</text>
@@ -23,9 +23,9 @@
 <text x="60.0" y="190.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Secuestro de identificador de estado</text>
 <text x="560.0" y="190.0" fill="#5b6573" font-size="14" text-anchor="start" font-weight="600">fuera de este proyecto</text>
 <line x1="30" y1="230" x2="770" y2="230" stroke="#c6ccd6"/>
-<circle cx="42" cy="215" r="6" fill="#0f766e"/>
+<circle cx="42" cy="215" r="6" fill="#b45309"/>
 <text x="60.0" y="220.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Compromiso de servidor local</text>
-<text x="560.0" y="220.0" fill="#0f766e" font-size="14" text-anchor="start" font-weight="600">cubierta</text>
+<text x="560.0" y="220.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
 <text x="770.0" y="220.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">2 pruebas</text>
 <line x1="30" y1="260" x2="770" y2="260" stroke="#c6ccd6"/>
 <circle cx="42" cy="245" r="6" fill="#5b6573"/>

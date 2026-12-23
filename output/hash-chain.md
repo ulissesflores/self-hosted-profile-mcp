@@ -1,6 +1,6 @@
 # Hash chain
 
-`chain_hash`: `46436cc1976091a91da1fcea4507b4bea57a10d3086065d3001727c1d1ecf67d`
+`chain_hash`: `26562e6f9bfeedcf80a347dc52e0d310fb78f62897f51f68d252e5093821c530`
 
 SHA-256 over the `digest  path` lines of the files inside the seal, in path order (90 files). Recompute with `python3 make_provenance.py --verify`.
 
@@ -23,11 +23,11 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `892907fcbd44af2a06a95337ee2c4d4b8bf6de71dde3d49ceb4c48b2b6f1824b`  ablation/no-owner-gate.patch
 - `1461733663c7c133355ee3afe58b8030ca7f3d1e8c7d303ab603f586b7ce98ad`  colab/replication.ipynb
 - `bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a`  data/fuzz.json
-- `07e521de696ee3c720d324199f6f63b1ecad3b4121b1c62eb8be9a1cf2173c3a`  data/paper_numbers.json
+- `76ecfcd6c6e376b6620e9e2e5c5236b2c40cb6025225bab971908065abd0297e`  data/paper_numbers.json
 - `c0bd0b13017e92cff1373fa280d2bbee5a38ef580355df83ef8a71604fe6f937`  data/prior-art.json
 - `06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404`  data/surface.json
-- `120f5c2d9397d3b9db988b1393fbdd5af25793debdb58fcef1388f322dc9adbe`  data/threat-matrix.json
-- `cc009ced7d7e2933af32d756a4d57f5c25c939007e0d2dfe3f762e6fbf2cc76e`  data/threats.json
+- `68e1d1121ff26989da70b72feca7bbe7cc482912d2c232ca029f48709b5fe8b5`  data/threat-matrix.json
+- `c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7`  data/threats.json
 - `5f95b01a49fb30485cad450bbdf14cc53987225a125728a1aaf6b479c79323d7`  deploy/nginx-profile-mcp.conf
 - `4d5ca735bb9f944b6174f7716e7fa9189efdd03c52152bd927916e776631697c`  deploy/profile-mcp.env.example
 - `9c09f34cd4555fb22dfb9fa726f3159db38499c296748026f103af4b14f282d3`  deploy/profile-mcp.service
@@ -46,7 +46,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `769c9c2270f49c9dc236962aee5c4aedbc8a4fd8a2b74ae16969f2bd5192f522`  run_all.py
 - `1a68362410fbacbd9a024b61ddaebefffa0e283bb8b25bad51ecb1ab43d2c97e`  scripts/check_dist_version.py
 - `f6e96a1aa486a12250886d0856357fae9d60a5ae37cde319ad8700c90bc87e70`  scripts/make_checksums.py
-- `a6894280be2c2f5e028354bdf175e0ee260442e0bf8ae892aff0b6b36bcff524`  scripts/make_figures.py
+- `88c8d41d1b3c06ecf19b71f728dee4b72d28d5a128b9fca91ed7648c566faadd`  scripts/make_figures.py
 - `9da1a4d6bc8d118df67feb34388ee658d49037ac23e6115f7c22afb149c2d91d`  scripts/measure_fuzz.py
 - `33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598`  scripts/measure_surface.py
 - `55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390`  scripts/measure_threats.py
@@ -72,7 +72,7 @@ SHA-256 over the `digest  path` lines of the files inside the seal, in path orde
 - `2d58da02945503de42a45ec283dfb3ca07caff4dff73c28a3589667a2f7aa2c7`  tests/test_demo.py
 - `67e71209add7c41724e95b65ed78695122774225eb7b0951997b644c7b0144f1`  tests/test_descriptions.py
 - `1acf92fa505f65e89c406e251f9fcf5dce9ca63e017d27a5a35ab03b2c907863`  tests/test_docs_example.py
-- `98423b1dcdf0ecad4df20020e08bbc64b2e8ec0b0ea0d0e8124082fa45e40385`  tests/test_figures.py
+- `dc84f4b34732b6a2f585a2c66c3be197c1426491931ba02ca432a7487e5ca0e9`  tests/test_figures.py
 - `998df7853bd024065f034f526fee6730f9c0b9e22f7886c97ee42ed3ef1e10ca`  tests/test_filter.py
 - `e642971582b4a9cdbbbb84f860a6e9311eb36b66a59ebfa2c81201abfe739c58`  tests/test_fuzz_targets.py
 - `710fd45fdc4bb88c29391f3a144b61bef2771af7103c6b5946c266bea0ff0219`  tests/test_grant_per_call.py

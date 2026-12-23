@@ -91,11 +91,14 @@
       "title": "Local MCP Server Compromise",
       "guidance_section": "Local MCP Server Compromise",
       "guidance_lines": "574-667",
-      "status": "covered",
+      "status": "partial",
       "adr": ["0006-sensitive-data-local-mcp-only"],
       "evidence": ["test_local.py::test_the_local_server_runs_only_over_stdio", "test_http_e2e.py::test_no_token_is_401"],
-      "gaps": [],
-      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport with restricted access, such as by an authorization token. The local variant speaks only stdio and the HTTP server answers 401 without a token."
+      "gaps": [
+    "The test of the local variant reads its source for the calls that start it; a start over HTTP by another call would go unnoticed.",
+    "The 401 test runs the HTTP server with a static token verifier, not with the project's own GitHub provider."
+   ],
+      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport with restricted access, such as by an authorization token. The local variant is started over stdio, and the HTTP server answers 401 to a request without a token; gaps says what the two tests do not show."
     },
     {
       "id": "authorization-url-validation",

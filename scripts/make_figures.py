@@ -8,8 +8,8 @@ Claim map ("no figure without a claim"; every number drawn is read from ``data/`
   visitor nothing about the profile, and its size does not depend on the profile; with the gate removed
   (declared ablation) the same visitor reads every section name and description token, and the page grows with
   the profile.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``), ``data/paper_numbers.json``.
-- ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, two are covered
-  by tests, four partly, two are left to the framework, three belong to clients or to deployments or features this
+- ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, one is covered
+  by tests, five partly, two are left to the framework, three belong to clients or to deployments or features this
   project does not have; the counts are read from the data, never typed.* Source:
   ``data/threat-matrix.json`` and ``data/threats.json``.
 
@@ -91,8 +91,8 @@ TEXT = {
         "Termos de descrição lidos: {c} de {t}, {d} de {t}.",
         "profiles": "{k} perfis aleatórios, sementes fixas. Página conferida sem nenhum cookie.",
         "threats_title": "As onze ameaças do guia de segurança do MCP, diante deste projeto",
-        "threats_sub": "{c} cobertas por testes, {p} em parte, {i} do arcabouço, {o} de clientes ou de outros "
-        "cenários.",
+        "threats_sub": "Cobertas por testes: {c}; em parte: {p}; do arcabouço: {i}; de clientes ou de outros "
+        "cenários: {o}.",
         "threats_rev": "Revisão {rev}, lida em {date}.",
         "status": {
             "covered": "coberta",
@@ -133,8 +133,8 @@ TEXT = {
         "Términos de descripción leídos: {c} de {t}, {d} de {t}.",
         "profiles": "{k} perfiles aleatorios, semillas fijas. Página comprobada sin ninguna cookie.",
         "threats_title": "Las once amenazas de la guía de seguridad de MCP, frente a este proyecto",
-        "threats_sub": "{c} cubiertas por pruebas, {p} en parte, {i} del framework, {o} de clientes u otros "
-        "escenarios.",
+        "threats_sub": "Cubiertas por pruebas: {c}; en parte: {p}; del framework: {i}; de clientes u otros "
+        "escenarios: {o}.",
         "threats_rev": "Revisión {rev}, leída el {date}.",
         "status": {
             "covered": "cubierta",
@@ -175,8 +175,8 @@ TEXT = {
         "Termini di descrizione letti: {c} su {t}, {d} su {t}.",
         "profiles": "{k} profili casuali, semi fissi. Pagina controllata senza alcun cookie.",
         "threats_title": "Le undici minacce della guida di sicurezza di MCP, rispetto a questo progetto",
-        "threats_sub": "{c} coperte da test, {p} in parte, {i} del framework, {o} dei client o di altre "
-        "configurazioni.",
+        "threats_sub": "Coperte da test: {c}; in parte: {p}; del framework: {i}; dei client o di altre "
+        "configurazioni: {o}.",
         "threats_rev": "Revisione {rev}, letta il {date}.",
         "status": {
             "covered": "coperta",

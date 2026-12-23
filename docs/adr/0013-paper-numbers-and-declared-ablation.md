@@ -8,7 +8,7 @@ A technical note about this project will quote numbers: how much an anonymous vi
 signs in, how the eleven threats of the MCP security page map to tests, how much fuzzing runs. A number typed
 into a paper can drift away from the code. There is also no earlier public version to measure: the first public
 commit already contains the owner gate of [ADR 0009](0009-sections-only-after-owner-login.md), so "before the
-fix" cannot be measured from history.
+fix" cannot be measured from the published history.
 
 ## Decision
 
@@ -31,7 +31,8 @@ fix" cannot be measured from history.
 ## Alternatives considered
 
 - **Type the numbers into the paper and test them later.** Cheap, and exactly how numbers go stale.
-- **Measure "before and after" from a reconstructed old commit.** It would be a fabricated history.
+- **Measure "before and after" from an old commit.** The only one without the gate was never
+  published, so a reader could not check it.
 - **Count every threat that has a mitigation as covered.** Flattering and not checkable.
 
 ## Consequences
@@ -73,3 +74,10 @@ test that takes the protection away and expects the breach to show. The four cou
 `test_every_tool_has_auth`, looped over an empty list and could not fail; it now lists the four tools. A search for
 others of the same kind found one: the three unguarded cases of `test_the_consent_form_refuses_any_other_origin` asserted
 nothing. They are now the control of the guarded cases. The privacy scan now also has to report planted examples.
+
+## Third note added on 2026-12-22 (version 1.1.0)
+
+Local server compromise moves from "covered" to "partial", because its two tests leave gaps, now listed in the matrix. The
+counts are one covered, five partial, two inherited and three out of scope. The text above first said that no earlier
+version without the gate existed. One does: a local commit that was never published. The wording was corrected, and the
+measurements do not use that commit.

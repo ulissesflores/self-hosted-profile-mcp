@@ -3,6 +3,7 @@
 """The committed figures are exactly what the figure script draws from the committed measurements."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
     stated = {
         k: words[w]
         for w, k in [
-            (claim.split(" are covered", 1)[0].rsplit(" ", 1)[1], "covered"),
+            (re.split(" (?:is|are) covered", claim, maxsplit=1)[0].rsplit(" ", 1)[1], "covered"),
             (claim.split(" partly", 1)[0].rsplit(" ", 1)[1], "partial"),
             (claim.split(" are left to the framework", 1)[0].rsplit(" ", 1)[1], "inherited"),
             (claim.split(" belong to clients", 1)[0].rsplit(" ", 1)[1], "out_of_scope"),
