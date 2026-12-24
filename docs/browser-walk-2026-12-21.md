@@ -38,8 +38,10 @@ clean; stages 1 to 3 not repeated.
 > which configuration the revocation was refused: the framework's host and origin protection was still switched off, by
 > the environment variable row 4 mentions. The page showed "Refused", which is the answer of the panel's own check. With
 > the protection on, the framework's guard answers first, with "Forbidden Origin", as it did for `POST /panel/logout` in
-> the proof below. Row 5 of walk 1 belongs to the same run. This was worked out afterwards from the screen capture, the
-> client's log and the code; the configuration of these two stages was not written down during the walk.
+> the proof below. Row 5 of walk 1 belongs to the same run, and used the grant stage 4 obtained, so we now count it as a
+> deviation. The tally of walk 1 is two stages clean (1, 2), three with a deviation (3, 4, 5) and one failure (6).
+> This was inferred afterwards from the recorded answers and the code; the configuration of these two stages was not
+> written down during the walk.
 
 ## Cause and fix
 

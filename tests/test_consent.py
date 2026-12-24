@@ -192,6 +192,31 @@ async def test_unexpected_framework_page_fails_closed(stack, monkeypatch):
     assert r.status_code == 500 and "Approve" not in r.text and "Consent screen unavailable" in r.text
 
 
+async def test_a_request_that_expires_while_the_page_is_built_fails_closed(stack, monkeypatch):
+    """If the pending request is gone once FastMCP has drawn its page, answer an error, not that page without boxes."""
+    from fastmcp.server.auth.providers.github import GitHubProvider
+
+    real = GitHubProvider._show_consent_page
+    drawn = []
+
+    async def expires(self, request):
+        """Draw the framework's real page and then lose the pending request, as an expiry at that instant would."""
+        resp = await real(self, request)
+        drawn.append(resp.body.decode())
+        await self._transaction_store.delete(key="t1")
+        return resp
+
+    prov, app = stack
+    await new_txn(prov)
+    monkeypatch.setattr(GitHubProvider, "_show_consent_page", expires)
+    async with app.router.lifespan_context(app):
+        async with http(app) as c:
+            await owner_login(c)
+            r = await c.get("/consent", params={"txn_id": "t1"})
+    assert 'value="approve"' in drawn[0]  # the page that must not get out was really there
+    assert r.status_code == 400 and 'value="approve"' not in r.text and "expired" in r.text
+
+
 async def test_page_has_unticked_boxes_and_domain(stack):
     """Draw every section box unticked and show the return domain."""
     prov, app = stack
@@ -201,7 +226,8 @@ async def test_page_has_unticked_boxes_and_domain(stack):
             r, _ = await open_consent(c)
     assert r.text.count('type="checkbox"') == 3
     assert "checked" not in re.sub(r"<style.*?</style>", "", r.text, flags=re.S).split("fieldset")[1]
-    assert "app.example" in r.text and "01-about-me" in r.text
+    # inside this project's own block: the framework's page also prints the return address
+    assert "Return domain: <strong>app.example</strong>" in r.text.split("<fieldset")[1] and "01-about-me" in r.text
 
 
 async def test_approve_only_leaves_pending_without_granting(stack):
@@ -255,16 +281,24 @@ async def test_deny_stores_nothing(stack):
 
 
 async def test_invalid_csrf_stores_nothing(stack):
-    """Store nothing when the CSRF token is invalid."""
+    """Refuse a forged token, and a real one from a browser that never got its cookie: no pending cookie, no grant.
+
+    The framework checks the token and then the cookie that came with it. The two answers differ (400 and 403), so
+    neither check can hide the absence of the other.
+    """
     prov, app = stack
     await new_txn(prov)
+    form = {"txn_id": "t1", "action": "approve", "sec": ["01-about-me"]}
     async with app.router.lifespan_context(app):
-        async with http(app) as c:
-            await open_consent(c)
-            r = await c.post(
-                "/consent", data={"txn_id": "t1", "csrf_token": "forged", "action": "approve", "sec": ["01-about-me"]}
-            )
-    assert r.status_code in (400, 403)
+        async with http(app) as c, http(app) as victim:
+            _, csrf = await open_consent(c)
+            forged = await c.post("/consent", data={**form, "csrf_token": "forged"})
+            await owner_login(victim)  # an owner session, but this browser never opened the consent page
+            crossed = await victim.post("/consent", data={**form, "csrf_token": csrf})
+            control = await c.post("/consent", data={**form, "csrf_token": csrf})
+    assert (forged.status_code, crossed.status_code, control.status_code) == (400, 403, 302)
+    for r in (forged, crossed):
+        assert not [k for k in r.cookies if k.startswith("__Host-profile_pend_")]
     assert await prov.grants.get(app_key("app1", CB)) is None
 
 
@@ -508,7 +542,7 @@ def test_the_nginx_example_does_not_duplicate_security_headers():
 
 
 async def test_consent_screens_cannot_be_framed(stack):
-    """Forbid framing of the screen both before and after the owner signs in (clickjacking, MCP security practices)."""
+    """Check DENY on both pages, and ``frame-ancestors 'none'`` if the policy has a lowercase ``frame-ancestors``."""
     prov, app = stack
     await new_txn(prov)
     async with app.router.lifespan_context(app):
@@ -517,30 +551,7 @@ async def test_consent_screens_cannot_be_framed(stack):
             after, _ = await open_consent(c)
     for r in (before, after):
         assert r.status_code == 200
-        assert r.headers.get("x-frame-options", "").upper() == "DENY" or "frame-ancestors" in r.headers.get(
-            "content-security-policy", ""
-        )
-
-
-async def test_a_token_this_server_did_not_issue_is_refused(stack):
-    """Refuse bearer tokens issued by someone else: a JWT signed with another key and a bare GitHub-style token."""
-    import base64
-    import hashlib
-    import hmac
-    import json
-
-    def b64(data: bytes) -> str:
-        """Return URL-safe base64 without padding, as JWTs use."""
-        return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
-
-    head = b64(json.dumps({"alg": "HS256", "typ": "JWT"}).encode())
-    body = b64(json.dumps({"sub": "42", "iss": "https://example.com", "exp": int(time.time()) + 600}).encode())
-    sig = b64(hmac.new(b"another-key-" + b"z" * 32, f"{head}.{body}".encode(), hashlib.sha256).digest())
-    foreign = [f"{head}.{body}.{sig}", "gho_" + "a" * 36]
-    _, app = stack
-    async with app.router.lifespan_context(app):
-        async with http(app) as c:
-            codes = [
-                (await c.post("/mcp", headers={"Authorization": f"Bearer {t}"}, json={})).status_code for t in foreign
-            ]
-    assert codes == [401, 401]
+        assert r.headers.get("x-frame-options", "").upper() == "DENY"
+        # an enforced ``frame-ancestors`` overrides the older header, so a loose one would undo it
+        csp = r.headers.get("content-security-policy", "")
+        assert "frame-ancestors" not in csp or "frame-ancestors 'none'" in csp

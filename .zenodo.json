@@ -1,7 +1,7 @@
 {
   "title": "self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent",
   "upload_type": "software",
-  "description": "A self-hosted Model Context Protocol (MCP) server that serves one person's profile to AI apps. The owner decides, app by app and section by section, what each app may read; a section that was not released is indistinguishable, for that app, from one that does not exist. The repository includes the ablation, the measurements and the integrity seal that support Codex Hash Research Report 2026-12, a report of the Codex Hash Research Laboratory.",
+  "description": "A self-hosted Model Context Protocol (MCP) server that serves one person's profile to AI apps. The owner decides, app by app and section by section, what each app may read; a section that was not released is answered, for that app, with the same error as one that does not exist. The repository includes the ablation, the measurements and the integrity seal that support Codex Hash Research Report 2026-12, a report of the Codex Hash Research Laboratory.",
   "creators": [
     {
       "name": "Flores, Carlos Ulisses",
@@ -11,7 +11,7 @@
   ],
   "license": "mit",
   "access_right": "open",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "imprint_publisher": "Codex Hash Research Laboratory",
   "keywords": [
     "model-context-protocol",
@@ -24,22 +24,22 @@
   "notes": "The software is released under the MIT License, except the code of conduct, which is the Contributor Covenant text under CC BY 4.0. The accompanying report, when published, is released under CC BY 4.0 in its own records.",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25531633",
+      "identifier": "10.5281/zenodo.25531632",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25531637",
+      "identifier": "10.5281/zenodo.25531636",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25531639",
+      "identifier": "10.5281/zenodo.25531638",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25531642",
+      "identifier": "10.5281/zenodo.25531641",
       "relation": "isDocumentedBy",
       "scheme": "doi"
     }

@@ -14,12 +14,15 @@ def g():
     return GrantStore(MemoryStore())
 
 
-def test_key_depends_on_client_and_host_not_on_the_path():
-    """Derive the app key from the client id and the redirect host only."""
+async def test_key_depends_on_client_and_host_not_on_the_path(g):
+    """The app key varies with the client id and the host, not the path; two clients on one host hold separate grants."""
     a = app_key("c", "https://x.example/a")
     assert a == app_key("c", "https://X.example/b?q=1")
     assert a != app_key("c", "https://y.example/a") and a != app_key("d", "https://x.example/a")
     assert host_of("https://x.example:8443/p") == "x.example"
+    one = await g.grant("c", "https://x.example/a", "One", ["01"])
+    two = await g.grant("d", "https://x.example/a", "Two", ["02"])
+    assert (await g.get(one.key)).sections == ["01"] and (await g.get(two.key)).sections == ["02"]
 
 
 async def test_grant_update_remove(g):

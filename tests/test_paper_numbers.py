@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 self-hosted-profile-mcp contributors
 # SPDX-License-Identifier: MIT
-"""Every number the paper cites is read from a committed output, and the scripts that produce them still agree."""
+"""The numbers listed in ``data/paper_numbers.json`` match the committed outputs, and the scripts still agree."""
 
 import json
 import shutil
@@ -38,7 +38,7 @@ def test_the_ablation_patch_still_applies_to_the_source(tmp_path):
 
 
 def test_the_claims_the_paper_makes_hold_in_the_numbers():
-    """State the claims in words and check them against the numbers (the gate hides everything, its removal hides nothing)."""
+    """Check the synthetic profile results and selected totals against the recorded numbers."""
     v = VALUE
     # with the owner gate, an anonymous visitor reads nothing about the profile, and the page does not depend on it
     assert v["surface.with_gate.names_visible"] == 0
@@ -52,12 +52,15 @@ def test_the_claims_the_paper_makes_hold_in_the_numbers():
     assert v["surface.without_gate.page_bytes_min"] > v["surface.with_gate.page_bytes_max"]
     # the measurement walks the real chain /register -> /authorize -> /consent, with no transaction planted in the store
     assert v["surface.stages_exercised"] == v["surface.stages_existing"] == 3
-    # with the gate, the page an anonymous visitor reads has the same content for every profile (a digest of the body
-    # with the transaction id masked); without it, each profile gives a different page
+    # with the gate, the page an anonymous visitor reads has the same masked content for the 20 profiles tested
+    # (client metadata held fixed); without it, each of them gives a different page
     assert v["surface.with_gate.body_distinct"] == 1
     assert v["surface.without_gate.body_distinct"] == v["surface.profiles"]
     # the ablation removes the display gate only: approving without a session is refused either way
     assert v["surface.with_gate.post_approve_status"] == v["surface.without_gate.post_approve_status"] == 403
+    # every one of the anonymous approvals, not only the first listed
+    surface = json.loads((ROOT / "data" / "surface.json").read_text(encoding="utf-8"))
+    assert all(surface[build]["post_approve_status"] == [403] for build in ("with_gate", "without_gate"))
     # the threat matrix accounts for every threat exactly once
     parts = ("covered", "partial", "inherited", "out_of_scope")
     assert sum(v[f"threats.{p}"] for p in parts) == v["threats.total"] == 11

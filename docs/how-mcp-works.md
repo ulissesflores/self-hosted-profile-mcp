@@ -126,9 +126,8 @@ call.
    account signed in, and only the owner's numeric id gets a session (`GET /auth/callback/panel`).
 5. **You choose the sections.** Back on the consent screen, now with one checkbox per section, all unticked.
    You tick what this app may read (`GET /consent`, then `POST /consent`).
-6. **GitHub sends you back with the code.** The app's own login at GitHub (often instant: GitHub skips its authorization screen for an app you already
-   authorized) ends
-   at `GET /auth/callback`, where the server receives the one-time code and hands it to the app.
+6. **GitHub sends you back with the code.** The app's own login at GitHub ends at `GET /auth/callback`,
+   where the server receives the one-time code and hands it to the app.
 7. **The server checks the account, then the app receives its badge.** The app exchanges the code for a token
    (`POST /token`). Here the server asks GitHub again which account signed in: if its numeric id is not the
    owner's, no token is issued. If it is, the grant is created now, not before.

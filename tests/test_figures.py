@@ -3,6 +3,7 @@
 """The committed figures are exactly what the figure script draws from the committed measurements."""
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -12,9 +13,9 @@ import make_figures  # noqa: E402
 
 
 def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
-    """Redraw every figure and compare with the committed file; each headline number must be printed in it.
+    """Redraw every figure, compare it with the committed file and check selected headline numbers in it.
 
-    The paper variant must have no background, no drawn title and the number format of its edition.
+    Check the paper SVGs for ``<rect width=``, for a title after ``</desc>`` and for the formatted maximum size.
     """
     drawn = make_figures.render_all()
     assert drawn and all(
@@ -39,7 +40,7 @@ def test_committed_figures_are_what_the_data_draw_and_carry_their_numbers():
     stated = {
         k: words[w]
         for w, k in [
-            (claim.split(" are covered", 1)[0].rsplit(" ", 1)[1], "covered"),
+            (re.split(" (?:is|are) covered", claim, maxsplit=1)[0].rsplit(" ", 1)[1], "covered"),
             (claim.split(" partly", 1)[0].rsplit(" ", 1)[1], "partial"),
             (claim.split(" are left to the framework", 1)[0].rsplit(" ", 1)[1], "inherited"),
             (claim.split(" belong to clients", 1)[0].rsplit(" ", 1)[1], "out_of_scope"),

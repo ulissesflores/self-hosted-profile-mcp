@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
 <title id="t">As onze ameaças do guia de segurança do MCP, diante deste projeto</title>
-<desc id="d">2 cobertas por testes, 4 em parte, 2 do arcabouço, 3 de clientes ou de outros cenários. Revisão 2026-07-28, lida em 2026-12-21.</desc>
-<text x="30.0" y="62.0" fill="#4d5766" font-size="13" text-anchor="start" font-weight="400">2 cobertas por testes, 4 em parte, 2 do arcabouço, 3 de clientes ou de outros cenários. Revisão 2026-07-28, lida em 2026-12-21.</text>
+<desc id="d">Cobertas por testes: 1; em parte: 5; do arcabouço: 2; de clientes ou de outros cenários: 3. Revisão 2026-07-28, lida em 2026-12-21.</desc>
+<text x="30.0" y="54.0" fill="#4d5766" font-size="13" text-anchor="start" font-weight="400"><tspan x="30.0" y="54.0">Cobertas por testes: 1; em parte: 5; do arcabouço: 2; de clientes ou de outros cenários: 3.</tspan> <tspan x="30.0" y="73.0">Revisão 2026-07-28, lida em 2026-12-21.</tspan></text>
 <line x1="30" y1="110" x2="770" y2="110" stroke="#c6ccd6"/>
 <circle cx="42" cy="95" r="6" fill="#b45309"/>
 <text x="60.0" y="100.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Confused deputy</text>
 <text x="560.0" y="100.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
-<text x="770.0" y="100.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">13 testes</text>
+<text x="770.0" y="100.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">14 testes</text>
 <line x1="30" y1="140" x2="770" y2="140" stroke="#c6ccd6"/>
 <circle cx="42" cy="125" r="6" fill="#0f766e"/>
 <text x="60.0" y="130.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Repasse de token</text>
 <text x="560.0" y="130.0" fill="#0f766e" font-size="14" text-anchor="start" font-weight="600">coberta</text>
-<text x="770.0" y="130.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">4 testes</text>
+<text x="770.0" y="130.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">5 testes</text>
 <line x1="30" y1="170" x2="770" y2="170" stroke="#c6ccd6"/>
 <circle cx="42" cy="155" r="6" fill="#1d4ed8"/>
 <text x="60.0" y="160.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Falsificação de requisição do lado do servidor</text>
@@ -21,9 +21,9 @@
 <text x="60.0" y="190.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Sequestro de identificador de estado</text>
 <text x="560.0" y="190.0" fill="#5b6573" font-size="14" text-anchor="start" font-weight="600">fora deste projeto</text>
 <line x1="30" y1="230" x2="770" y2="230" stroke="#c6ccd6"/>
-<circle cx="42" cy="215" r="6" fill="#0f766e"/>
+<circle cx="42" cy="215" r="6" fill="#b45309"/>
 <text x="60.0" y="220.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Comprometimento de servidor local</text>
-<text x="560.0" y="220.0" fill="#0f766e" font-size="14" text-anchor="start" font-weight="600">coberta</text>
+<text x="560.0" y="220.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
 <text x="770.0" y="220.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">2 testes</text>
 <line x1="30" y1="260" x2="770" y2="260" stroke="#c6ccd6"/>
 <circle cx="42" cy="245" r="6" fill="#5b6573"/>
@@ -41,7 +41,7 @@
 <circle cx="42" cy="335" r="6" fill="#b45309"/>
 <text x="60.0" y="340.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Personificação de retorno para localhost</text>
 <text x="560.0" y="340.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
-<text x="770.0" y="340.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">3 testes</text>
+<text x="770.0" y="340.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">5 testes</text>
 <line x1="30" y1="380" x2="770" y2="380" stroke="#c6ccd6"/>
 <circle cx="42" cy="365" r="6" fill="#b45309"/>
 <text x="60.0" y="370.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Confiança em metadados de cliente</text>
@@ -51,5 +51,5 @@
 <circle cx="42" cy="395" r="6" fill="#b45309"/>
 <text x="60.0" y="400.0" fill="#1b1f27" font-size="14" text-anchor="start" font-weight="400">Minimização de escopo</text>
 <text x="560.0" y="400.0" fill="#b45309" font-size="14" text-anchor="start" font-weight="600">parcial</text>
-<text x="770.0" y="400.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">3 testes</text>
+<text x="770.0" y="400.0" fill="#4d5766" font-size="13" text-anchor="end" font-weight="400">4 testes</text>
 </svg>

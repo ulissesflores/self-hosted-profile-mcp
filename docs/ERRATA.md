@@ -167,6 +167,14 @@ so the reason given for the change of status stands.
 | 6.1, Table 2 | each call is answered only for the current grant, "read again on every call, by test" | one test checks that the grant is read again when a token is loaded, and others check the filtering in the tools; no cited test covers both together |
 | 6.4 | "The cause was then proven in Chrome" | seen in Chrome on the consent form and on the panel's sign-out; for the revocation it is inferred from the code and the reply page, and the automated tests support it |
 
+### What version 1.1.0 of the software changes
+
+The two tests that items 6 and 7 announce are in `tests/test_token_audience.py` and `tests/test_no_state_handles.py`.
+For item 18, Section 3.2: if the request expires while the page is being built, the server now answers with an error
+instead of that page. Approving the page granted nothing, because an approval without a ticked section is refused. For
+item 18, Table 2: `tests/test_grant_per_call.py` follows one token through one tool while its grant is narrowed and then
+revoked.
+
 ## Sources
 
 - Model Context Protocol, revision 2026-07-28: [security considerations](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations),

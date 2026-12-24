@@ -51,10 +51,12 @@ def client(app, token):
     return Client(t)
 
 
-async def test_every_tool_has_auth(app):
-    """Require authorization on every registered tool."""
-    srv, _ = app
-    for t in await srv.list_tools():
+async def test_every_tool_has_auth(dirs):
+    """Every registered tool has an auth check set; listed with a check that always passes, so none is filtered out."""
+    srv = build_server(ProfileStore(*dirs), None, "42", _insecure_test_mode=True, _check_override=lambda ctx: True)
+    tools = await srv.list_tools()
+    assert len(tools) == 4
+    for t in tools:
         assert t.auth is not None, t.name
 
 
@@ -101,11 +103,11 @@ async def test_other_account_sees_nothing_and_calls_nothing(app, tok):
 
 
 async def test_proposal_from_another_account_is_not_written(app, dirs):
-    """Refuse a proposal from another account and write no file."""
+    """Refuse a proposal from another account and write no Markdown file in the queue."""
     _, a = app
     _, proposals = dirs
     async with a.router.lifespan_context(a):
         async with client(a, "tok-other") as c:
-            with pytest.raises(ToolError):
+            with pytest.raises(ToolError, match="not authorized"):
                 await c.call_tool("propose_fact", {"section": "01-about-me", "fact": "x", "source": "y"})
     assert list(proposals.glob("*.md")) == []

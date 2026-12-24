@@ -36,4 +36,4 @@ host is a different app and asks for consent again.
 - The server depends on a few private attributes of its OAuth framework to bind a token to a grant (see
   [0007](0007-pinned-fastmcp-private-attributes.md)).
 - One lookup per call. The storage is local, so the cost is small.
-- Apps that share a return host (for example every app on one hosted domain) share one grant.
+- Apps that share a return host still hold separate grants, because the client id is part of the key.

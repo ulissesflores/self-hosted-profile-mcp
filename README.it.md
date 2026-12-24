@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![Licenza: MIT](https://img.shields.io/badge/licenza-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![test: 425](https://img.shields.io/badge/tests-425-0f766e)
+![test: 432](https://img.shields.io/badge/tests-432-0f766e)
 ![server MCP](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18493/badge)](https://www.bestpractices.dev/projects/18493)
@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0 sezioni spuntate di default; 4 strumenti, tutti filtrati dal permesso dell'app; 4 indirizzi di ritorno integrati; 425 test" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0 sezioni spuntate di default; 4 strumenti, tutti filtrati dal permesso dell'app; 4 indirizzi di ritorno integrati; 432 test" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 ## Perché esiste: sei problemi, e il pezzo che risolve ciascuno
@@ -62,7 +62,7 @@ che l'app non ha ricevuto risponde esattamente come una sezione che non esiste.
 ```bash
 git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 425 passed
+uv run pytest -q          # 432 passed
 uv run python examples/demo.py
 ```
 
@@ -105,6 +105,13 @@ puoi eseguire, i messaggi JSON e il login qui sopra, passo dopo passo. Il proget
 | Il registro degli accessi non conserva mai il contenuto | Una traccia di audit a prova di manomissione: il registro è limitato e il nome dell'app è autodichiarato |
 | Gli indirizzi di ritorno fuori dall'elenco chiuso sono rifiutati finché non vengono abilitati | Che il framework su cui si appoggia non cambi: è bloccato e i suoi agganci sono vincolati dai test ([ADR 0007](docs/adr/0007-pinned-fastmcp-private-attributes.md)) |
 
+Come si collocano i test del progetto rispetto alle undici minacce della guida di sicurezza di MCP, secondo la lettura del manutentore ([dati](data/threat-matrix.json)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/threats-it-dark.svg">
+  <img alt="Le undici minacce della guida di sicurezza di MCP rispetto a questo progetto: stato di ciascuna e numero di test citati" src="assets/figures/threats-it-light.svg" width="100%">
+</picture>
+
 ## Integrità
 
 Le versioni e le build devono poter essere verificate da chiunque: vedi [docs/verifying.md](docs/verifying.md)
@@ -122,7 +129,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # ogni file dichiara la lice
 
 ```text
 src/profile_mcp/      il server (nucleo, permessi, ritorni, pannello, schermata di consenso, MCP locale)
-tests/                425 test, inclusi quelli che bloccano gli agganci di FastMCP e gli esempi della documentazione
+tests/                432 test, inclusi quelli che bloccano gli agganci di FastMCP e gli esempi della documentazione
 docs/                 problemi, come funziona MCP, architettura, self-hosting, verifica, adr/
 deploy/               unit di systemd, frammenti nginx, modello del file di ambiente
 examples/             un profilo di esempio generico, descrizioni, un file sensibile locale, una demo offline
@@ -136,18 +143,12 @@ quando il consenso granulare mostra agli estranei l'elenco che doveva custodire.
 personale*, pubblicato in quattro edizioni,
 ciascuna con il proprio DOI:
 
-| Edizione | DOI |
-|---|---|
-| **Italiano** | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
-| English | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
-| Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
-| Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
-
-> [!IMPORTANT]
-> La versione 1.0.0 dell'articolo contiene errori, elencati nell'errata del 22/12/2026 ([English](docs/ERRATA.md) ·
-> [Português (Brasil)](docs/pt-BR/ERRATA.md)): il protocollo non richiede il consenso prima del login del
-> proprietario, come invece afferma l'articolo, e alcune affermazioni vanno oltre le prove. Il risultato misurato
-> resta valido (153 e 459 senza la barriera, 0 e 0 con essa). Seguirà una versione corretta, la 1.1.0.
+| Edizione | DOI | File |
+|---|---|---|
+| **Italiano** | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [PDF](docs/paper/paper-final-it.pdf) · [DOCX](docs/paper/paper-final-it.docx) |
+| English | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [PDF](docs/paper/paper-final-en.pdf) · [DOCX](docs/paper/paper-final-en.docx) |
+| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [PDF](docs/paper/paper-final.pdf) · [DOCX](docs/paper/paper-final.docx) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [PDF](docs/paper/paper-final-es.pdf) · [DOCX](docs/paper/paper-final-es.docx) |
 
 ## Come citare
 
@@ -157,7 +158,7 @@ Cita il software a partire da [CITATION.cff](CITATION.cff); il pulsante "Cite th
 @software{self_hosted_profile_mcp,
   author  = {Flores, Carlos Ulisses},
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
-  version = {1.0.0},
+  version = {1.1.0},
   year    = {2026},
   doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
@@ -174,4 +175,10 @@ segnalano in privato, come spiega [SECURITY.md](SECURITY.md).
 ## Licenza
 
 [MIT](LICENSE) ([perché](docs/adr/0008-mit-license.md)), tranne il codice di condotta, che è il testo del Contributor
-Covenant sotto [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (vedi [NOTICE](NOTICE)).
+Covenant, e l'articolo in `docs/paper/`, entrambi sotto [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (vedi [NOTICE](NOTICE)).
+
+---
+
+**Autore:** [Ulisses Flores](https://ulissesflores.com) · [pagina dell'articolo sul sito](https://ulissesflores.com/it/research/consent-before-login)
+
+<sub>Nota di correzione: la versione 1.1.0 dell'articolo sostituisce la 1.0.0. La causa dell'esposizione è l'implementazione, non il protocollo, e una minaccia è passata da coperta a parziale. I risultati misurati della Sezione 4 non sono cambiati. Che cosa è cambiato ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).</sub>

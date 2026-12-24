@@ -23,6 +23,7 @@
       "status": "partial",
       "adr": ["0002-consent-per-app-and-section", "0004-closed-redirect-list", "0009-sections-only-after-owner-login"],
       "evidence": [
+        "test_grants.py::test_key_depends_on_client_and_host_not_on_the_path",
         "test_consent.py::test_new_domain_is_a_new_app_and_comes_back_unticked",
         "test_consent.py::test_page_has_unticked_boxes_and_domain",
         "test_consent.py::test_zero_boxes_does_not_connect",
@@ -38,9 +39,12 @@
         "test_browser_origin.py::test_every_panel_form_refuses_any_other_origin"
       ],
       "gaps": [
-        "FastMCP stores the transaction whose id it sends upstream as state when /authorize is called, before the approval, and binds the callback to the browser with a cookie set after it; the page asks that state be stored only after approval, and no test here asserts the order",
+        "FastMCP stores the transaction whose id it sends upstream as state when /authorize is called, before the approval, and binds a callback that carries a code to the browser with a cookie set after it; the page asks that state be stored only after approval, and no test here asserts the order",
         "the consent screen is FastMCP's: it lists the requested scopes in its details, and this project adds the sections the owner may grant",
-        "no test cited here asserts what FastMCP's own consent details show, the exact match of the registered return address, or the expiry and single use of the state"
+        "the page asks for a registry of approved clients per user, checked before the third-party flow; this server leaves FastMCP's consent in the mode that asks on every connection, and no test cited here asserts it",
+        "no test cited here asserts what FastMCP's own consent details show, the exact match of the registered return address, or the expiry and single use of the state",
+        "no test here asserts that the state is random, that the callback refuses a missing or different one, that the server keeps the state and the consent decision in secure storage, or that a client is never let through on another client's consent",
+        "no test here asserts the attributes of FastMCP's own consent cookies (the __Host- prefix, Secure, HttpOnly, SameSite=Lax, a signature or a server-side session, the client id they are bound to) or that the cookie that tracks the state is set only after the approval; of this project's pending cookie, the tests assert the name prefix and the value, not Secure, HttpOnly or SameSite"
       ]
     },
     {
@@ -51,7 +55,8 @@
       "status": "covered",
       "adr": ["0001-single-account-by-numeric-id"],
       "evidence": [
-        "test_consent.py::test_a_token_this_server_did_not_issue_is_refused",
+        "test_token_audience.py::test_a_token_this_server_did_not_issue_is_refused",
+        "test_token_audience.py::test_a_well_signed_token_for_another_audience_is_refused",
         "test_provider.py::test_load_access_token_only_for_the_right_account",
         "test_provider.py::test_unbound_token_or_other_host_has_no_access",
         "test_http_e2e.py::test_no_token_is_401"
@@ -67,7 +72,8 @@
       "adr": ["0007-pinned-fastmcp-private-attributes"],
       "evidence": [],
       "gaps": [
-        "client metadata documents are fetched by FastMCP; this repository adds no outbound request except the fixed GitHub endpoints"
+        "client metadata documents are fetched by FastMCP; this server's own code adds no outbound request except to fixed GitHub endpoints",
+        "no test here asserts HTTPS for those requests or its opt-out for development, the refusal of private, reserved, loopback and link-local address ranges, the checks on redirects and on DNS resolution, or an egress proxy"
       ]
     },
     {
@@ -79,8 +85,9 @@
       "adr": ["0002-consent-per-app-and-section"],
       "evidence": [],
       "gaps": [
-        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server does either (tests/test_no_state_handles.py pins the arguments), and the grant is read again on every call",
-        "the consent choice that waits for the owner's login is bound to the approving browser by a cookie (ADR 0002); that is OAuth transaction state, not the handle the page describes, and its tests are cited under confused-deputy"
+        "the attack needs a handle minted in a tool result and sent back as a tool argument; no tool of this server takes one back: propose_fact returns the name of the queued proposal and no tool uses that name to reach the proposal (tests/test_no_state_handles.py pins the arguments, takes strings of four or more characters out of the text each tool returns, section names aside, and sends each one back to every argument; a value joined to other text could escape it), and the grant is read again on every call",
+        "the approved consent choice waits for the app's own GitHub sign-in, bound to the approving browser by a cookie (ADR 0009); that is OAuth transaction state, not the handle the page describes, and some of its tests are cited under confused-deputy",
+        "the page also asks a server that implements authorization to verify all inbound requests; the refusal of a missing or foreign token is cited under token-passthrough, and the test for a missing one uses a static token verifier"
       ]
     },
     {
@@ -88,11 +95,14 @@
       "title": "Local MCP Server Compromise",
       "guidance_section": "Local MCP Server Compromise",
       "guidance_lines": "574-667",
-      "status": "covered",
+      "status": "partial",
       "adr": ["0006-sensitive-data-local-mcp-only"],
       "evidence": ["test_local.py::test_the_local_server_runs_only_over_stdio", "test_http_e2e.py::test_no_token_is_401"],
-      "gaps": [],
-      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport behind an authorization token. The local variant speaks only stdio and the HTTP server answers 401 without a token."
+      "gaps": [
+    "The test of the local variant reads its source for the calls that start it; a start over HTTP made through another name could go unnoticed.",
+    "The 401 test runs the HTTP server with a static token verifier, not with the project's own GitHub provider."
+   ],
+      "reading": "The page's MUSTs are on clients that offer one-click configuration of local servers; for server authors it asks for the stdio transport, or an HTTP transport with restricted access, such as by an authorization token. The local variant is started over stdio, and the HTTP server answers 401 to a request without a token; gaps says what the two tests do not show."
     },
     {
       "id": "authorization-url-validation",
@@ -102,7 +112,8 @@
       "status": "out_of_scope",
       "adr": [],
       "evidence": [],
-      "gaps": ["the requirement is on clients that open authorization URLs received from servers"]
+      "gaps": ["the requirements on opening and validating URLs are on clients that receive them from servers",
+        "the section also says that authorization servers in production must use https; no test here asserts it"]
     },
     {
       "id": "stdio-proxy",
@@ -134,12 +145,15 @@
       "status": "partial",
       "adr": ["0004-closed-redirect-list"],
       "evidence": [
+        "test_hardening.py::test_redirects_closed_list_without_open_wildcard",
+        "test_redirect_flow.py::test_http_authorize_of_a_registered_client_with_a_removed_redirect_is_refused",
         "test_redirects.py::test_valid_addresses",
         "test_redirects.py::test_refused_addresses",
         "test_consent.py::test_page_has_unticked_boxes_and_domain"
       ],
       "gaps": [
-        "the consent screen shows the return host but adds no extra warning for a loopback return address"
+        "the consent screen shows the return host but adds no extra warning for a loopback return address",
+        "the test that the return host is shown uses a made-up host name, not a loopback one"
       ]
     },
     {
@@ -155,7 +169,8 @@
         "test_redirect_flow.py::test_panel_shows_the_cimd_document_host_full_list_and_dismisses_all"
       ],
       "gaps": [
-        "the allowlist is of return addresses, not of client_id domains; any HTTPS client_id whose metadata document passes FastMCP's validation may start a connection that the owner then sees",
+        "the allowlist is of return addresses, not of client_id domains; any HTTPS client_id whose metadata document passes FastMCP's validation may reach the consent page if its return address is also allowed",
+        "the page lists options, not requirements; of those, the tests cover only the display of the document's host, in the panel and for a blocked attempt, not on the consent page",
         "no test here asserts that the consent page highlights the host of an accepted client_id metadata document"
       ]
     },
@@ -169,11 +184,14 @@
       "evidence": [
         "test_provider.py::test_make_provider_is_a_subclass_with_minimal_scope_and_ttl",
         "test_provider.py::test_token_carries_only_the_granted_sections_and_follows_changes",
-        "test_provider.py::test_section_missing_from_the_grant_is_dropped"
+        "test_provider.py::test_section_missing_from_the_grant_is_dropped",
+        "test_grant_per_call.py::test_the_same_call_follows_the_grant_until_it_is_revoked"
       ],
       "gaps": [
-        "propose_fact, the one tool that writes (to the owner's review queue, never to the profile), is allowed by the same per-section grant as the reads: there is no separate scope, no WWW-Authenticate scope challenge before it and no elevation log",
-        "no test here asserts that a token carrying fewer scopes than requested is accepted (down-scoping tolerance)"
+        "propose_fact, the one tool that writes proposals (to the owner's review queue, never to the profile), is allowed by the same per-section grant as the reads: there is no separate scope, no further WWW-Authenticate scope challenge for it and no elevation log",
+        "no test here asserts that a token carrying fewer scopes than requested is accepted (down-scoping tolerance)",
+        "no test here asserts which scopes the published metadata or a challenge lists, or which ones the app's sign-in sends to GitHub in the request itself; the test cited reads the configuration",
+        "the page also asks for elevation step by step, for logs with the scopes requested and granted and a correlation id, and lists silent changes of scope semantics without versioning as a mistake; this server has no such elevation, logs or versioning"
       ]
     }
   ]

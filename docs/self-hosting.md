@@ -157,9 +157,8 @@ Interfaces change often; look for "Connectors", "Integrations" or "MCP" in the a
 
 The app opens a page with its declared name and return domain and a **Sign in with GitHub** link. Only after
 you sign in as the owner does the **consent screen** appear: one checkbox per section, all unticked. Tick the
-sections it may read and approve; then GitHub is asked once more for the app's own login (often instant, because
-GitHub skips its authorization screen for an app you already authorized). Section names and descriptions are never shown to anyone who has not signed in
-([ADR 0009](adr/0009-sections-only-after-owner-login.md)).
+sections it may read and approve; then GitHub is asked once more for the app's own login. The sign-in
+page carries no section name or description ([ADR 0009](adr/0009-sections-only-after-owner-login.md)).
 
 Ask the app to "list my profile sections": it sees only the ticked ones. Ask for an unticked one and
 it answers `unknown section; use list_sections`.

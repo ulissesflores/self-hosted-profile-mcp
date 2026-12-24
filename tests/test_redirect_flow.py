@@ -411,6 +411,7 @@ async def test_panel_shows_the_cimd_document_host_full_list_and_dismisses_all(st
         async with http(app) as c:
             p, csrf = await enter(c)
             assert "App document hosted at: <strong>docs.real.example</strong>" in p.text
+            assert "Address: <code>https://real.example/cb</code>" in p.text
             assert "List full" in p.text and "Attempts:" not in p.text
             r = await c.post("/panel/redirects/dismiss", data={"csrf": csrf, "all": "1"})
             assert r.status_code == 303

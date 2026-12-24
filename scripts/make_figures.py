@@ -4,13 +4,13 @@
 
 Claim map ("no figure without a claim"; every number drawn is read from ``data/``, none is typed here):
 
-- ``surface-<lang>-<theme>.svg`` -> claim: *before the owner signs in, the consent screen shows an anonymous
-  visitor nothing about the profile, and its size does not depend on the profile; with the gate removed
-  (declared ablation) the same visitor reads every section name and description token, and the page grows with
-  the profile.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``), ``data/paper_numbers.json``.
-- ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, two are covered
-  by tests, four partly, two are left to the framework, three belong to clients or to deployments or features this
-  project does not have; the counts are read from the data, never typed.* Source:
+- ``surface-<lang>-<theme>.svg`` -> claim: *with the owner gate the page has one size for the profiles tested;
+  with the gate removed (declared ablation) the sizes differ, and the page shows every section name and
+  description token of those profiles.* Source: ``data/surface.json`` (``with_gate``, ``without_gate``).
+- ``threats-<lang>-<theme>.svg`` -> claim: *of the eleven threats the MCP security page names, one is covered
+  by tests, five partly, two are left to the framework, three belong to clients or to
+  deployments or features this project does not have, for the part the matrix rates; the status and test counts
+  are read from the data; each title spells out the total of eleven.* Source:
   ``data/threat-matrix.json`` and ``data/threats.json``.
 
 Inputs: the JSON files above. Outputs: ``assets/figures/*.svg`` (outside the integrity seal; the script is inside
@@ -51,9 +51,9 @@ TEXT = {
     "en": {
         "surface_title": "Consent screen before sign-in: what an anonymous visitor can read",
         "surface_desc": (
-            "Page size against the number of sections in the profile. With the owner gate the page is the same "
-            "{with_bytes} bytes for every profile and shows no section name. With the gate removed it grows with the "
-            "profile and shows every name and description token."
+            "Page size against the number of sections in the profile. With the owner gate, the page has "
+            "{with_bytes} bytes for each of the {k} profiles tested. With the gate removed, it has from {lo} to "
+            "{hi} bytes."
         ),
         "x_label": "sections in the profile",
         "y_label": "size of the page, bytes",
@@ -63,8 +63,8 @@ TEXT = {
         "Description tokens read: {c} of {t}, {d} of {t}.",
         "profiles": "{k} random profiles, fixed seeds. Page checked without any cookie.",
         "threats_title": "The eleven threats of the MCP security page, against this project",
-        "threats_sub": "{c} covered by tests, {p} partly, {i} left to the framework, {o} for clients or other setups. "
-        "Revision {rev}, read {date}.",
+        "threats_sub": "{c} covered by tests, {p} partly, {i} left to the framework, {o} for clients or other setups.",
+        "threats_rev": "Revision {rev}, read {date}.",
         "status": {
             "covered": "covered",
             "partial": "partial",
@@ -79,9 +79,8 @@ TEXT = {
     "pt-BR": {
         "surface_title": "Tela de consentimento antes do login: o que um visitante anônimo pode ler",
         "surface_desc": (
-            "Tamanho da página contra o número de seções do perfil. Com o portão do dono a página tem os mesmos "
-            "{with_bytes} bytes em todo perfil e não mostra nome de seção. Sem o portão ela cresce com o perfil e "
-            "mostra todo nome e todo termo de descrição."
+            "Tamanho da página contra o número de seções do perfil. Com o portão do dono, a página tem "
+            "{with_bytes} bytes em cada um dos {k} perfis testados. Sem o portão, ela tem de {lo} a {hi} bytes."
         ),
         "x_label": "seções no perfil",
         "y_label": "tamanho da página, bytes",
@@ -91,8 +90,9 @@ TEXT = {
         "Termos de descrição lidos: {c} de {t}, {d} de {t}.",
         "profiles": "{k} perfis aleatórios, sementes fixas. Página conferida sem nenhum cookie.",
         "threats_title": "As onze ameaças do guia de segurança do MCP, diante deste projeto",
-        "threats_sub": "{c} cobertas por testes, {p} em parte, {i} do arcabouço, {o} de clientes ou de outros "
-        "cenários. Revisão {rev}, lida em {date}.",
+        "threats_sub": "Cobertas por testes: {c}; em parte: {p}; do arcabouço: {i}; de clientes ou de outros "
+        "cenários: {o}.",
+        "threats_rev": "Revisão {rev}, lida em {date}.",
         "status": {
             "covered": "coberta",
             "partial": "parcial",
@@ -120,9 +120,9 @@ TEXT = {
     "es": {
         "surface_title": "Pantalla de consentimiento antes de iniciar sesión: lo que lee un visitante anónimo",
         "surface_desc": (
-            "Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño la página tiene los "
-            "mismos {with_bytes} bytes en todo perfil y no muestra ningún nombre de sección. Sin la puerta crece con "
-            "el perfil y muestra todo nombre y todo término de descripción."
+            "Tamaño de la página frente al número de secciones del perfil. Con la puerta del dueño, la página "
+            "tiene {with_bytes} bytes en cada uno de los {k} perfiles probados. Sin la puerta, tiene de {lo} a "
+            "{hi} bytes."
         ),
         "x_label": "secciones en el perfil",
         "y_label": "tamaño de la página, bytes",
@@ -132,8 +132,9 @@ TEXT = {
         "Términos de descripción leídos: {c} de {t}, {d} de {t}.",
         "profiles": "{k} perfiles aleatorios, semillas fijas. Página comprobada sin ninguna cookie.",
         "threats_title": "Las once amenazas de la guía de seguridad de MCP, frente a este proyecto",
-        "threats_sub": "{c} cubiertas por pruebas, {p} en parte, {i} del framework, {o} de clientes u otros "
-        "escenarios. Revisión {rev}, leída el {date}.",
+        "threats_sub": "Cubiertas por pruebas: {c}; en parte: {p}; del framework: {i}; de clientes u otros "
+        "escenarios: {o}.",
+        "threats_rev": "Revisión {rev}, leída el {date}.",
         "status": {
             "covered": "cubierta",
             "partial": "parcial",
@@ -161,9 +162,9 @@ TEXT = {
     "it": {
         "surface_title": "Consenso prima dell'accesso: cosa può leggere un visitatore anonimo",
         "surface_desc": (
-            "Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario la "
-            "pagina ha gli stessi {with_bytes} byte per ogni profilo e non mostra nomi di sezione. Senza il cancello "
-            "cresce con il profilo e mostra ogni nome e ogni termine di descrizione."
+            "Dimensione della pagina rispetto al numero di sezioni del profilo. Con il cancello del proprietario, "
+            "la pagina ha una dimensione di {with_bytes} byte in ciascuno dei {k} profili provati. Senza il "
+            "cancello, ha da {lo} a {hi} byte."
         ),
         "x_label": "sezioni nel profilo",
         "y_label": "dimensione della pagina, byte",
@@ -173,8 +174,9 @@ TEXT = {
         "Termini di descrizione letti: {c} su {t}, {d} su {t}.",
         "profiles": "{k} profili casuali, semi fissi. Pagina controllata senza alcun cookie.",
         "threats_title": "Le undici minacce della guida di sicurezza di MCP, rispetto a questo progetto",
-        "threats_sub": "{c} coperte da test, {p} in parte, {i} del framework, {o} dei client o di altre "
-        "configurazioni. Revisione {rev}, letta il {date}.",
+        "threats_sub": "Coperte da test: {c}; in parte: {p}; del framework: {i}; dei client o di altre "
+        "configurazioni: {o}.",
+        "threats_rev": "Revisione {rev}, letta il {date}.",
         "status": {
             "covered": "coperta",
             "partial": "parziale",
@@ -224,6 +226,15 @@ def _text(x: float, y: float, s: str, fill: str, size: int = 14, anchor: str = "
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" fill="{fill}" font-size="{size}" text-anchor="{anchor}" '
         f'font-weight="{weight}">{escape(s)}</text>'
+    )
+
+
+def _text_lines(x: float, y: float, lines: list[str], fill: str, size: int = 13, leading: int = 19) -> str:
+    """Return one ``<text>`` element whose ``lines`` are stacked ``leading`` pixels apart, each its own ``<tspan>``."""
+    spans = " ".join(f'<tspan x="{x:.1f}" y="{y + leading * k:.1f}">{escape(s)}</tspan>' for k, s in enumerate(lines))
+    return (
+        f'<text x="{x:.1f}" y="{y:.1f}" fill="{fill}" font-size="{size}" text-anchor="start" '
+        f'font-weight="400">{spans}</text>'
     )
 
 
@@ -294,7 +305,12 @@ def surface(lang: str, theme: str) -> str:
         )
     )
     body.append(_text(30, 412, T["profiles"].format(k=on["seeds"]), c["mute"], 12))
-    desc = T["surface_desc"].format(with_bytes=_num(on["get_bytes_min"], lang))
+    desc = T["surface_desc"].format(
+        with_bytes=_num(on["get_bytes_min"], lang),
+        k=on["seeds"],
+        lo=_num(off["get_bytes_min"], lang),
+        hi=_num(off["get_bytes_max"], lang),
+    )
     return _svg(w, h, c, T["surface_title"], desc, body)
 
 
@@ -306,22 +322,16 @@ def threats(lang: str, theme: str) -> str:
     rows = matrix["threats"]
     w, h = 800, 130 + 30 * len(rows)
     body = [] if theme == "paper" else [_text(30, 38, T["threats_title"], c["ink"], 18, weight="600")]
-    body += [
-        _text(
-            30,
-            62,
-            T["threats_sub"].format(
-                c=n["covered"],
-                p=n["partial"],
-                i=n["inherited"],
-                o=n["out_of_scope"],
-                rev=n["protocol_revision"],
-                date=n["consulted"],
-            ),
-            c["mute"],
-            13,
-        ),
-    ]
+    fields = dict(
+        c=n["covered"],
+        p=n["partial"],
+        i=n["inherited"],
+        o=n["out_of_scope"],
+        rev=n["protocol_revision"],
+        date=n["consulted"],
+    )
+    sub = [T["threats_sub"].format(**fields), T["threats_rev"].format(**fields)]
+    body.append(_text_lines(30, 54, sub, c["mute"]))
     for i, t in enumerate(rows):
         y = 100 + 30 * i
         col = STATUS_COLOR[theme][t["status"]]
@@ -332,21 +342,7 @@ def threats(lang: str, theme: str) -> str:
         k = len(t["evidence"])
         if k:
             body.append(_text(w - 30, y, T["tests"].format(n=k), c["mute"], 13, "end"))
-    return _svg(
-        w,
-        h,
-        c,
-        T["threats_title"],
-        T["threats_sub"].format(
-            c=n["covered"],
-            p=n["partial"],
-            i=n["inherited"],
-            o=n["out_of_scope"],
-            rev=n["protocol_revision"],
-            date=n["consulted"],
-        ),
-        body,
-    )
+    return _svg(w, h, c, T["threats_title"], " ".join(sub), body)
 
 
 def render_all() -> dict[str, str]:

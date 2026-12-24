@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25531596-0f766e)](https://doi.org/10.5281/zenodo.25531596)
 ![License: MIT](https://img.shields.io/badge/license-MIT-0f766e)
 ![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-0f766e)
-![tests: 425](https://img.shields.io/badge/tests-425-0f766e)
+![tests: 432](https://img.shields.io/badge/tests-432-0f766e)
 ![MCP server](https://img.shields.io/badge/MCP-server-0f766e)
 ![FastMCP 4.2.9](https://img.shields.io/badge/FastMCP-4.2.9-0f766e)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18493/badge)](https://www.bestpractices.dev/projects/18493)
@@ -28,7 +28,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0 sections ticked by default; 4 tools, each filtered by the app's grant; 4 built-in return addresses; 425 tests" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="0 sections ticked by default; 4 tools, each filtered by the app's grant; 4 built-in return addresses; 432 tests" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 ## Why this exists: six pains, and the piece that solves each
@@ -61,7 +61,7 @@ section an app was not given answers exactly like a section that does not exist.
 ```bash
 git clone https://github.com/ulissesflores/self-hosted-profile-mcp.git self-hosted-profile-mcp && cd self-hosted-profile-mcp
 uv sync
-uv run pytest -q          # 425 passed
+uv run pytest -q          # 432 passed
 uv run python examples/demo.py
 ```
 
@@ -104,6 +104,13 @@ run, the JSON messages, and the login above step by step. The design is in
 | The access log never stores content | A tamper-proof audit trail: the log is bounded and the app name is self-declared |
 | Return addresses outside the closed list are refused until released | That the framework this depends on will not change: it is pinned and its hooks are locked by tests ([ADR 0007](docs/adr/0007-pinned-fastmcp-private-attributes.md)) |
 
+How the project's own tests stand against the eleven threats of the MCP security guide, in the maintainer's reading ([data](data/threat-matrix.json)):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/threats-en-dark.svg">
+  <img alt="The eleven threats of the MCP security guide against this project: status of each and number of tests cited" src="assets/figures/threats-en-light.svg" width="100%">
+</picture>
+
 ## Integrity
 
 Releases and builds are meant to be checkable by anyone: see [docs/verifying.md](docs/verifying.md) for the
@@ -121,7 +128,7 @@ uvx --from "reuse[charset-normalizer]" reuse lint   # every file carries a licen
 
 ```text
 src/profile_mcp/      the server (core, grants, redirects, panel, consent screen, local MCP)
-tests/                425 tests, including the ones that pin FastMCP's hooks and the doc examples
+tests/                432 tests, including the ones that pin FastMCP's hooks and the doc examples
 docs/                 pain points, how MCP works, architecture, self-hosting, verifying, adr/
 deploy/               systemd unit, nginx snippets, environment file template
 examples/             a generic example profile, descriptions, a local sensitive file, an offline demo
@@ -134,17 +141,12 @@ This repository is the replication package of Codex Hash Research Report 2026-12
 When Granular Consent Shows Strangers the List It Was Built to Guard. An Ablation on a Personal MCP Server*,
 published in four editions, each with its own DOI:
 
-| Edition | DOI |
-|---|---|
-| **English** | [10.5281/zenodo.25531633](https://doi.org/10.5281/zenodo.25531633) |
-| Português (Brasil) | [10.5281/zenodo.25531637](https://doi.org/10.5281/zenodo.25531637) |
-| Español | [10.5281/zenodo.25531639](https://doi.org/10.5281/zenodo.25531639) |
-| Italiano | [10.5281/zenodo.25531642](https://doi.org/10.5281/zenodo.25531642) |
-
-> [!IMPORTANT]
-> Version 1.0.0 of the report has errors, listed in the errata of 2026-12-22 ([English](docs/ERRATA.md) · [Português
-> (Brasil)](docs/pt-BR/ERRATA.md)): the protocol does not require consent before the owner signs in, contrary to what the report says, and some statements go beyond the evidence. The measured result stands (153 and 459 without the gate, 0 and
-> 0 with it). A corrected version, 1.1.0, will follow.
+| Edition | DOI | File |
+|---|---|---|
+| **English** | [10.5281/zenodo.25531632](https://doi.org/10.5281/zenodo.25531632) | [PDF](docs/paper/paper-final-en.pdf) · [DOCX](docs/paper/paper-final-en.docx) |
+| Português (Brasil) | [10.5281/zenodo.25531636](https://doi.org/10.5281/zenodo.25531636) | [PDF](docs/paper/paper-final.pdf) · [DOCX](docs/paper/paper-final.docx) |
+| Español | [10.5281/zenodo.25531638](https://doi.org/10.5281/zenodo.25531638) | [PDF](docs/paper/paper-final-es.pdf) · [DOCX](docs/paper/paper-final-es.docx) |
+| Italiano | [10.5281/zenodo.25531641](https://doi.org/10.5281/zenodo.25531641) | [PDF](docs/paper/paper-final-it.pdf) · [DOCX](docs/paper/paper-final-it.docx) |
 
 ## How to cite
 
@@ -154,7 +156,7 @@ Cite the software from [CITATION.cff](CITATION.cff); GitHub's "Cite this reposit
 @software{self_hosted_profile_mcp,
   author  = {Flores, Carlos Ulisses},
   title   = {self-hosted-profile-mcp: a personal MCP server with per-application, per-section consent},
-  version = {1.0.0},
+  version = {1.1.0},
   year    = {2026},
   doi     = {10.5281/zenodo.25531596},
   url     = {https://github.com/ulissesflores/self-hosted-profile-mcp}
@@ -170,4 +172,10 @@ Code of Conduct ([English](CODE_OF_CONDUCT.md) · [Português (Brasil)](docs/com
 ## License
 
 [MIT](LICENSE) ([why](docs/adr/0008-mit-license.md)), except the code of conduct, which is the Contributor Covenant
-text under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).
+text, and the report in `docs/paper/`, both under [CC BY 4.0](LICENSES/CC-BY-4.0.txt) (see [NOTICE](NOTICE)).
+
+---
+
+**Author:** [Ulisses Flores](https://ulissesflores.com) · [page of the report on the site](https://ulissesflores.com/en/research/consent-before-login)
+
+<sub>Correction note: version 1.1.0 of the report replaces version 1.0.0. The cause of the exposure is the implementation, not the protocol, and one threat went from covered to partial. The measured results of Section 4 did not change. What changed ([English](docs/report-changes-1.1.0.md) · [Português (Brasil)](docs/pt-BR/report-changes-1.1.0.md)).</sub>

@@ -44,12 +44,9 @@ at the code exchange, where the numeric id is checked again.
 
 ## Consequences
 
-- An unauthenticated visitor learns nothing about the profile: not the names, not the descriptions, not how
-  many sections exist.
+- The sign-in page carries no section name, description or checkbox; other routes were not examined for this.
 - The owner signs in at GitHub twice per new connection: once to open the consent screen and once for the
-  app's own login. GitHub usually skips its authorization screen for an OAuth App the account has already
-  authorized, so the second round is often instant; with a separate OAuth App for the panel, or on first use,
-  GitHub asks.
+  app's own login. Whether GitHub shows its authorization screen in each pass was not measured.
 - Browsers without `Sec-Fetch-Site` cannot use this sign-in button (fail closed). Every current browser sends it.
 - This does **not** stop someone from sending the owner a link to the consent screen of a connection the
   attacker started in their own account: the owner may well sign in and see that screen. The defence is the
@@ -59,7 +56,8 @@ at the code exchange, where the numeric id is checked again.
   silently when GitHub already trusts the app, as a link to `/consent?txn_id=<id>` did before; the same-origin
   rule above is what stops a foreign site from starting that login. What protects the profile is that nothing is drawn or granted without the owner's session, and that the numeric id is checked
   again at the code exchange.
-- Only one sign-in can be in flight per browser (one signed state cookie): opening a second connection while the
-  first is waiting at GitHub makes the first callback fail; start the connection again from the app.
+- Only one owner sign-in to the panel can be pending per browser (one signed state cookie): starting a second one
+  while the first is waiting at GitHub makes the first callback fail; start the connection again from the app. The
+  app's own login, after the approval, is not limited this way: FastMCP keeps one cookie per transaction.
 - The panel session (20 minutes) now also gates the consent screen. It does not grant any access to the
   profile by itself.

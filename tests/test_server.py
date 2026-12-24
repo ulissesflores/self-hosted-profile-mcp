@@ -23,9 +23,9 @@ async def test_client_without_token_sees_and_calls_nothing(dirs):
     srv = build_server(ProfileStore(profile, proposals), auth=None, owner_id="1", _insecure_test_mode=True)
     async with Client(srv) as c:
         assert await c.list_tools() == []
-        with pytest.raises(ToolError):
+        with pytest.raises(ToolError, match="not authorized"):
             await c.call_tool("read_profile", {})
-        with pytest.raises(ToolError):
+        with pytest.raises(ToolError, match="not authorized"):
             await c.call_tool("propose_fact", {"section": "01-about-me", "fact": "x", "source": "y"})
 
 
@@ -45,13 +45,17 @@ async def test_test_mode_with_check_released_exposes_tools(dirs):
         # no token means no grant: no section at all (default deny)
         r = await c.call_tool("list_sections", {})
         assert r.data == []
-        with pytest.raises(ToolError):
+        with pytest.raises(ToolError, match="unknown section; use list_sections"):
             await c.call_tool("read_section", {"name": "01-about-me"})
-        with pytest.raises(ToolError):
+        with pytest.raises(ToolError, match="unknown section; use list_sections"):
             await c.call_tool("read_section", {"name": "../secrets.sops"})
-        with pytest.raises(ToolError):  # without a grant on the section you cannot propose on it (no oracle)
+        with pytest.raises(
+            ToolError, match="unknown section; use list_sections"
+        ):  # without a grant on the section, proposing on it gets the masked error
             await c.call_tool("propose_fact", {"section": "01-about-me", "fact": "new fact", "source": "test"})
-        with pytest.raises(ToolError):  # read_profile with no granted section fails the same way
+        with pytest.raises(
+            ToolError, match="unknown section; use list_sections"
+        ):  # read_profile with no granted section fails the same way
             await c.call_tool("read_profile", {})
     assert list(proposals.glob("*.md")) == []
 
@@ -85,6 +89,6 @@ async def test_proposals_off_do_not_register_the_tool(dirs):
     async with Client(srv) as c:
         names = {t.name for t in await c.list_tools()}
         assert names == {"list_sections", "read_section", "read_profile"}
-        with pytest.raises(ToolError):
+        with pytest.raises(ToolError, match="not found"):
             await c.call_tool("propose_fact", {"section": "01-about-me", "fact": "x", "source": "y"})
     assert list(proposals.glob("*.md")) == []

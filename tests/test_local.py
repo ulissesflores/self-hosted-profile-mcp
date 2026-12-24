@@ -217,7 +217,7 @@ def test_store_from_env_requires_the_file_variable():
 
 
 def test_the_local_server_runs_only_over_stdio():
-    """Start the local server over ``stdio`` and no other transport.
+    """Every ``.run`` call in ``local.py``, except ``subprocess.run``, asks for ``stdio``.
 
     The guidance asks authors of local servers to use ``stdio``, which only the client that launched the process
     can reach, instead of a network port that other local processes could call.

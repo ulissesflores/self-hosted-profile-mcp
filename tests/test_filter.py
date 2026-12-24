@@ -91,14 +91,14 @@ async def test_app_b_sees_everything(ctx):
 
 @pytest.mark.parametrize("tok", ["tok-empty", "tok-no-claim"])
 async def test_without_a_grant_sees_nothing(ctx, tok):
-    """Show nothing to a token whose grant is empty or missing."""
+    """List no section, and answer reads with the masked error, for a token whose sections are empty or missing."""
     _, a = ctx
     async with a.router.lifespan_context(a):
         async with cli(a, tok) as c:
             assert (await c.call_tool("list_sections", {})).data == []
-            with pytest.raises(ToolError):
+            with pytest.raises(ToolError, match="unknown section; use list_sections"):
                 await c.call_tool("read_profile", {})
-            with pytest.raises(ToolError):
+            with pytest.raises(ToolError, match="unknown section; use list_sections"):
                 await c.call_tool("read_section", {"name": "01-about-me"})
 
 
@@ -109,9 +109,9 @@ async def test_secrets_and_files_outside_the_list_are_never_served(ctx):
         async with cli(a, "tok-secrets") as c:  # forged/malicious claim with names outside the closed list
             assert (await c.call_tool("list_sections", {})).data == []
             for name in ("secrets", "secrets.sops.yaml", "../secrets.sops", "PROFILE", "PASTE-INTO-CHAT"):
-                with pytest.raises(ToolError):
+                with pytest.raises(ToolError, match="unknown section; use list_sections"):
                     await c.call_tool("read_section", {"name": name})
-            with pytest.raises(ToolError):
+            with pytest.raises(ToolError, match="unknown section; use list_sections"):
                 await c.call_tool("read_profile", {})
 
 

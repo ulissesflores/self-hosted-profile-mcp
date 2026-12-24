@@ -7,7 +7,7 @@
       "value": 20,
       "unit": "profiles",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.seeds"
@@ -18,7 +18,7 @@
       "value": 153,
       "unit": "sections",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.sections_total"
@@ -29,7 +29,7 @@
       "value": 459,
       "unit": "tokens",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.tokens_possible_total"
@@ -40,7 +40,7 @@
       "value": 0,
       "unit": "names",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.names_visible_total"
@@ -51,7 +51,7 @@
       "value": 0,
       "unit": "tokens",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.tokens_visible_total"
@@ -62,7 +62,7 @@
       "value": 0,
       "unit": "checkboxes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.checkboxes_total"
@@ -73,7 +73,7 @@
       "value": 333,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.get_bytes_min"
@@ -84,7 +84,7 @@
       "value": 333,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.get_bytes_max"
@@ -95,7 +95,7 @@
       "value": 3,
       "unit": "stages",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.stages_exercised"
@@ -106,7 +106,7 @@
       "value": 3,
       "unit": "stages",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.stages#len"
@@ -117,7 +117,7 @@
       "value": 1,
       "unit": "pages",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.body_distinct"
@@ -128,7 +128,7 @@
       "value": 20,
       "unit": "pages",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.body_distinct"
@@ -139,7 +139,7 @@
       "value": 403,
       "unit": "HTTP status",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "with_gate.post_approve_status.0"
@@ -150,7 +150,7 @@
       "value": 153,
       "unit": "names",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.names_visible_total"
@@ -161,7 +161,7 @@
       "value": 459,
       "unit": "tokens",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.tokens_visible_total"
@@ -172,7 +172,7 @@
       "value": 153,
       "unit": "checkboxes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.checkboxes_total"
@@ -183,7 +183,7 @@
       "value": 14382,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.get_bytes_min"
@@ -194,7 +194,7 @@
       "value": 16934,
       "unit": "bytes",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.get_bytes_max"
@@ -205,7 +205,7 @@
       "value": 403,
       "unit": "HTTP status",
       "script": "scripts/measure_surface.py",
-      "script_sha256": "33ae9ab354170cf8528a1aba0ba6210c5028e6b866a7adee323dd88756952598",
+      "script_sha256": "857771465654b1ca42433de668dd953cf4c91cc7ebcd3c3af08ee49bb2e8dfc7",
       "output": "data/surface.json",
       "output_sha256": "06c3976ff426078feeb3b46622379589d45e39dc3592625e2231bd6fa5e92404",
       "key": "without_gate.post_approve_status.0"
@@ -218,29 +218,29 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "threats_total"
     },
     {
       "id": "threats.covered",
       "claim": "threats covered by tests listed in the matrix",
-      "value": 2,
+      "value": 1,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "covered"
     },
     {
       "id": "threats.partial",
       "claim": "threats partly covered, gaps listed",
-      "value": 4,
+      "value": 5,
       "unit": "threats",
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "partial"
     },
     {
@@ -251,7 +251,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "inherited"
     },
     {
@@ -262,18 +262,18 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "out_of_scope"
     },
     {
       "id": "threats.tests_cited",
       "claim": "distinct tests cited as evidence",
-      "value": 26,
+      "value": 30,
       "unit": "tests",
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "distinct_tests_cited"
     },
     {
@@ -284,7 +284,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "protocol_revision"
     },
     {
@@ -295,7 +295,7 @@
       "script": "scripts/measure_threats.py",
       "script_sha256": "55ffe116a15aff173f11ba11bf376ddb12495c6ea5f71643896febb3eca19390",
       "output": "data/threats.json",
-      "output_sha256": "6905f773603dac7bdd640b23bb1f755b024949d60137e52dc0449f2ed17103bd",
+      "output_sha256": "c9aaa19b1bc7fa3d90a961fcbf36bebb8aeae787004f8765581793d7ff8246b7",
       "key": "consulted"
     },
     {
@@ -304,20 +304,20 @@
       "value": 4,
       "unit": "targets",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "target_count"
     },
     {
       "id": "fuzz.property_tests",
       "claim": "Hypothesis property tests",
-      "value": 2,
+      "value": 3,
       "unit": "tests",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "property_tests"
     },
     {
@@ -326,9 +326,9 @@
       "value": 100000,
       "unit": "executions",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "ci_runs_per_target"
     },
     {
@@ -337,9 +337,9 @@
       "value": 400000,
       "unit": "executions",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "ci_runs_total_configured"
     },
     {
@@ -348,9 +348,9 @@
       "value": 20000,
       "unit": "executions",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "local_replay_executions_total"
     },
     {
@@ -359,9 +359,9 @@
       "value": 0,
       "unit": "failures",
       "script": "scripts/measure_fuzz.py",
-      "script_sha256": "b633d7d33df7ab5cbb4421c45d47be7bbc7fe2861b192cc6cae261730e977b48",
+      "script_sha256": "7f6e5d1fe8e15dea80d239eb074bb52a02d77e0a3be146e5d00445508e9feebe",
       "output": "data/fuzz.json",
-      "output_sha256": "6782513b79c97fc45ef4a0518f61a032f71ceee4b31d2db46b47c6a4729d85d7",
+      "output_sha256": "bf71df2cdeaf3f15d518305881877f61e08547f5eed674df468f703847f5640a",
       "key": "local_replay_failures_total"
     },
     {
@@ -378,7 +378,7 @@
     {
       "id": "tests.collected",
       "claim": "tests pytest collects (parametrised cases counted one by one)",
-      "value": 425,
+      "value": 432,
       "unit": "tests",
       "script": "scripts/verify_paper_numbers.py",
       "script_sha256": "54aaf169c26a3e9357dbcd4024e40f147935a971e7672798a01eef69ae5d004f",

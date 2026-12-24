@@ -8,7 +8,7 @@ A technical note about this project will quote numbers: how much an anonymous vi
 signs in, how the eleven threats of the MCP security page map to tests, how much fuzzing runs. A number typed
 into a paper can drift away from the code. There is also no earlier public version to measure: the first public
 commit already contains the owner gate of [ADR 0009](0009-sections-only-after-owner-login.md), so "before the
-fix" cannot be measured from history.
+fix" cannot be measured from the published history.
 
 ## Decision
 
@@ -31,7 +31,8 @@ fix" cannot be measured from history.
 ## Alternatives considered
 
 - **Type the numbers into the paper and test them later.** Cheap, and exactly how numbers go stale.
-- **Measure "before and after" from a reconstructed old commit.** It would be a fabricated history.
+- **Measure "before and after" from an old commit.** The only one without the gate was never
+  published, so a reader of the public history could not check it.
 - **Count every threat that has a mitigation as covered.** Flattering and not checkable.
 
 ## Consequences
@@ -63,3 +64,22 @@ fix" cannot be measured from history.
 The first point of the decision has two exceptions in `data/paper_numbers.json`. `tests.collected` comes from
 pytest's collection, and `prior_art.rows` counts the rows of `data/prior-art.json`, a list compiled by hand;
 `scripts/verify_paper_numbers.py` checks both, but no measurement script produces them.
+
+## Second note added on 2026-12-22 (version 1.1.0)
+
+Two rows of the threat matrix rested on less than they seemed to. Token passthrough is "covered", but no test isolated
+the audience of a token; state handles are "out of scope", but the tests pinned the argument names and searched the descriptions for a few words.
+`tests/test_token_audience.py` and `tests/test_no_state_handles.py` now test both properties, each with a control: one
+neutralizes the audience comparison, the other plants two tools that exchange a handle. The four status counts stayed the same. An
+older test, `test_every_tool_has_auth`, looped over an empty list; it now lists the four tools. In
+`test_the_consent_form_refuses_any_other_origin`, the three unguarded cases put no constraint on the answer to the POST.
+They are now the control of the guarded cases. The privacy scan now also has to report planted examples.
+
+## Third note added on 2026-12-22 (version 1.1.0)
+
+Local server compromise moves from "covered" to "partial", because its two tests leave gaps, now listed in the matrix. The
+counts are one covered, five partial, two inherited and three out of scope. The text above first said that the
+comparison could not be made from history. An earlier version without the gate does exist, in a local commit that was never
+published. The wording was corrected, and the measurements do not use that commit. Of the four tests the amendment of
+2026-12-21 describes as being about the consent choice, three were; the fourth checked that a revoked token stays refused
+after a new consent.
